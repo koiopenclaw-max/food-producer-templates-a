@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Булфудс Деликатеси</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #1A1A1A; color: #E0E0E0; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #4A0404; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; }
+        .nav-logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; color: #D4A574; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: #ccc; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: #D4A574; transition: 0.3s; }
+
+        /* PAGE HERO */
+        .page-hero { padding: 140px 20px 80px; text-align: center; background: linear-gradient(135deg, rgba(74,4,4,0.7), rgba(26,26,26,0.95)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80') center/cover; }
+        .page-hero h1 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
+        .page-hero p { color: #D4A574; font-size: 1.1rem; letter-spacing: 2px; }
+
+        /* SECTIONS */
+        section { padding: 80px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; color: #fff; margin-bottom: 15px; }
+        .section-subtitle { color: #D4A574; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+        .section-line { width: 60px; height: 3px; background: #4A0404; margin-bottom: 40px; }
+
+        /* CONTACT LAYOUT */
+        .contact-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 50px; align-items: start; }
+
+        /* FORM */
+        .form-wrapper { background: #222; border: 1px solid #333; padding: 40px; }
+        .form-wrapper h2 { color: #fff; font-size: 1.6rem; margin-bottom: 5px; }
+        .form-wrapper .section-subtitle { text-align: left; }
+        .form-wrapper .section-line { margin: 0 0 30px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; color: #D4A574; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; background: #1A1A1A; border: 1px solid #333; color: #E0E0E0; font-family: 'Roboto', sans-serif; font-size: 0.95rem; transition: border-color 0.3s; outline: none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #D4A574; }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23D4A574' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; }
+        .form-group select option { background: #1A1A1A; color: #E0E0E0; }
+        .submit-btn { display: inline-block; padding: 16px 50px; background: #4A0404; color: #D4A574; font-family: 'Archivo Black', sans-serif; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; border: 2px solid #D4A574; cursor: pointer; transition: all 0.4s; width: 100%; text-align: center; }
+        .submit-btn:hover { background: #D4A574; color: #1A1A1A; }
+
+        /* SIDEBAR */
+        .contact-sidebar { display: flex; flex-direction: column; gap: 25px; }
+        .info-card { background: #222; border: 1px solid #333; padding: 30px; transition: border-color 0.4s; }
+        .info-card:hover { border-color: #4A0404; }
+        .info-card h3 { color: #D4A574; font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .info-icon { width: 35px; height: 35px; background: #4A0404; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #D4A574; flex-shrink: 0; }
+        .info-card p { color: #bbb; font-size: 0.9rem; line-height: 1.8; }
+        .info-card a { color: #D4A574; transition: color 0.3s; }
+        .info-card a:hover { color: #fff; }
+        .hours-table { width: 100%; }
+        .hours-table tr td { padding: 6px 0; color: #bbb; font-size: 0.9rem; border-bottom: 1px solid #2a2a2a; }
+        .hours-table tr td:last-child { text-align: right; color: #D4A574; }
+
+        /* MAP */
+        .map-section { margin-top: 20px; }
+        .map-placeholder { width: 100%; height: 350px; background: #222; border: 1px solid #333; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 15px; }
+        .map-placeholder .map-icon { font-size: 3rem; color: #4A0404; }
+        .map-placeholder p { color: #999; font-size: 0.9rem; }
+        .map-placeholder a { color: #D4A574; font-size: 0.85rem; border-bottom: 1px solid #D4A574; padding-bottom: 2px; }
+
+        /* FAQ */
+        .faq-section { background: #0f0f0f; }
+        .faq-grid { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid #2a2a2a; }
+        .faq-question { padding: 22px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.3s; }
+        .faq-question h3 { color: #fff; font-size: 1rem; font-weight: 500; font-family: 'Roboto', sans-serif; }
+        .faq-question:hover h3 { color: #D4A574; }
+        .faq-toggle { color: #D4A574; font-size: 1.5rem; font-weight: 300; transition: transform 0.3s; min-width: 25px; text-align: center; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+        .faq-answer p { color: #999; font-size: 0.9rem; line-height: 1.7; padding-bottom: 20px; }
+        .faq-item.open .faq-answer { max-height: 300px; }
+        .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+        /* FOOTER */
+        footer { background: #0a0a0a; border-top: 2px solid #4A0404; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { font-family: 'Archivo Black', sans-serif; color: #D4A574; margin-bottom: 20px; font-size: 1rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-col a:hover { color: #D4A574; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(26,26,26,0.98); flex-direction: column; padding: 20px; gap: 15px; }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .page-hero h1 { font-size: 2rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">БУЛФУДС</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html" class="active">Контакти</a></li>
+            </ul>
+            <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>Свържете се с нас</h1>
+        <p>Ще се радваме да отговорим на вашите въпроси</p>
+    </section>
+
+    <!-- CONTACT FORM + SIDEBAR -->
+    <section>
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- FORM -->
+                <div class="form-wrapper fade-in">
+                    <div class="section-subtitle">Запитване</div>
+                    <h2>Направи запитване</h2>
+                    <div class="section-line"></div>
+                    <form onsubmit="event.preventDefault(); alert('Благодарим за вашето запитване! Ще се свържем с вас до 24 часа.');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Име *</label>
+                                <input type="text" id="name" name="name" placeholder="Вашето име" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Фирма</label>
+                                <input type="text" id="company" name="company" placeholder="Име на фирмата">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+359 ..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="product">Продукт</label>
+                            <select id="product" name="product">
+                                <option value="">Изберете продукт</option>
+                                <optgroup label="Колбаси">
+                                    <option value="lukanka">Старопланинска Луканка</option>
+                                    <option value="sudzhuk">Горнооряховски Суджук</option>
+                                    <option value="nadenitsa">Домашна Наденица</option>
+                                </optgroup>
+                                <optgroup label="Кренвирши">
+                                    <option value="krenvirshi-premium">Кренвирши Премиум</option>
+                                    <option value="krenvirshi-shpek">Шпекови Кренвирши</option>
+                                    <option value="krenvirshi-pileshki">Пилешки Кренвирши</option>
+                                </optgroup>
+                                <optgroup label="Деликатеси">
+                                    <option value="file-elena">Филе Елена</option>
+                                    <option value="sushenitsa">Сушеница Премиум</option>
+                                    <option value="pastarma">Говежда Пастърма</option>
+                                </optgroup>
+                                <optgroup label="Пушени меса">
+                                    <option value="pushena-shunka">Пушена Шунка</option>
+                                    <option value="pushen-bekon">Пушен Бекон</option>
+                                    <option value="pusheno-pile">Пушено Пилешко Филе</option>
+                                </optgroup>
+                                <option value="other">Друг продукт</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Количество</label>
+                            <input type="text" id="quantity" name="quantity" placeholder="Напр. 100 кг / 500 опаковки">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Съобщение</label>
+                            <textarea id="message" name="message" placeholder="Вашето запитване..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Изпрати запитване</button>
+                    </form>
+                </div>
+
+                <!-- SIDEBAR -->
+                <div class="contact-sidebar">
+                    <div class="info-card fade-in">
+                        <h3><span class="info-icon">&#9993;</span> Адрес</h3>
+                        <p>бул. Цариградско шосе 245<br>1138 София, България</p>
+                    </div>
+                    <div class="info-card fade-in">
+                        <h3><span class="info-icon">&#9742;</span> Телефон</h3>
+                        <p><a href="tel:+35929712345">+359 2 971 2345</a><br><a href="tel:+35929712346">+359 2 971 2346</a><br>Безплатна линия: <a href="tel:0800112233">0800 11 22 33</a></p>
+                    </div>
+                    <div class="info-card fade-in">
+                        <h3><span class="info-icon">@</span> Email</h3>
+                        <p>Общи запитвания:<br><a href="mailto:info@bulfoods-delikatesi.bg">info@bulfoods-delikatesi.bg</a></p>
+                        <p style="margin-top:10px;">Търговски отдел:<br><a href="mailto:sales@bulfoods-delikatesi.bg">sales@bulfoods-delikatesi.bg</a></p>
+                    </div>
+                    <div class="info-card fade-in">
+                        <h3><span class="info-icon">&#9200;</span> Работно време</h3>
+                        <table class="hours-table">
+                            <tr><td>Понеделник - Петък</td><td>08:00 - 17:30</td></tr>
+                            <tr><td>Събота</td><td>09:00 - 13:00</td></tr>
+                            <tr><td>Неделя</td><td>Почивен ден</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="map-placeholder fade-in">
+                <div class="map-icon">&#9906;</div>
+                <p>бул. Цариградско шосе 245, 1138 София, България</p>
+                <a href="https://maps.google.com/?q=42.6977,23.3219" target="_blank" rel="noopener">Отвори в Google Maps &#8594;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-subtitle fade-in" style="text-align:center;">Често задавани въпроси</div>
+            <h2 class="section-title fade-in" style="text-align:center;">ЧЗВ</h2>
+            <div class="section-line fade-in" style="margin:0 auto 50px;"></div>
+            <div class="faq-grid">
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Какъв е минималният обем за поръчка?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>За търговски клиенти минималната поръчка е 50 кг на продукт. За HoReCa сектора предлагаме по-гъвкави условия. Свържете се с нашия търговски отдел за индивидуална оферта.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Предлагате ли доставка до врата?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, разполагаме със собствен хладилен автопарк и осигуряваме доставки до всяка точка в България. Доставката е безплатна при поръчки над 500 лв.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Мога ли да поръчам продукти с частна марка (private label)?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, предлагаме производство на месни продукти под частна марка (private label). Осигуряваме пълно обслужване от разработка на рецептура до дизайн на опаковката.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Какви сертификати притежавате?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Притежаваме сертификати ISO 9001:2015, ISO 22000:2018, HACCP и отговаряме на всички изисквания на БДС. Повече информация ще намерите на нашата страница <a href="quality.html" style="color:#D4A574;">Качество</a>.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Как да стана дистрибутор на Булфудс?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>За дистрибуторско партньорство, моля попълнете формата за запитване или се свържете директно с нашия търговски отдел на sales@bulfoods-delikatesi.bg. Ще ви изпратим нашите условия и каталог.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <h3>Експортирате ли в чужбина?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, експортираме в повече от 10 държави в Европа. Нашите продукти отговарят на всички EU регулации за безопасност на храните. Свържете се с нас за повече информация.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Булфудс Деликатеси</h4>
+                <p>Производител на висококачествени месни деликатеси от 1965 година. Традиция, качество и вкус в всяко хапка.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>бул. Цариградско шосе 245</p>
+                <p>1138 София, България</p>
+                <p>Тел: +359 2 971 2345</p>
+                <p>Email: info@bulfoods-delikatesi.bg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Булфудс Деликатеси ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

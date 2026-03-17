@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Родопско Месо — Сертифицирано месо от БГ ферми</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;600;700;900&family=Bitter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --dark-oak: #2C1810;
+            --smoked: #C4956A;
+            --parchment: #F5E6D3;
+            --white: #FFFDF9;
+            --red-meat: #8B2500;
+        }
+        body { font-family: 'Bitter', serif; color: var(--dark-oak); background: var(--parchment); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Vollkorn', serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Kraft paper texture */
+        .kraft-bg {
+            background-color: var(--parchment);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(44, 24, 16, 0.95); backdrop-filter: blur(10px);
+            padding: 0 2rem; display: flex; align-items: center; justify-content: space-between;
+            height: 70px; border-bottom: 3px solid var(--smoked);
+        }
+        .nav-brand { font-family: 'Vollkorn', serif; font-size: 1.5rem; font-weight: 900; color: var(--parchment); letter-spacing: 1px; }
+        .nav-brand span { color: var(--smoked); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--parchment); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--smoked); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--smoked); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--smoked); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--parchment); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 70px 2rem 2rem;
+            background: linear-gradient(135deg, var(--dark-oak) 0%, #4A2820 50%, var(--dark-oak) 100%);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=1600&q=80') center/cover;
+            opacity: 0.25; filter: saturate(0.6);
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(44,24,16,0.3) 0%, rgba(44,24,16,0.8) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 850px; }
+        .origin-badge {
+            display: inline-block; background: var(--smoked); color: var(--dark-oak);
+            padding: 0.5rem 1.5rem; border-radius: 2px; font-family: 'Vollkorn', serif;
+            font-weight: 700; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 1.5rem; border: 1px solid rgba(44,24,16,0.2);
+        }
+        .hero h1 { font-size: 3.5rem; color: var(--parchment); line-height: 1.15; margin-bottom: 1.5rem; font-weight: 900; }
+        .hero h1 em { font-style: normal; color: var(--smoked); }
+        .hero p { color: rgba(245,230,211,0.85); font-size: 1.2rem; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-cta { display: inline-block; background: var(--smoked); color: var(--dark-oak); padding: 1rem 2.5rem; font-family: 'Vollkorn', serif; font-weight: 700; font-size: 1.1rem; border: none; cursor: pointer; transition: all 0.3s; }
+        .hero-cta:hover { background: var(--parchment); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+
+        /* Butcher divider */
+        .divider { text-align: center; padding: 1rem 0; font-size: 1.5rem; color: var(--smoked); letter-spacing: 1rem; }
+
+        /* Categories */
+        .section { padding: 5rem 2rem; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .section-sub { text-align: center; color: var(--smoked); font-size: 1.1rem; margin-bottom: 3rem; font-family: 'Vollkorn', serif; }
+        .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .cat-card {
+            background: var(--white); border: 1px solid rgba(196,149,106,0.3);
+            overflow: hidden; transition: all 0.4s; position: relative;
+        }
+        .cat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(44,24,16,0.15); }
+        .cat-img { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .cat-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(44,24,16,0.6) 0%, transparent 60%); }
+        .cat-body { padding: 1.5rem; text-align: center; }
+        .cat-body h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .cat-body p { font-size: 0.9rem; color: #6B5242; }
+        .cat-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+        /* Process */
+        .process-bg { background: var(--dark-oak); color: var(--parchment); }
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .process-step { text-align: center; position: relative; }
+        .process-step::after {
+            content: '→'; position: absolute; right: -1.2rem; top: 2rem;
+            font-size: 1.5rem; color: var(--smoked);
+        }
+        .process-step:last-child::after { display: none; }
+        .step-num { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--smoked); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-family: 'Vollkorn', serif; font-size: 1.5rem; font-weight: 700; color: var(--smoked); }
+        .process-step h4 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--smoked); }
+        .process-step p { font-size: 0.85rem; opacity: 0.8; }
+
+        /* Why us */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .why-card { background: var(--white); padding: 2rem; border-left: 4px solid var(--smoked); }
+        .why-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .why-card p { font-size: 0.9rem; color: #6B5242; }
+        .why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+        /* Partners */
+        .partners { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; max-width: 900px; margin: 2rem auto 0; align-items: center; }
+        .partner-logo {
+            background: var(--white); padding: 1.2rem 2rem; border: 1px solid rgba(196,149,106,0.3);
+            font-family: 'Vollkorn', serif; font-weight: 700; font-size: 0.95rem;
+            color: var(--smoked); letter-spacing: 1px; opacity: 0.7; transition: opacity 0.3s;
+        }
+        .partner-logo:hover { opacity: 1; }
+
+        /* Footer */
+        footer {
+            background: var(--dark-oak); color: var(--parchment); padding: 3rem 2rem 1.5rem;
+            border-top: 4px solid var(--smoked);
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto 2rem; }
+        .footer-col h4 { font-family: 'Vollkorn', serif; color: var(--smoked); margin-bottom: 1rem; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; opacity: 0.8; display: block; margin-bottom: 0.4rem; }
+        .footer-col a:hover { opacity: 1; color: var(--smoked); }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(196,149,106,0.2); font-size: 0.8rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: rgba(44,24,16,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .hero h1 { font-size: 2.2rem; }
+            .categories { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-step::after { display: none; }
+            .why-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Родопско <span>Месо</span></a>
+        <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="origin-badge">&#9733; Сертифицирано месо от БГ ферми &#9733;</div>
+            <h1>Качествено <em>месо на едро</em> от родопски ферми</h1>
+            <p>Повече от 25 години доставяме прясно, проследимо месо на ресторанти, хотели и магазини в цяла България.</p>
+            <a href="products.html" class="hero-cta">Вижте продуктите &#8594;</a>
+        </div>
+    </section>
+
+    <div class="divider kraft-bg">&#9644; &#9670; &#9644;</div>
+
+    <section class="section kraft-bg">
+        <h2 class="section-title fade-in">Месни категории</h2>
+        <p class="section-sub fade-in">Избрано месо директно от българските ферми</p>
+        <div class="categories">
+            <div class="cat-card fade-in">
+                <div class="cat-img" style="background-image: url('https://images.unsplash.com/photo-1588347818036-558601350947?w=600&q=80')"></div>
+                <div class="cat-body">
+                    <span class="cat-icon">&#129385;</span>
+                    <h3>Телешко</h3>
+                    <p>Висококачествено телешко от пасищно отглеждани крави</p>
+                </div>
+            </div>
+            <div class="cat-card fade-in">
+                <div class="cat-img" style="background-image: url('https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=600&q=80')"></div>
+                <div class="cat-body">
+                    <span class="cat-icon">&#129385;</span>
+                    <h3>Свинско</h3>
+                    <p>Свинско месо от сертифицирани стопанства</p>
+                </div>
+            </div>
+            <div class="cat-card fade-in">
+                <div class="cat-img" style="background-image: url('https://images.unsplash.com/photo-1619539465730-fea9ebf950f8?w=600&q=80')"></div>
+                <div class="cat-body">
+                    <span class="cat-icon">&#129385;</span>
+                    <h3>Агнешко</h3>
+                    <p>Родопско агнешко с неповторим вкус и аромат</p>
+                </div>
+            </div>
+            <div class="cat-card fade-in">
+                <div class="cat-img" style="background-image: url('https://images.unsplash.com/photo-1604503468506-a8da13d82571?w=600&q=80')"></div>
+                <div class="cat-body">
+                    <span class="cat-icon">&#129383;</span>
+                    <h3>Пилешко</h3>
+                    <p>Пресни пилешки разфасовки от свободно отглеждани птици</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process-bg">
+        <h2 class="section-title fade-in" style="color: var(--parchment);">От фермата до вашата кухня</h2>
+        <p class="section-sub fade-in">Проследим процес на всяка стъпка</p>
+        <div class="process-grid">
+            <div class="process-step fade-in">
+                <div class="step-num">1</div>
+                <h4>Ферма</h4>
+                <p>Избрани български ферми с пасищно отглеждане</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-num">2</div>
+                <h4>Контрол</h4>
+                <p>Ветеринарен контрол и HACCP сертификация</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-num">3</div>
+                <h4>Разфасоване</h4>
+                <p>Професионално разфасоване в наш цех</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-num">4</div>
+                <h4>Доставка</h4>
+                <p>Хладилна верига до вашия обект</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section kraft-bg">
+        <h2 class="section-title fade-in">Защо да изберете нас</h2>
+        <p class="section-sub fade-in">Доверие, изградено с години опит</p>
+        <div class="why-grid">
+            <div class="why-card fade-in">
+                <span class="why-icon">&#9745;</span>
+                <h3>100% Български произход</h3>
+                <p>Работим само с проверени български ферми. Всяко парче месо е с доказан произход и пълна проследимост.</p>
+            </div>
+            <div class="why-card fade-in">
+                <span class="why-icon">&#10052;</span>
+                <h3>Непрекъсната хладилна верига</h3>
+                <p>От кланицата до вашата врата — температурата е контролирана на всяка стъпка с модерен автопарк.</p>
+            </div>
+            <div class="why-card fade-in">
+                <span class="why-icon">&#9733;</span>
+                <h3>25+ години опит</h3>
+                <p>Семеен бизнес с традиции в месопреработката. Обслужваме над 300 обекта в цяла България.</p>
+            </div>
+            <div class="why-card fade-in">
+                <span class="why-icon">&#128203;</span>
+                <h3>ISO & HACCP сертификати</h3>
+                <p>Пълна сертификация по международни стандарти за безопасност на храните.</p>
+            </div>
+            <div class="why-card fade-in">
+                <span class="why-icon">&#128666;</span>
+                <h3>Доставка до 24 часа</h3>
+                <p>Собствен автопарк с хладилни камиони. Доставяме в рамките на 24 часа в цяла България.</p>
+            </div>
+            <div class="why-card fade-in">
+                <span class="why-icon">&#128176;</span>
+                <h3>Конкурентни цени на едро</h3>
+                <p>Директни доставки от фермите, без посредници. Гъвкави ценови условия за редовни клиенти.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white);">
+        <h2 class="section-title fade-in">Доверяват ни се</h2>
+        <p class="section-sub fade-in">Партньори от HoReCa сектора и търговските вериги</p>
+        <div class="partners">
+            <div class="partner-logo fade-in">ХОТЕЛ РОДОПА</div>
+            <div class="partner-logo fade-in">РЕСТОРАНТ ЧЕВЕРМЕТО</div>
+            <div class="partner-logo fade-in">МЕСАРНИЦА БАЛКАН</div>
+            <div class="partner-logo fade-in">ВЕРИГА ФРЕШКО</div>
+            <div class="partner-logo fade-in">КЕТЪРИНГ СОФРА</div>
+            <div class="partner-logo fade-in">ХОТЕЛ ПИРИН ПАЛАС</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Родопско Месо</h4>
+                <p>Артизанска кланица и месопреработка с традиции от 1998 година.</p>
+                <p style="margin-top: 1rem;">ЕИК: 123456789</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>&#9742; +359 899 123 456</p>
+                <p>&#9993; info@rodopsko-meso.bg</p>
+                <p>&#9872; с. Широка Лъка, обл. Смолян</p>
+                <p>Пн-Пт: 06:00 — 18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Родопско Месо ЕООД. Всички права запазени.
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукти — Родопско Месо</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;600;700;900&family=Bitter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --dark-oak: #2C1810; --smoked: #C4956A; --parchment: #F5E6D3; --white: #FFFDF9; --red-meat: #8B2500; }
+        body { font-family: 'Bitter', serif; color: var(--dark-oak); background: var(--parchment); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Vollkorn', serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .kraft-bg {
+            background-color: var(--parchment);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(44,24,16,0.95); backdrop-filter: blur(10px); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 70px; border-bottom: 3px solid var(--smoked); }
+        .nav-brand { font-family: 'Vollkorn', serif; font-size: 1.5rem; font-weight: 900; color: var(--parchment); letter-spacing: 1px; }
+        .nav-brand span { color: var(--smoked); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--parchment); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--smoked); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--smoked); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--smoked); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--parchment); }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 2rem 3rem; text-align: center;
+            background: var(--dark-oak); color: var(--parchment);
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1551028150-64b9f398f678?w=1600&q=80') center/cover;
+            opacity: 0.15;
+        }
+        .page-header h1 { position: relative; font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .page-header p { position: relative; color: var(--smoked); font-size: 1.1rem; }
+
+        /* Butcher Diagram */
+        .diagram-section { padding: 4rem 2rem; background: var(--white); text-align: center; }
+        .cow-diagram {
+            max-width: 600px; margin: 2rem auto; position: relative;
+            background: var(--parchment); border: 2px solid var(--smoked); padding: 2rem; border-radius: 4px;
+        }
+        .cow-body {
+            width: 400px; height: 220px; margin: 0 auto; position: relative;
+            border: 2px solid var(--dark-oak); border-radius: 80px 30px 30px 80px;
+            background: linear-gradient(135deg, rgba(196,149,106,0.2), rgba(196,149,106,0.05));
+        }
+        .cow-head { position: absolute; left: -50px; top: 30px; width: 70px; height: 80px; border: 2px solid var(--dark-oak); border-radius: 50% 20px 30px 50%; background: rgba(196,149,106,0.15); }
+        .cow-leg { position: absolute; bottom: -50px; width: 20px; height: 55px; border: 2px solid var(--dark-oak); border-radius: 0 0 5px 5px; background: rgba(196,149,106,0.1); }
+        .cow-leg:nth-child(2) { left: 60px; }
+        .cow-leg:nth-child(3) { left: 120px; }
+        .cow-leg:nth-child(4) { right: 80px; }
+        .cow-leg:nth-child(5) { right: 20px; }
+        .cut-label {
+            position: absolute; font-family: 'Vollkorn', serif; font-size: 0.7rem;
+            font-weight: 700; color: var(--dark-oak); background: rgba(245,230,211,0.9);
+            padding: 2px 6px; border: 1px dashed var(--smoked); white-space: nowrap;
+        }
+        .cut-line { position: absolute; border-left: 1px dashed var(--dark-oak); }
+        .cut-1 { top: 15px; left: 30px; } /* шия */
+        .cut-2 { top: 10px; left: 130px; } /* гръб */
+        .cut-3 { top: 10px; right: 100px; } /* бут */
+        .cut-4 { bottom: 20px; left: 100px; } /* гърди */
+        .cut-5 { top: 60px; left: 200px; } /* филе */
+        .cut-6 { bottom: 20px; right: 60px; } /* кюфтета */
+        .cut-line-1 { top: 0; left: 90px; height: 100%; }
+        .cut-line-2 { top: 0; left: 200px; height: 100%; }
+        .cut-line-3 { top: 0; right: 120px; height: 100%; }
+        .cut-line-h { top: 50%; left: 0; width: 100%; border-left: none; border-top: 1px dashed var(--dark-oak); }
+
+        /* Products Table */
+        .products-section { padding: 3rem 2rem 5rem; max-width: 1100px; margin: 0 auto; }
+        .category-block { margin-bottom: 3rem; }
+        .category-header {
+            display: flex; align-items: center; gap: 1rem;
+            background: var(--dark-oak); color: var(--parchment); padding: 1rem 1.5rem;
+            margin-bottom: 0; font-family: 'Vollkorn', serif; font-size: 1.4rem; font-weight: 700;
+        }
+        .category-header span { font-size: 1.8rem; }
+        table { width: 100%; border-collapse: collapse; background: var(--white); }
+        th { background: var(--smoked); color: var(--dark-oak); padding: 0.8rem 1rem; text-align: left; font-family: 'Vollkorn', serif; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(196,149,106,0.2); font-size: 0.9rem; }
+        tr:hover td { background: rgba(196,149,106,0.08); }
+        .price { font-weight: 700; color: var(--red-meat); font-family: 'Vollkorn', serif; font-size: 1rem; }
+
+        /* Bulk info */
+        .bulk-info {
+            background: var(--dark-oak); color: var(--parchment); padding: 3rem 2rem; text-align: center;
+        }
+        .bulk-info h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .bulk-info p { max-width: 600px; margin: 0 auto 1.5rem; opacity: 0.85; }
+        .bulk-cta { display: inline-block; background: var(--smoked); color: var(--dark-oak); padding: 0.9rem 2rem; font-family: 'Vollkorn', serif; font-weight: 700; font-size: 1rem; transition: all 0.3s; }
+        .bulk-cta:hover { background: var(--parchment); }
+
+        /* Footer */
+        footer { background: var(--dark-oak); color: var(--parchment); padding: 3rem 2rem 1.5rem; border-top: 4px solid var(--smoked); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto 2rem; }
+        .footer-col h4 { font-family: 'Vollkorn', serif; color: var(--smoked); margin-bottom: 1rem; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; opacity: 0.8; display: block; margin-bottom: 0.4rem; }
+        .footer-col a:hover { opacity: 1; color: var(--smoked); }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(196,149,106,0.2); font-size: 0.8rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: rgba(44,24,16,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .page-header h1 { font-size: 2rem; }
+            .cow-body { width: 280px; height: 160px; }
+            .cow-diagram { padding: 1rem; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 0.5rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Родопско <span>Месо</span></a>
+        <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html" class="active">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Нашите продукти</h1>
+        <p>Пресни месни разфасовки на едро за професионалисти</p>
+    </div>
+
+    <section class="diagram-section fade-in">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Разфасовки на телешко</h2>
+        <p style="color: var(--smoked); margin-bottom: 1rem;">Професионално разфасоване по международни стандарти</p>
+        <div class="cow-diagram">
+            <div class="cow-body">
+                <div class="cow-head"></div>
+                <div class="cow-leg"></div>
+                <div class="cow-leg"></div>
+                <div class="cow-leg"></div>
+                <div class="cow-leg"></div>
+                <div class="cut-label cut-1">ШИЯ</div>
+                <div class="cut-label cut-2">ГРЪБНА ЧАСТ</div>
+                <div class="cut-label cut-3">БУТ</div>
+                <div class="cut-label cut-4">ГРЪДНА ЧАСТ</div>
+                <div class="cut-label cut-5">ФИЛЕ</div>
+                <div class="cut-label cut-6">КАЙМА</div>
+                <div class="cut-line cut-line-1"></div>
+                <div class="cut-line cut-line-2"></div>
+                <div class="cut-line cut-line-3"></div>
+                <div class="cut-line cut-line-h"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="products-section">
+        <!-- Телешко -->
+        <div class="category-block fade-in">
+            <div class="category-header"><span>&#129385;</span> Телешко месо</div>
+            <table>
+                <thead>
+                    <tr><th>Продукт</th><th>Разфасовка</th><th>Мин. количество</th><th>Цена/кг</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Телешко филе</td><td>Вакуумирано, 2-3 кг</td><td>10 кг</td><td class="price">38.90 лв</td></tr>
+                    <tr><td>Телешки бут</td><td>Обезкостен, 5-8 кг</td><td>20 кг</td><td class="price">22.50 лв</td></tr>
+                    <tr><td>Телешка шия</td><td>С кост, 3-5 кг</td><td>15 кг</td><td class="price">16.80 лв</td></tr>
+                    <tr><td>Телешка кайма</td><td>Пресна, 1 кг пакети</td><td>20 кг</td><td class="price">14.90 лв</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Свинско -->
+        <div class="category-block fade-in">
+            <div class="category-header"><span>&#129385;</span> Свинско месо</div>
+            <table>
+                <thead>
+                    <tr><th>Продукт</th><th>Разфасовка</th><th>Мин. количество</th><th>Цена/кг</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Свинско бон филе</td><td>Вакуумирано, 1.5-2 кг</td><td>10 кг</td><td class="price">19.90 лв</td></tr>
+                    <tr><td>Свински бут</td><td>Обезкостен, 4-6 кг</td><td>20 кг</td><td class="price">13.50 лв</td></tr>
+                    <tr><td>Свинска вратна пържола</td><td>Нарязана, 1 кг пакети</td><td>15 кг</td><td class="price">15.80 лв</td></tr>
+                    <tr><td>Свинска плешка</td><td>С кост, 3-5 кг</td><td>20 кг</td><td class="price">11.90 лв</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Агнешко -->
+        <div class="category-block fade-in">
+            <div class="category-header"><span>&#129385;</span> Агнешко месо</div>
+            <table>
+                <thead>
+                    <tr><th>Продукт</th><th>Разфасовка</th><th>Мин. количество</th><th>Цена/кг</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Агнешки бут</td><td>С кост, 2-3 кг</td><td>10 кг</td><td class="price">26.90 лв</td></tr>
+                    <tr><td>Агнешко каре</td><td>Френско каре, 0.8-1.2 кг</td><td>8 кг</td><td class="price">32.50 лв</td></tr>
+                    <tr><td>Агнешка плешка</td><td>Обезкостена, 1.5-2 кг</td><td>10 кг</td><td class="price">24.80 лв</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Пилешко -->
+        <div class="category-block fade-in">
+            <div class="category-header"><span>&#129383;</span> Пилешко месо</div>
+            <table>
+                <thead>
+                    <tr><th>Продукт</th><th>Разфасовка</th><th>Мин. количество</th><th>Цена/кг</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Пилешко филе</td><td>Охладено, 1 кг пакети</td><td>20 кг</td><td class="price">12.90 лв</td></tr>
+                    <tr><td>Пилешки бутчета</td><td>Охладени, 5 кг кашон</td><td>20 кг</td><td class="price">7.50 лв</td></tr>
+                    <tr><td>Пилешки крилца</td><td>Охладени, 5 кг кашон</td><td>20 кг</td><td class="price">6.90 лв</td></tr>
+                    <tr><td>Цяло пиле</td><td>Охладено, 1.4-1.8 кг</td><td>30 кг</td><td class="price">6.50 лв</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <section class="bulk-info fade-in">
+        <h2>Поръчки на едро</h2>
+        <p>При редовни поръчки над 200 кг седмично предлагаме индивидуални ценови условия. Свържете се с нашия търговски отдел за персонална оферта.</p>
+        <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: 2rem;">Минимална поръчка: 50 кг | Безплатна доставка над 150 кг | Разсрочено плащане за редовни клиенти</p>
+        <a href="contact.html" class="bulk-cta">Поискайте оферта &#8594;</a>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Родопско Месо</h4>
+                <p>Артизанска кланица и месопреработка с традиции от 1998 година.</p>
+                <p style="margin-top: 1rem;">ЕИК: 123456789</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>&#9742; +359 899 123 456</p>
+                <p>&#9993; info@rodopsko-meso.bg</p>
+                <p>&#9872; с. Широка Лъка, обл. Смолян</p>
+                <p>Пн-Пт: 06:00 — 18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Родопско Месо ЕООД. Всички права запазени.</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

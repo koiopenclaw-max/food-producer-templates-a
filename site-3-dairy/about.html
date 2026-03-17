@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — Балкан Милк | Млечни продукти от 100% българско мляко</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #F0F4F8; color: #333; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .nav-logo { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: #2E86AB; text-decoration: none; }
+        .nav-logo span { color: #87CEAB; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #2E86AB; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #2E86AB; cursor: pointer; }
+
+        .page-hero { padding: 140px 24px 60px; text-align: center; background: linear-gradient(170deg, #e8f4f0 0%, #d4eaf7 50%, #F0F4F8 100%); }
+        .page-hero h1 { font-size: 2.8rem; color: #1a3a4a; margin-bottom: 14px; }
+        .page-hero p { font-size: 1.1rem; color: #6a8a9a; max-width: 600px; margin: 0 auto; }
+
+        section { padding: 80px 24px; }
+        .section-title { font-size: 2.2rem; color: #1a3a4a; margin-bottom: 12px; }
+        .section-sub { color: #6a8a9a; font-size: 1.05rem; margin-bottom: 40px; line-height: 1.7; }
+
+        /* STORY */
+        .story-section { max-width: 1100px; margin: 0 auto; }
+        .story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px; }
+        .story-row.reverse { direction: rtl; }
+        .story-row.reverse > * { direction: ltr; }
+        .story-img { width: 100%; border-radius: 24px; box-shadow: 0 16px 60px rgba(0,0,0,0.1); }
+        .story-text h2 { font-size: 1.8rem; color: #1a3a4a; margin-bottom: 16px; }
+        .story-text p { color: #5a7a8a; font-size: 1rem; line-height: 1.8; margin-bottom: 14px; }
+
+        /* JOURNEY */
+        .journey-section { background: #fff; }
+        .journey-title { text-align: center; }
+        .journey-sub { text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .journey-steps { max-width: 900px; margin: 0 auto; position: relative; }
+        .journey-steps::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #87CEAB, #2E86AB); transform: translateX(-50%); border-radius: 3px; }
+        .journey-step { display: flex; align-items: center; margin-bottom: 50px; position: relative; }
+        .journey-step:nth-child(odd) { flex-direction: row; }
+        .journey-step:nth-child(even) { flex-direction: row-reverse; }
+        .journey-step-content { width: 45%; padding: 28px; background: #F0F4F8; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+        .journey-step-content h3 { color: #2E86AB; font-size: 1.15rem; margin-bottom: 8px; }
+        .journey-step-content p { color: #6a8a9a; font-size: 0.92rem; line-height: 1.6; }
+        .journey-dot { width: 20px; height: 20px; border-radius: 50%; background: #2E86AB; border: 4px solid #fff; box-shadow: 0 0 0 3px #87CEAB; position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; }
+        .journey-spacer { width: 45%; }
+
+        /* FARMERS */
+        .farmers-section { background: linear-gradient(180deg, #F0F4F8 0%, #e4f2ec 100%); text-align: center; }
+        .farmers-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .farmer-card { background: #fff; border-radius: 22px; padding: 30px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .farmer-card:hover { transform: translateY(-4px); }
+        .farmer-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 4px solid #87CEAB; }
+        .farmer-card h4 { color: #1a3a4a; margin-bottom: 4px; }
+        .farmer-card .region { font-size: 0.85rem; color: #2E86AB; font-weight: 600; margin-bottom: 10px; }
+        .farmer-card p { font-size: 0.88rem; color: #6a8a9a; line-height: 1.5; }
+
+        /* FACILITY */
+        .facility-section { max-width: 1100px; margin: 0 auto; }
+        .facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+        .facility-card { background: #fff; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .facility-card:hover { transform: translateY(-4px); }
+        .facility-icon { font-size: 2.5rem; margin-bottom: 14px; }
+        .facility-card h4 { color: #2E86AB; margin-bottom: 8px; font-size: 1.05rem; }
+        .facility-card p { color: #6a8a9a; font-size: 0.88rem; line-height: 1.5; }
+
+        /* SUSTAINABILITY */
+        .sustain-section { background: #2E86AB; color: #fff; text-align: center; }
+        .sustain-section .section-title { color: #fff; }
+        .sustain-section .section-sub { color: rgba(255,255,255,0.75); max-width: 650px; margin-left: auto; margin-right: auto; }
+        .sustain-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+        .sustain-card { background: rgba(255,255,255,0.1); border-radius: 20px; padding: 28px; backdrop-filter: blur(4px); }
+        .sustain-card h4 { color: #87CEAB; margin-bottom: 8px; font-size: 1.1rem; }
+        .sustain-card p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.6; }
+
+        footer { background: #1a3a4a; color: rgba(255,255,255,0.7); padding: 50px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .footer-col h4 { font-family: 'Quicksand', sans-serif; color: #87CEAB; margin-bottom: 14px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 8px; line-height: 1.5; }
+        .footer-col a:hover { color: #87CEAB; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; padding: 20px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .story-row, .story-row.reverse { grid-template-columns: 1fr; direction: ltr; }
+            .journey-steps::before { left: 20px; }
+            .journey-step, .journey-step:nth-child(even) { flex-direction: row; }
+            .journey-dot { left: 20px; transform: translateX(-50%); }
+            .journey-step-content { width: 100%; margin-left: 50px; }
+            .journey-spacer { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Балкан<span>Милк</span></a>
+            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html" class="active">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>За нас</h1>
+        <p>Историята на Балкан Милк е история на любов към българската земя, традиция и чистото мляко.</p>
+    </section>
+
+    <!-- STORY -->
+    <section>
+        <div class="story-section">
+            <div class="story-row fade-in">
+                <div class="story-text">
+                    <h2>Нашата история</h2>
+                    <p>Балкан Милк е основана през 1998 г. в подножието на Родопите, където чистият планински въздух и богатите пасища създават перфектните условия за производство на мляко с изключително качество.</p>
+                    <p>Започнахме като малка семейна мандра с визия — да съхраним автентичния вкус на българските млечни продукти, като същевременно внедрим най-съвременните стандарти за безопасност и качество.</p>
+                    <p>Днес Балкан Милк е сред водещите производители на млечни продукти в България, но духът на семейната грижа и отдадеността към качеството остава непроменен.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80" alt="Пасища" class="story-img">
+            </div>
+
+            <div class="story-row reverse fade-in">
+                <div class="story-text">
+                    <h2>Нашата мисия</h2>
+                    <p>Вярваме, че всяко българско семейство заслужава достъп до чисти, натурални млечни продукти, произведени от 100% българско мляко.</p>
+                    <p>Нашата мисия е да поддържаме живо наследството на българското млекопроизводство, като подкрепяме местните фермери и инвестираме в устойчиво земеделие. Всяка капка мляко, която преработваме, идва от български ферми, с които работим в тясно партньорство.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1595981234058-a9302fb97229?w=600&q=80" alt="Млечни продукти" class="story-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="journey-section">
+        <h2 class="section-title journey-title fade-in">От пасището до масата</h2>
+        <p class="section-sub journey-sub fade-in">Проследете пътя на нашето мляко — от зелените пасища до вашия дом.</p>
+
+        <div class="journey-steps">
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>1. Пасищата</h3>
+                    <p>Нашите партньорски ферми отглеждат кравите на свободен въздух, хранени с естествени фуражи и чиста планинска вода.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>2. Доенето</h3>
+                    <p>Млякото се добива с модерни доилни системи в хигиенични условия и веднага се охлажда до 4°C.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>3. Транспортът</h3>
+                    <p>Специализирани хладилни цистерни доставят млякото до нашия завод в рамките на часове, гарантирайки свежест.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>4. Лабораторията</h3>
+                    <p>Всяка доставка се тества в нашата лаборатория за качество, състав и безопасност, преди да постъпи в производството.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>5. Производството</h3>
+                    <p>С внимание и опит, нашите майстори превръщат прясното мляко в сирене, кашкавал, кисело мляко и масло.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-step-content">
+                    <h3>6. Вашата маса</h3>
+                    <p>Готовите продукти достигат до над 4 500 търговски обекта в цялата страна, запазвайки свежест и качество.</p>
+                </div>
+                <div class="journey-dot"></div>
+                <div class="journey-spacer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FARMERS -->
+    <section class="farmers-section">
+        <h2 class="section-title fade-in">Нашите фермери</h2>
+        <p class="section-sub fade-in" style="text-align:center; max-width:600px; margin:0 auto 40px;">Работим с над 120 български ферми, които споделят нашата страст към качеството.</p>
+        <div class="farmers-grid">
+            <div class="farmer-card fade-in">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Фермер">
+                <h4>Стоян Петров</h4>
+                <div class="region">Родопи</div>
+                <p>„Работя с Балкан Милк от 15 години. Те ценят качеството и ни подкрепят с технологии и обучения."</p>
+            </div>
+            <div class="farmer-card fade-in">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Фермер">
+                <h4>Мария Иванова</h4>
+                <div class="region">Тракия</div>
+                <p>„Партньорството с Балкан Милк ни позволи да модернизираме фермата и да повишим качеството на млякото."</p>
+            </div>
+            <div class="farmer-card fade-in">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Фермер">
+                <h4>Георги Димитров</h4>
+                <div class="region">Стара Планина</div>
+                <p>„Нашите крави пасат на 800 м. надморска височина. Млякото има неповторим вкус, който Балкан Милк цени."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITY -->
+    <section>
+        <div class="facility-section">
+            <h2 class="section-title fade-in" style="text-align:center;">Модерно производство</h2>
+            <p class="section-sub fade-in" style="text-align:center; max-width:600px; margin:0 auto 40px;">Нашият завод съчетава традиция с най-съвременни технологии.</p>
+            <div class="facility-grid">
+                <div class="facility-card fade-in">
+                    <div class="facility-icon">🏭</div>
+                    <h4>5 000 м² площ</h4>
+                    <p>Модерен производствен комплекс с отделни зони за всеки продукт и стриктен хигиенен контрол.</p>
+                </div>
+                <div class="facility-card fade-in">
+                    <div class="facility-icon">🔬</div>
+                    <h4>Собствена лаборатория</h4>
+                    <p>Акредитирана лаборатория за микробиологичен и физико-химичен анализ на всяка партида.</p>
+                </div>
+                <div class="facility-card fade-in">
+                    <div class="facility-icon">❄️</div>
+                    <h4>Хладилен склад</h4>
+                    <p>800 м² хладилно пространство, осигуряващо непрекъсната хладилна верига от производството до доставката.</p>
+                </div>
+                <div class="facility-card fade-in">
+                    <div class="facility-icon">♻️</div>
+                    <h4>Пречиствателна станция</h4>
+                    <p>Собствена пречиствателна станция за отпадни води, гарантираща нулево замърсяване на околната среда.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUSTAINABILITY -->
+    <section class="sustain-section">
+        <h2 class="section-title fade-in">Устойчивост</h2>
+        <p class="section-sub fade-in">Грижата за природата е в основата на нашата дейност.</p>
+        <div class="sustain-grid">
+            <div class="sustain-card fade-in">
+                <h4>Зелена енергия</h4>
+                <p>30% от енергията в нашия завод идва от слънчеви панели. До 2028 г. планираме 60% възобновяема енергия.</p>
+            </div>
+            <div class="sustain-card fade-in">
+                <h4>Намален отпечатък</h4>
+                <p>Използваме рециклируеми опаковки и намалихме пластмасата в опаковките с 40% от 2020 г.</p>
+            </div>
+            <div class="sustain-card fade-in">
+                <h4>Подкрепа за фермерите</h4>
+                <p>Инвестираме в програми за обучение и модернизация на партньорските ферми за устойчиво животновъдство.</p>
+            </div>
+            <div class="sustain-card fade-in">
+                <h4>Водна ефективност</h4>
+                <p>Внедрихме системи за рециклиране на водата, намалявайки потреблението с 35% за последните 5 години.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Балкан Милк</h4>
+                <p>Млечни продукти от 100% българско мляко. Традиция, качество и грижа за природата от 1998 г.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>ул. Млечен път 15, Пловдив 4000</p>
+                <p>Тел: +359 32 123 456</p>
+                <p>Email: info@balkanmilk.bg</p>
+            </div>
+            <div class="footer-col">
+                <h4>Работно време</h4>
+                <p>Понеделник - Петък: 08:00 - 17:00</p>
+                <p>Събота: 09:00 - 13:00</p>
+                <p>Неделя: Почивен ден</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Балкан Милк ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукти — БиоГрадина | Био зеленчуци</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --green: #1B5E20; --light-green: #F1F8E9; --orange: #FF6F00; --white: #FFFFFF; --gray: #333; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--gray); background: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Nunito Sans', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); z-index: 1000; box-shadow: 0 2px 20px rgba(27,94,32,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .logo { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--green); display: flex; align-items: center; gap: 8px; }
+        .logo-leaf { width: 32px; height: 32px; background: var(--green); border-radius: 50% 5px 50% 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--gray); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--green); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: var(--green); border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+        }
+        /* PAGE HEADER */
+        .page-header { padding: 120px 24px 60px; background: linear-gradient(135deg, var(--light-green), #E8F5E9); text-align: center; position: relative; overflow: hidden; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 900; color: var(--green); margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto; }
+        .page-header-blob { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(27,94,32,0.06); }
+        .page-header-blob.b1 { top: -60px; right: -40px; }
+        .page-header-blob.b2 { bottom: -80px; left: -60px; width: 300px; height: 300px; background: rgba(255,111,0,0.05); }
+        /* CATEGORIES */
+        .categories { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 30px 24px; max-width: 900px; margin: 0 auto; }
+        .cat-btn { padding: 10px 22px; border-radius: 50px; border: 2px solid var(--green); background: transparent; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .cat-btn:hover, .cat-btn.active { background: var(--green); color: white; }
+        /* PRODUCT GRID */
+        .section { padding: 40px 24px 80px; }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 800; color: var(--green); margin-bottom: 40px; }
+        .product-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(27,94,32,0.14); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .product-card-body { padding: 20px; }
+        .product-card-body h3 { font-size: 1.15rem; color: var(--green); margin-bottom: 6px; }
+        .product-card-body .season-info { font-size: 0.82rem; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
+        .product-card-body p { font-size: 0.88rem; color: #666; line-height: 1.5; }
+        .product-badge { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; box-shadow: 0 4px 12px rgba(27,94,32,0.3); }
+        /* SEASONAL CALENDAR */
+        .bg-light { background: var(--light-green); }
+        .blob-divider { width: 100%; overflow: hidden; line-height: 0; margin-top: -2px; }
+        .blob-divider svg { display: block; width: 100%; height: auto; }
+        .calendar-grid { max-width: 1100px; margin: 0 auto; overflow-x: auto; }
+        .calendar-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .calendar-table th { background: var(--green); color: white; padding: 12px 8px; font-family: 'Nunito Sans', sans-serif; font-weight: 700; font-size: 0.8rem; text-align: center; }
+        .calendar-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #E8F5E9; }
+        .calendar-table tr:hover { background: rgba(27,94,32,0.04); }
+        .calendar-table td:first-child { text-align: left; font-weight: 700; color: var(--green); white-space: nowrap; padding-left: 12px; }
+        .cal-dot { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--green); }
+        .cal-dot.peak { background: var(--orange); }
+        .cal-empty { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #eee; }
+        .calendar-legend { display: flex; gap: 24px; justify-content: center; margin-top: 20px; font-size: 0.85rem; color: #666; align-items: center; }
+        .legend-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+        /* RECIPE SECTION */
+        .recipe-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .recipe-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: 0.3s; }
+        .recipe-card:hover { transform: translateY(-4px); }
+        .recipe-card img { width: 100%; height: 180px; object-fit: cover; }
+        .recipe-card-body { padding: 18px; }
+        .recipe-card-body h4 { color: var(--green); margin-bottom: 6px; }
+        .recipe-card-body p { font-size: 0.85rem; color: #666; line-height: 1.5; }
+        .recipe-tag { display: inline-block; background: #FFF3E0; color: var(--orange); padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-top: 8px; }
+        @media (max-width: 768px) { .recipe-grid { grid-template-columns: 1fr; } .page-header h1 { font-size: 2rem; } }
+        /* FOOTER */
+        footer { background: #0D3311; color: rgba(255,255,255,0.8); padding: 60px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.4rem; color: white; margin-bottom: 12px; }
+        .footer-brand-desc { font-size: 0.9rem; line-height: 1.6; opacity: 0.7; }
+        .footer-col h4 { font-family: 'Nunito Sans', sans-serif; color: white; margin-bottom: 16px; font-size: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { font-size: 0.9rem; opacity: 0.7; transition: 0.3s; }
+        .footer-col ul li a:hover { opacity: 1; color: var(--orange); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; opacity: 0.5; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo"><div class="logo-leaf">&#127807;</div>БиоГрадина</a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html" class="active">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-blob b1"></div>
+        <div class="page-header-blob b2"></div>
+        <h1 class="fade-in">Нашите био продукти</h1>
+        <p class="fade-in">Над 15 вида сертифицирани органични зеленчуци, отглеждани без пестициди и химически торове.</p>
+    </section>
+
+    <div class="categories fade-in">
+        <button class="cat-btn active">Всички</button>
+        <button class="cat-btn">Домати</button>
+        <button class="cat-btn">Краставици</button>
+        <button class="cat-btn">Пиперки</button>
+        <button class="cat-btn">Зелени</button>
+        <button class="cat-btn">Коренови</button>
+        <button class="cat-btn">Сезонни</button>
+    </div>
+
+    <section class="section">
+        <div class="product-grid">
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1546470427-0d4db154ceb8?w=400&h=250&fit=crop" alt="Био домати">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био домати &laquo;Биволско сърце&raquo;</h3>
+                    <div class="season-info">Сезон: Юни &ndash; Септември</div>
+                    <p>Месести и ароматни домати от стар български сорт. Идеални за салати и сосове.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadce55?w=400&h=250&fit=crop" alt="Чери домати">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Чери домати</h3>
+                    <div class="season-info">Сезон: Юни &ndash; Октомври</div>
+                    <p>Малки, сладки и сочни чери доматчета. Перфектни за салати и гарнитури.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=400&h=250&fit=crop" alt="Краставици">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био краставици</h3>
+                    <div class="season-info">Сезон: Май &ndash; Септември</div>
+                    <p>Хрупкави и свежи краставици, отглеждани на открито. Богати на витамини и минерали.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=250&fit=crop" alt="Пиперки">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Капия пиперки</h3>
+                    <div class="season-info">Сезон: Юли &ndash; Октомври</div>
+                    <p>Сладки и месести пиперки тип капия. Идеални за лютеница, печене и пълнене.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1518977676601-b53f82ber4e?w=400&h=250&fit=crop" alt="Чушки">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Зелени чушки</h3>
+                    <div class="season-info">Сезон: Юни &ndash; Октомври</div>
+                    <p>Хрупкави зелени чушки за салати, готвене и пълнене по традиционни рецепти.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&h=250&fit=crop" alt="Спанак">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био спанак</h3>
+                    <div class="season-info">Сезон: Март &ndash; Юни, Септ. &ndash; Ноем.</div>
+                    <p>Нежни листа спанак, богати на желязо и витамини. Бързо расте в нашите градини.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=250&fit=crop" alt="Маруля">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Маруля и салати</h3>
+                    <div class="season-info">Сезон: Април &ndash; Ноември</div>
+                    <p>Различни сортове маруля — айсберг, романо, лоло росо. Хрупкави и свежи.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1447175008436-054170c2e979?w=400&h=250&fit=crop" alt="Моркови">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био моркови</h3>
+                    <div class="season-info">Сезон: Юни &ndash; Декември</div>
+                    <p>Сладки и хрупкави моркови, отгледани в богата на хумус почва без химикали.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&h=250&fit=crop" alt="Цвекло">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Червено цвекло</h3>
+                    <div class="season-info">Сезон: Юли &ndash; Декември</div>
+                    <p>Сочно и сладко цвекло, богато на антиоксиданти. Чудесно за салати и сокове.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=250&fit=crop" alt="Тиквички">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био тиквички</h3>
+                    <div class="season-info">Сезон: Юни &ndash; Септември</div>
+                    <p>Нежни и вкусни тиквички за готвене, гриловане и приготвяне на здравословни ястия.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=400&h=250&fit=crop" alt="Патладжан">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Патладжани</h3>
+                    <div class="season-info">Сезон: Юли &ndash; Октомври</div>
+                    <p>Лъскави и плътни патладжани за мусака, имам баялдъ и гриловане.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1506484381205-f7945653044d?w=400&h=250&fit=crop" alt="Тиква">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Есенна тиква</h3>
+                    <div class="season-info">Сезон: Септември &ndash; Декември</div>
+                    <p>Сладка и ароматна тиква за супи, печене и десерти. Съхранява се добре.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?w=400&h=250&fit=crop" alt="Зеле">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Бяло зеле</h3>
+                    <div class="season-info">Сезон: Целогодишно</div>
+                    <p>Традиционен български зеленчук за кисело зеле, салати и готвене.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400&h=250&fit=crop" alt="Броколи">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Био броколи</h3>
+                    <div class="season-info">Сезон: Май &ndash; Ноември</div>
+                    <p>Свежи броколи, богати на витамин C и фибри. Суперхрана за цялото семейство.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <img src="https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?w=400&h=250&fit=crop" alt="Репички">
+                <div class="product-badge">&#127807;</div>
+                <div class="product-card-body">
+                    <h3>Репички</h3>
+                    <div class="season-info">Сезон: Март &ndash; Юни</div>
+                    <p>Хрупкави и леко лютиви репички за свежи пролетни салати.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEASONAL CALENDAR -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C320,120 480,0 720,48 C960,96 1200,20 1440,80 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">Сезонен календар</h2>
+        <div class="calendar-grid fade-in">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Продукт</th><th>Яну</th><th>Фев</th><th>Мар</th><th>Апр</th><th>Май</th><th>Юни</th><th>Юли</th><th>Авг</th><th>Сеп</th><th>Окт</th><th>Ное</th><th>Дек</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Домати</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Краставици</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Пиперки</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Спанак</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Моркови</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td></tr>
+                    <tr><td>Цвекло</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td></tr>
+                    <tr><td>Тиквички</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Патладжани</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Тиква</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td></tr>
+                    <tr><td>Зеле</td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td></tr>
+                    <tr><td>Броколи</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td></tr>
+                    <tr><td>Репички</td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot peak"></span></td><td><span class="cal-dot"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td><td><span class="cal-empty"></span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="calendar-legend fade-in">
+            <span><span class="legend-dot" style="background:var(--green);"></span>Наличен</span>
+            <span><span class="legend-dot" style="background:var(--orange);"></span>Пиков сезон</span>
+            <span><span class="legend-dot" style="background:#eee;"></span>Не е наличен</span>
+        </div>
+    </section>
+
+    <!-- RECIPES -->
+    <section class="section">
+        <h2 class="section-title fade-in">Рецепти с нашите продукти</h2>
+        <div class="recipe-grid">
+            <div class="recipe-card fade-in">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=220&fit=crop" alt="Салата">
+                <div class="recipe-card-body">
+                    <h4>Шопска салата с био домати</h4>
+                    <p>Класическата шопска салата с нашите ароматни домати, краставици и пиперки.</p>
+                    <span class="recipe-tag">Домати, Краставици, Пиперки</span>
+                </div>
+            </div>
+            <div class="recipe-card fade-in">
+                <img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=400&h=220&fit=crop" alt="Супа">
+                <div class="recipe-card-body">
+                    <h4>Крем супа от тиква и морков</h4>
+                    <p>Кадифена есенна супа от био тиква и моркови с хрупкави крутони.</p>
+                    <span class="recipe-tag">Тиква, Моркови</span>
+                </div>
+            </div>
+            <div class="recipe-card fade-in">
+                <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?w=400&h=220&fit=crop" alt="Печени зеленчуци">
+                <div class="recipe-card-body">
+                    <h4>Гриловани летни зеленчуци</h4>
+                    <p>Тиквички, патладжани и пиперки на грил с билково масло.</p>
+                    <span class="recipe-tag">Тиквички, Патладжани, Пиперки</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">&#127807; БиоГрадина</div>
+                <p class="footer-brand-desc">Сертифицирано био производство на зеленчуци в България. Отглеждаме с грижа за природата от 2008 г.</p>
+            </div>
+            <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="products.html">Продукти</a></li><li><a href="about.html">За нас</a></li><li><a href="quality.html">Качество</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+            <div class="footer-col"><h4>Продукти</h4><ul><li><a href="#">Домати</a></li><li><a href="#">Краставици</a></li><li><a href="#">Пиперки</a></li><li><a href="#">Коренови</a></li></ul></div>
+            <div class="footer-col"><h4>Контакти</h4><ul><li><a href="tel:+35929876543">+359 2 987 6543</a></li><li><a href="mailto:info@biogradina.bg">info@biogradina.bg</a></li><li><a href="#">с. Равно поле, обл. София</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 БиоГрадина ЕООД. Всички права запазени. Био сертификат No BG-02-1234.</div>
+    </footer>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('.cat-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }); });
+    </script>
+</body>
+</html>

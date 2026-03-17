@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукти — Ферма Зелено Поле</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Cabin:wght@400;500;600;700&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cabin', sans-serif; background: #FFFBF0; color: #3a3a3a; line-height: 1.7; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: #8B7355; }
+        .accent { font-family: 'Amatic SC', cursive; font-weight: 700; color: #6B8E23; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        nav { background: #FFFBF0; border-bottom: 2px solid #e8e0d0; padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .nav-logo { font-family: 'Merriweather', serif; font-size: 1.3rem; color: #6B8E23; font-weight: 700; }
+        .nav-logo span { color: #8B7355; font-size: 0.75rem; display: block; font-weight: 400; font-family: 'Cabin', sans-serif; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        .nav-links a { font-size: 0.95rem; color: #8B7355; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #6B8E23; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #8B7355; cursor: pointer; }
+
+        /* PAGE HERO */
+        .page-hero { background: linear-gradient(135deg, rgba(107,142,35,0.12) 0%, rgba(139,115,85,0.10) 100%); padding: 4rem 2rem 3rem; text-align: center; }
+        .page-hero h1 { font-size: 2.5rem; margin-bottom: 0.3rem; }
+        .page-hero .accent { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+        .page-hero p { max-width: 600px; margin: 0 auto; color: #6a6a6a; }
+
+        /* FILTER */
+        .filter-bar { max-width: 1100px; margin: 2rem auto 0; padding: 0 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+        .filter-btn { padding: 0.5rem 1.4rem; border-radius: 25px; border: 2px solid #e8e0d0; background: #fff; font-family: 'Cabin', sans-serif; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; color: #8B7355; }
+        .filter-btn:hover, .filter-btn.active { background: #6B8E23; color: #fff; border-color: #6B8E23; }
+
+        /* PRODUCTS GRID */
+        section.products { padding: 3rem 2rem 5rem; }
+        .products-inner { max-width: 1100px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+        .product-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(139,115,85,0.08); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(139,115,85,0.15); }
+        .product-card img { width: 100%; height: 220px; object-fit: cover; }
+        .product-body { padding: 1.5rem; }
+        .product-body h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .product-body p { font-size: 0.9rem; color: #6a6a6a; margin-bottom: 0.8rem; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; }
+        .seasonal-badge { display: inline-block; padding: 0.25rem 0.8rem; border-radius: 15px; font-size: 0.78rem; font-weight: 600; }
+        .badge-year { background: #e8f5d4; color: #4a7c10; }
+        .badge-spring { background: #f0fce0; color: #6B8E23; }
+        .badge-summer { background: #fff8dc; color: #b8860b; }
+        .badge-autumn { background: #fef0e0; color: #c47a20; }
+        .badge-winter { background: #e8eef8; color: #4a6a9a; }
+        .product-category { font-size: 0.78rem; color: #a09080; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* CTA */
+        .cta-section { background: linear-gradient(135deg, #6B8E23 0%, #8B7355 100%); padding: 4rem 2rem; text-align: center; color: #fff; }
+        .cta-section h2 { color: #fff; font-size: 2rem; margin-bottom: 0.3rem; }
+        .cta-section .accent { color: #FFFBF0; font-size: 2.2rem; display: block; margin-bottom: 1rem; }
+        .cta-section p { max-width: 550px; margin: 0 auto 2rem; opacity: 0.9; }
+        .btn { display: inline-block; padding: 0.85rem 2.2rem; border-radius: 30px; font-weight: 600; font-size: 1rem; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn-white { background: #fff; color: #6B8E23; }
+        .btn-white:hover { background: #FFFBF0; transform: translateY(-2px); }
+
+        footer { background: #3a3020; color: #c9bfae; padding: 3rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+        .footer-brand { font-family: 'Merriweather', serif; font-size: 1.2rem; color: #FFFBF0; margin-bottom: 0.5rem; }
+        footer p { font-size: 0.9rem; line-height: 1.6; }
+        footer h4 { color: #FFFBF0; font-family: 'Merriweather', serif; font-size: 0.95rem; margin-bottom: 0.8rem; }
+        footer ul { list-style: none; }
+        footer li { padding: 0.25rem 0; font-size: 0.88rem; }
+        footer a { color: #c9bfae; transition: color 0.3s; }
+        footer a:hover { color: #6B8E23; }
+        .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.82rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #FFFBF0; padding: 1.5rem 2rem; border-bottom: 2px solid #e8e0d0; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .products-grid { grid-template-columns: 1fr; }
+            .page-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Ферма Зелено Поле<span>Домашни млечни продукти</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html" class="active">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <span class="accent">Направено с ръце и сърце</span>
+    <h1>Нашите продукти</h1>
+    <p>Всеки продукт е приготвен на малки партиди от прясно мляко на нашите крави. Без консерванти, без добавки — само природа и традиция.</p>
+</div>
+
+<div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">Всички</button>
+    <button class="filter-btn" onclick="filterProducts('milk', this)">Прясно мляко</button>
+    <button class="filter-btn" onclick="filterProducts('butter', this)">Масло</button>
+    <button class="filter-btn" onclick="filterProducts('cheese', this)">Сирене</button>
+    <button class="filter-btn" onclick="filterProducts('yogurt', this)">Кисело мляко</button>
+    <button class="filter-btn" onclick="filterProducts('other', this)">Други</button>
+</div>
+
+<section class="products">
+    <div class="products-inner">
+        <div class="products-grid">
+            <!-- 1 -->
+            <div class="product-card fade-up" data-cat="milk">
+                <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500&q=80" alt="Прясно краве мляко">
+                <div class="product-body">
+                    <span class="product-category">Прясно мляко</span>
+                    <h3>Прясно краве мляко</h3>
+                    <p>Непастьоризирано пълномаслено мляко, доено сутринта. Богат, кремообразен вкус. 1 литър.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-year">Целогодишно</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="product-card fade-up" data-cat="milk">
+                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80" alt="Козе мляко">
+                <div class="product-body">
+                    <span class="product-category">Прясно мляко</span>
+                    <h3>Козе мляко</h3>
+                    <p>Прясно козе мляко от нашите алпийски кози. Леко сладникаво, идеално за деца. 0.5 литра.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-spring">Пролет–Есен</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="product-card fade-up" data-cat="butter">
+                <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc0d?w=500&q=80" alt="Домашно масло">
+                <div class="product-body">
+                    <span class="product-category">Масло</span>
+                    <h3>Домашно масло</h3>
+                    <p>Ръчно бито масло от каймак на краве мляко. Златисто, с наситен аромат. 200 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-year">Целогодишно</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="product-card fade-up" data-cat="butter">
+                <img src="https://images.unsplash.com/photo-1612187545513-ab4e942e2e56?w=500&q=80" alt="Масло с билки">
+                <div class="product-body">
+                    <span class="product-category">Масло</span>
+                    <h3>Масло с билки</h3>
+                    <p>Домашно масло, овкусено с чубрица и розмарин от нашата градина. 150 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-summer">Лято</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="product-card fade-up" data-cat="cheese">
+                <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=500&q=80" alt="Бяло саламурено сирене">
+                <div class="product-body">
+                    <span class="product-category">Сирене</span>
+                    <h3>Бяло саламурено сирене</h3>
+                    <p>Традиционно българско сирене, отлежало в саламура. Плътен вкус, крехка текстура. 400 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-year">Целогодишно</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="product-card fade-up" data-cat="cheese">
+                <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500&q=80" alt="Кашкавал">
+                <div class="product-body">
+                    <span class="product-category">Сирене</span>
+                    <h3>Кашкавал</h3>
+                    <p>Домашен кашкавал от краве мляко — отлежал минимум 3 месеца. Ароматен, с богат вкус. 300 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-autumn">Есен–Зима</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="product-card fade-up" data-cat="yogurt">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Кисело мляко">
+                <div class="product-body">
+                    <span class="product-category">Кисело мляко</span>
+                    <h3>Кисело мляко</h3>
+                    <p>Истинско българско кисело мляко с жива закваска Lactobacillus bulgaricus. 400 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-year">Целогодишно</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="product-card fade-up" data-cat="yogurt">
+                <img src="https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=500&q=80" alt="Цедено кисело мляко">
+                <div class="product-body">
+                    <span class="product-category">Кисело мляко</span>
+                    <h3>Цедено кисело мляко</h3>
+                    <p>Гъсто цедено кисело мляко — кремообразно, наситено, с по-висока масленост. 300 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-summer">Лято</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="product-card fade-up" data-cat="other">
+                <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155e0?w=500&q=80" alt="Извара">
+                <div class="product-body">
+                    <span class="product-category">Други</span>
+                    <h3>Домашна извара</h3>
+                    <p>Нежна, пресна извара от утринно мляко. Идеална за баници, десерти и закуски. 250 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-spring">Пролет–Лято</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="product-card fade-up" data-cat="other">
+                <img src="https://images.unsplash.com/photo-1628689469838-524a4a973b8e?w=500&q=80" alt="Каймак">
+                <div class="product-body">
+                    <span class="product-category">Други</span>
+                    <h3>Каймак</h3>
+                    <p>Гъст каймак от краве мляко — перфектен върху пресен хляб или мекици. 200 г.</p>
+                    <div class="product-meta">
+                        <span class="seasonal-badge badge-winter">Зима</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="fade-up">
+        <span class="accent" style="font-size:2.2rem;">Директно от фермата</span>
+        <h2>Поръчай директно от фермата</h2>
+        <p>Без посредници, без магазини — директно от нашата мандра до вашата маса. Свържете се с нас за поръчка или заповядайте на място.</p>
+        <a href="contact.html" class="btn btn-white">Свържете се с нас</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Ферма Зелено Поле</div>
+            <p>Семейна мандра в подножието на Стара планина. Домашни млечни продукти от щастливи крави, приготвени по традиционни рецепти.</p>
+            <p style="margin-top:1rem;">с. Зелено Поле, общ. Казанлък<br>обл. Стара Загора, 6100</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li>Тел: +359 88 765 4321</li>
+                <li>Email: info@zelenopole.bg</li>
+                <li>Пон–Пет: 07:00–18:00</li>
+                <li>Съб–Нед: 09:00–17:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ферма Зелено Поле. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function filterProducts(cat, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.product-card').forEach(card => {
+            if (cat === 'all' || card.dataset.cat === cat) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — Булфудс Деликатеси</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #1A1A1A; color: #E0E0E0; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #4A0404; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; }
+        .nav-logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; color: #D4A574; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: #ccc; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: #D4A574; transition: 0.3s; }
+
+        /* PAGE HERO */
+        .page-hero { padding: 140px 20px 80px; text-align: center; background: linear-gradient(135deg, rgba(74,4,4,0.7), rgba(26,26,26,0.95)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80') center/cover; }
+        .page-hero h1 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
+        .page-hero p { color: #D4A574; font-size: 1.1rem; letter-spacing: 2px; }
+
+        /* SECTIONS */
+        section { padding: 100px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; color: #fff; margin-bottom: 15px; }
+        .section-subtitle { color: #D4A574; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+        .section-line { width: 60px; height: 3px; background: #4A0404; margin-bottom: 40px; }
+        .section-line.center { margin-left: auto; margin-right: auto; margin-bottom: 50px; }
+
+        /* STORY */
+        .story-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-image { width: 100%; height: 450px; object-fit: cover; border-left: 4px solid #4A0404; }
+        .story-text p { color: #bbb; line-height: 1.8; margin-bottom: 15px; font-size: 1rem; }
+        .story-text .highlight { color: #D4A574; font-weight: 700; font-size: 1.1rem; }
+
+        /* JOURNEY */
+        .journey-section { background: linear-gradient(180deg, #0f0f0f 0%, #1A1A1A 100%); text-align: center; }
+        .journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-top: 50px; }
+        .journey-step { padding: 30px; border: 1px solid #333; transition: border-color 0.4s, transform 0.4s; }
+        .journey-step:hover { border-color: #4A0404; transform: translateY(-5px); }
+        .journey-icon { font-size: 2.5rem; color: #D4A574; margin-bottom: 15px; }
+        .journey-step h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+        .journey-step p { color: #999; font-size: 0.85rem; line-height: 1.6; }
+
+        /* FACILITY */
+        .facility-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .facility-image { width: 100%; height: 400px; object-fit: cover; border-right: 4px solid #4A0404; }
+        .facility-features { list-style: none; }
+        .facility-features li { padding: 12px 0; border-bottom: 1px solid #2a2a2a; color: #bbb; font-size: 0.95rem; padding-left: 25px; position: relative; }
+        .facility-features li::before { content: '\2713'; position: absolute; left: 0; color: #D4A574; font-weight: 700; }
+
+        /* TEAM */
+        .team-section { text-align: center; background: #0f0f0f; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .team-card { background: #1A1A1A; padding: 30px; border: 1px solid #2a2a2a; transition: border-color 0.4s; }
+        .team-card:hover { border-color: #4A0404; }
+        .team-avatar { width: 100px; height: 100px; border-radius: 50%; background: #4A0404; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #D4A574; }
+        .team-card h3 { color: #fff; font-size: 1rem; margin-bottom: 5px; }
+        .team-card .role { color: #D4A574; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+        .team-card p { color: #999; font-size: 0.85rem; line-height: 1.6; }
+
+        /* TIMELINE */
+        .timeline-section { text-align: center; }
+        .timeline { position: relative; max-width: 700px; margin: 0 auto; padding-left: 40px; }
+        .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #4A0404; }
+        .timeline-item { position: relative; margin-bottom: 40px; text-align: left; }
+        .timeline-dot { position: absolute; left: -33px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #D4A574; border: 3px solid #4A0404; }
+        .timeline-year { font-family: 'Archivo Black', sans-serif; color: #D4A574; font-size: 1.1rem; margin-bottom: 5px; }
+        .timeline-item h3 { color: #fff; font-size: 1rem; margin-bottom: 5px; }
+        .timeline-item p { color: #999; font-size: 0.9rem; line-height: 1.5; }
+
+        /* VALUES */
+        .values-section { background: #4A0404; text-align: center; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .value-card { padding: 35px 25px; border: 1px solid rgba(212,165,116,0.3); transition: background 0.4s; }
+        .value-card:hover { background: rgba(0,0,0,0.2); }
+        .value-card h3 { color: #D4A574; font-size: 1.1rem; margin-bottom: 12px; }
+        .value-card p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.6; }
+
+        /* FOOTER */
+        footer { background: #0a0a0a; border-top: 2px solid #4A0404; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { font-family: 'Archivo Black', sans-serif; color: #D4A574; margin-bottom: 20px; font-size: 1rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-col a:hover { color: #D4A574; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .fade-in-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+        .fade-in-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(26,26,26,0.98); flex-direction: column; padding: 20px; gap: 15px; }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .page-hero h1 { font-size: 2rem; }
+            .story-section, .facility-section { grid-template-columns: 1fr; }
+            .story-image, .facility-image { height: 300px; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">БУЛФУДС</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html" class="active">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+            <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>За Нас</h1>
+        <p>Историята на една българска мечта от 1965</p>
+    </section>
+
+    <!-- STORY -->
+    <section>
+        <div class="container">
+            <div class="story-section">
+                <div class="fade-in-left">
+                    <div class="section-subtitle">Нашата история</div>
+                    <h2 class="section-title">Повече от половин век традиция</h2>
+                    <div class="section-line"></div>
+                    <div class="story-text">
+                        <p class="highlight">През 1965 година, в малък цех в подножието на Стара планина, се ражда мечтата на майстор Петър Колев за перфектния месен деликатес.</p>
+                        <p>С натрупания опит от поколения месари и с неуморен стремеж към съвършенство, той полага основите на Булфудс Деликатеси. Използвайки само най-качествените суровини и традиционни рецепти, предавани от баща на син, малкият цех бързо придобива известност в целия регион.</p>
+                        <p>Днес, шест десетилетия по-късно, третото поколение от семейството продължава делото на основателя, като съчетава автентичните рецепти с модерни технологии и стандарти за безопасност на храните.</p>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=700&q=80" alt="Нашата история" class="story-image fade-in-right">
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-subtitle fade-in">Нашият път</div>
+            <h2 class="section-title fade-in" style="text-align:center;">От фермата до масата</h2>
+            <div class="section-line center fade-in"></div>
+            <div class="journey-grid">
+                <div class="journey-step fade-in">
+                    <div class="journey-icon">&#127806;</div>
+                    <h3>Фермата</h3>
+                    <p>Работим директно с над 50 сертифицирани български ферми, осигурявайки месо от най-високо качество.</p>
+                </div>
+                <div class="journey-step fade-in">
+                    <div class="journey-icon">&#9878;</div>
+                    <h3>Подбор</h3>
+                    <p>Всяка партида суровина преминава през строг входящ контрол в нашата акредитирана лаборатория.</p>
+                </div>
+                <div class="journey-step fade-in">
+                    <div class="journey-icon">&#128293;</div>
+                    <h3>Производство</h3>
+                    <p>Традиционни рецепти, съчетани с модерно оборудване в нашия завод от 12 000 кв.м.</p>
+                </div>
+                <div class="journey-step fade-in">
+                    <div class="journey-icon">&#127869;</div>
+                    <h3>Вашата маса</h3>
+                    <p>Хладилна верига и бърза дистрибуция гарантират свежест до момента на консумация.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITY -->
+    <section>
+        <div class="container">
+            <div class="facility-section">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=80" alt="Производствена база" class="facility-image fade-in-left">
+                <div class="fade-in-right">
+                    <div class="section-subtitle">Производствена база</div>
+                    <h2 class="section-title">Модерен завод, традиционен дух</h2>
+                    <div class="section-line"></div>
+                    <p style="color:#bbb; line-height:1.8; margin-bottom:25px;">Нашата производствена база е разположена на 12 000 кв.м. в индустриалната зона на София и е оборудвана с най-модерните технологии в месопреработването.</p>
+                    <ul class="facility-features">
+                        <li>12 000 кв.м. производствена площ</li>
+                        <li>Автоматизирани линии от последно поколение</li>
+                        <li>Собствена лаборатория за качествен контрол</li>
+                        <li>Капацитет: 30 тона дневно</li>
+                        <li>Хладилни камери с контролиран микроклимат</li>
+                        <li>Пречиствателна станция за отпадни води</li>
+                        <li>Соларна система за зелена енергия</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-subtitle fade-in">Нашият екип</div>
+            <h2 class="section-title fade-in" style="text-align:center;">Хората зад вкуса</h2>
+            <div class="section-line center fade-in"></div>
+            <div class="team-grid">
+                <div class="team-card fade-in">
+                    <div class="team-avatar">ПК</div>
+                    <h3>Петър Колев мл.</h3>
+                    <div class="role">Изпълнителен директор</div>
+                    <p>Внук на основателя, ръководи компанията от 2005 г. с визия за съвременно развитие при запазване на традициите.</p>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-avatar">МД</div>
+                    <h3>Мария Димитрова</h3>
+                    <div class="role">Главен технолог</div>
+                    <p>25 години опит в месопреработването. Отговаря за качеството и разработката на нови продукти.</p>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-avatar">ИС</div>
+                    <h3>Иван Стоянов</h3>
+                    <div class="role">Производствен директор</div>
+                    <p>Управлява ежедневните операции на завода с екип от над 200 специалисти.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section>
+        <div class="container">
+            <div class="section-subtitle fade-in" style="text-align:center;">Ключови моменти</div>
+            <h2 class="section-title fade-in" style="text-align:center;">Нашите Етапи</h2>
+            <div class="section-line center fade-in"></div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1965</div>
+                    <h3>Основаване на компанията</h3>
+                    <p>Майстор Петър Колев открива първия цех за месни деликатеси в Стара Загора.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1978</div>
+                    <h3>Разширяване на производството</h3>
+                    <p>Построяване на нов производствен цех с удвоен капацитет и модерно оборудване.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1992</div>
+                    <h3>Приватизация и ново начало</h3>
+                    <p>Семейство Колеви изкупуват предприятието и започват модернизация.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2003</div>
+                    <h3>ISO сертификация</h3>
+                    <p>Получаване на ISO 9001 и ISO 22000, гарантиращи международни стандарти.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2012</div>
+                    <h3>Нов завод в София</h3>
+                    <p>Откриване на модерен завод с площ 12 000 кв.м. и 30 тона дневен капацитет.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2020</div>
+                    <h3>Зелена трансформация</h3>
+                    <p>Инвестиция в соларна енергия и устойчиви практики, намаляване на въглеродния отпечатък с 40%.</p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2025</div>
+                    <h3>60 години Булфудс</h3>
+                    <p>Юбилейна година с над 150 продукта и присъствие в 3000+ търговски обекта в цяла България.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-subtitle fade-in" style="color:rgba(255,255,255,0.7);">Нашите ценности</div>
+            <h2 class="section-title fade-in" style="text-align:center;">В какво вярваме</h2>
+            <div class="section-line center fade-in" style="background:#D4A574;"></div>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <h3>Традиция</h3>
+                    <p>Пазим и предаваме рецептите и уменията, натрупани от три поколения майстори месари.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Качество</h3>
+                    <p>Никога не правим компромис с качеството на суровините и крайния продукт.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Иновации</h3>
+                    <p>Непрестанно търсим нови технологии и методи за подобряване на нашите продукти.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <h3>Отговорност</h3>
+                    <p>Грижим се за околната среда, нашите служители и общността, в която работим.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Булфудс Деликатеси</h4>
+                <p>Производител на висококачествени месни деликатеси от 1965 година. Традиция, качество и вкус в всяко хапка.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>бул. Цариградско шосе 245</p>
+                <p>1138 София, България</p>
+                <p>Тел: +359 2 971 2345</p>
+                <p>Email: info@bulfoods-delikatesi.bg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Булфудс Деликатеси ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Родопско Месо</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;600;700;900&family=Bitter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --dark-oak: #2C1810; --smoked: #C4956A; --parchment: #F5E6D3; --white: #FFFDF9; --red-meat: #8B2500; }
+        body { font-family: 'Bitter', serif; color: var(--dark-oak); background: var(--parchment); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Vollkorn', serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .kraft-bg {
+            background-color: var(--parchment);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(44,24,16,0.95); backdrop-filter: blur(10px); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 70px; border-bottom: 3px solid var(--smoked); }
+        .nav-brand { font-family: 'Vollkorn', serif; font-size: 1.5rem; font-weight: 900; color: var(--parchment); letter-spacing: 1px; }
+        .nav-brand span { color: var(--smoked); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--parchment); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--smoked); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--smoked); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--smoked); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--parchment); }
+
+        .page-header {
+            padding: 120px 2rem 3rem; text-align: center;
+            background: var(--dark-oak); color: var(--parchment); position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80') center/cover;
+            opacity: 0.12;
+        }
+        .page-header h1 { position: relative; font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .page-header p { position: relative; color: var(--smoked); font-size: 1.1rem; }
+
+        .section { padding: 5rem 2rem; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .section-sub { text-align: center; color: var(--smoked); font-size: 1.1rem; margin-bottom: 3rem; font-family: 'Vollkorn', serif; }
+
+        /* Form & Info Layout */
+        .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+
+        /* Form */
+        .form-card {
+            background: var(--white); padding: 2.5rem; border: 1px solid rgba(196,149,106,0.3);
+        }
+        .form-card h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .form-card > p { color: var(--smoked); font-family: 'Vollkorn', serif; margin-bottom: 2rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block; font-family: 'Vollkorn', serif; font-weight: 700;
+            font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--dark-oak);
+        }
+        .form-group label span { color: var(--red-meat); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(196,149,106,0.4);
+            background: var(--parchment); font-family: 'Bitter', serif; font-size: 0.9rem;
+            color: var(--dark-oak); transition: border-color 0.3s; outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--smoked); box-shadow: 0 0 0 3px rgba(196,149,106,0.15);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232C1810' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+        .submit-btn {
+            width: 100%; padding: 1rem; background: var(--dark-oak); color: var(--parchment);
+            border: none; font-family: 'Vollkorn', serif; font-weight: 700; font-size: 1.1rem;
+            cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+        }
+        .submit-btn:hover { background: var(--smoked); color: var(--dark-oak); }
+
+        /* Contact Info */
+        .info-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+        .info-card {
+            background: var(--white); padding: 1.5rem; border-left: 4px solid var(--smoked);
+        }
+        .info-card h3 { font-size: 1.1rem; margin-bottom: 0.8rem; color: var(--smoked); }
+        .info-card p { font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .info-card .info-icon { font-size: 1.2rem; margin-right: 0.5rem; }
+        .info-card a { color: var(--smoked); font-weight: 500; }
+        .info-card a:hover { text-decoration: underline; }
+
+        /* Hours Table */
+        .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        .hours-table td { padding: 0.3rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(196,149,106,0.15); }
+        .hours-table td:last-child { text-align: right; font-weight: 500; }
+        .hours-table tr.today td { color: var(--smoked); font-weight: 700; }
+
+        /* Delivery Zones */
+        .delivery-bg { background: var(--dark-oak); color: var(--parchment); }
+        .zones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .zone-card {
+            background: rgba(245,230,211,0.05); border: 1px solid rgba(196,149,106,0.2);
+            padding: 2rem; text-align: center;
+        }
+        .zone-card h3 { color: var(--smoked); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .zone-card .zone-time { font-family: 'Vollkorn', serif; font-size: 1.8rem; font-weight: 900; color: var(--smoked); margin-bottom: 0.5rem; }
+        .zone-card p { font-size: 0.85rem; opacity: 0.8; }
+        .zone-card .zone-min { font-size: 0.8rem; opacity: 0.6; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(196,149,106,0.2); }
+
+        /* Map placeholder */
+        .map-section { padding: 0; }
+        .map-placeholder {
+            height: 350px; background: var(--dark-oak); display: flex;
+            align-items: center; justify-content: center; flex-direction: column;
+            position: relative; overflow: hidden;
+        }
+        .map-placeholder::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(45deg, rgba(196,149,106,0.05) 25%, transparent 25%, transparent 75%, rgba(196,149,106,0.05) 75%),
+                        linear-gradient(45deg, rgba(196,149,106,0.05) 25%, transparent 25%, transparent 75%, rgba(196,149,106,0.05) 75%);
+            background-size: 40px 40px; background-position: 0 0, 20px 20px;
+        }
+        .map-pin { font-size: 3rem; margin-bottom: 1rem; position: relative; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .map-placeholder p { position: relative; color: var(--parchment); font-family: 'Vollkorn', serif; font-size: 1.2rem; }
+        .map-placeholder .map-addr { position: relative; color: var(--smoked); font-size: 0.9rem; margin-top: 0.5rem; }
+
+        footer { background: var(--dark-oak); color: var(--parchment); padding: 3rem 2rem 1.5rem; border-top: 4px solid var(--smoked); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto 2rem; }
+        .footer-col h4 { font-family: 'Vollkorn', serif; color: var(--smoked); margin-bottom: 1rem; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; opacity: 0.8; display: block; margin-bottom: 0.4rem; }
+        .footer-col a:hover { opacity: 1; color: var(--smoked); }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(196,149,106,0.2); font-size: 0.8rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: rgba(44,24,16,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .page-header h1 { font-size: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .zones-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Родопско <span>Месо</span></a>
+        <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Свържете се с нас</h1>
+        <p>Направете запитване за доставка на месо на едро</p>
+    </div>
+
+    <section class="section kraft-bg">
+        <div class="contact-grid">
+            <div class="form-card fade-in">
+                <h2>Направи запитване</h2>
+                <p>Попълнете формата и ще се свържем в рамките на 2 работни часа</p>
+                <form onsubmit="event.preventDefault(); alert('Благодарим за запитването! Ще се свържем с вас скоро.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Име <span>*</span></label>
+                            <input type="text" placeholder="Вашето име" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Фирма</label>
+                            <input type="text" placeholder="Име на фирмата">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Телефон <span>*</span></label>
+                            <input type="tel" placeholder="+359 ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span>*</span></label>
+                            <input type="email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Продукт <span>*</span></label>
+                            <select required>
+                                <option value="" disabled selected>Изберете вид месо</option>
+                                <option value="телешко">Телешко</option>
+                                <option value="свинско">Свинско</option>
+                                <option value="агнешко">Агнешко</option>
+                                <option value="пилешко">Пилешко</option>
+                                <option value="смесено">Смесена поръчка</option>
+                                <option value="друго">Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Количество (кг)</label>
+                            <input type="text" placeholder="напр. 100 кг/седмично">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Съобщение</label>
+                        <textarea placeholder="Опишете вашите нужди — конкретни разфасовки, честота на доставка, специални изисквания..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Изпрати запитване &#8594;</button>
+                </form>
+            </div>
+
+            <div class="info-stack">
+                <div class="info-card fade-in">
+                    <h3>&#9742; Телефони</h3>
+                    <p><span class="info-icon">&#128222;</span> Търговски отдел: <a href="tel:+359899123456">+359 899 123 456</a></p>
+                    <p><span class="info-icon">&#128222;</span> Логистика: <a href="tel:+359899654321">+359 899 654 321</a></p>
+                    <p><span class="info-icon">&#128222;</span> Централа: <a href="tel:+3593012345">+359 301 2345</a></p>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>&#9993; Email</h3>
+                    <p><a href="mailto:info@rodopsko-meso.bg">info@rodopsko-meso.bg</a></p>
+                    <p><a href="mailto:orders@rodopsko-meso.bg">orders@rodopsko-meso.bg</a></p>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>&#9872; Адрес</h3>
+                    <p>с. Широка Лъка, Промишлена зона</p>
+                    <p>обл. Смолян, 4710</p>
+                    <p>България</p>
+                </div>
+
+                <div class="info-card fade-in">
+                    <h3>&#9200; Работно време</h3>
+                    <table class="hours-table">
+                        <tr><td>Понеделник — Петък</td><td>06:00 — 18:00</td></tr>
+                        <tr><td>Събота</td><td>07:00 — 14:00</td></tr>
+                        <tr><td>Неделя</td><td>Затворено</td></tr>
+                        <tr><td>Диспечер (поръчки)</td><td>24/7</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section delivery-bg">
+        <h2 class="section-title fade-in" style="color: var(--parchment);">Зони за доставка</h2>
+        <p class="section-sub fade-in">Покриваме цяла България с хладилен транспорт</p>
+        <div class="zones-grid">
+            <div class="zone-card fade-in">
+                <h3>Зона 1</h3>
+                <div class="zone-time">6ч</div>
+                <p>Смолян, Пловдив, Пазарджик, Хасково, Кърджали, Стара Загора</p>
+                <div class="zone-min">Мин. поръчка: 50 кг<br>Безплатна доставка от 100 кг</div>
+            </div>
+            <div class="zone-card fade-in">
+                <h3>Зона 2</h3>
+                <div class="zone-time">12ч</div>
+                <p>София, Бургас, Варна, Велико Търново, Благоевград, Русе</p>
+                <div class="zone-min">Мин. поръчка: 100 кг<br>Безплатна доставка от 200 кг</div>
+            </div>
+            <div class="zone-card fade-in">
+                <h3>Зона 3</h3>
+                <div class="zone-time">24ч</div>
+                <p>Всички останали градове и села в България</p>
+                <div class="zone-min">Мин. поръчка: 150 кг<br>Безплатна доставка от 300 кг</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="map-placeholder">
+            <div class="map-pin">&#128205;</div>
+            <p>с. Широка Лъка, обл. Смолян</p>
+            <div class="map-addr">Промишлена зона, 4710 | GPS: 41.7667&deg; N, 24.5833&deg; E</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Родопско Месо</h4>
+                <p>Артизанска кланица и месопреработка с традиции от 1998 година.</p>
+                <p style="margin-top: 1rem;">ЕИК: 123456789</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>&#9742; +359 899 123 456</p>
+                <p>&#9993; info@rodopsko-meso.bg</p>
+                <p>&#9872; с. Широка Лъка, обл. Смолян</p>
+                <p>Пн-Пт: 06:00 — 18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Родопско Месо ЕООД. Всички права запазени.</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

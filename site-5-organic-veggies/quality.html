@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Качество — БиоГрадина | Био сертификация и стандарти</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --green: #1B5E20; --light-green: #F1F8E9; --orange: #FF6F00; --white: #FFFFFF; --gray: #333; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--gray); background: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Nunito Sans', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); z-index: 1000; box-shadow: 0 2px 20px rgba(27,94,32,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .logo { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--green); display: flex; align-items: center; gap: 8px; }
+        .logo-leaf { width: 32px; height: 32px; background: var(--green); border-radius: 50% 5px 50% 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--gray); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--green); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: var(--green); border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+        }
+        .page-header { padding: 120px 24px 60px; background: linear-gradient(135deg, var(--light-green), #E8F5E9); text-align: center; position: relative; overflow: hidden; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 900; color: var(--green); margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto; }
+        .page-header-blob { position: absolute; border-radius: 50%; }
+        .page-header-blob.b1 { width: 250px; height: 250px; top: -60px; right: -40px; background: rgba(27,94,32,0.06); }
+        .page-header-blob.b2 { width: 300px; height: 300px; bottom: -80px; left: -60px; background: rgba(255,111,0,0.05); }
+        .section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; color: var(--green); margin-bottom: 16px; }
+        .section-subtitle { text-align: center; font-size: 1.05rem; color: #666; max-width: 650px; margin: 0 auto 50px; line-height: 1.7; }
+        .bg-light { background: var(--light-green); }
+        .blob-divider { width: 100%; overflow: hidden; line-height: 0; margin-top: -2px; }
+        .blob-divider svg { display: block; width: 100%; height: auto; }
+        /* CERT BADGES */
+        .cert-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .cert-card { background: white; border-radius: 24px; padding: 40px 28px; text-align: center; box-shadow: 0 6px 28px rgba(0,0,0,0.07); transition: 0.3s; border: 2px solid transparent; }
+        .cert-card:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 14px 40px rgba(27,94,32,0.12); }
+        .cert-badge { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; }
+        .cert-badge::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--green); }
+        .cert-badge.eu { background: linear-gradient(135deg, #1B5E20, #4CAF50); color: white; }
+        .cert-badge.bg { background: linear-gradient(135deg, #FF6F00, #FFB300); color: white; }
+        .cert-badge.leaf { background: linear-gradient(135deg, #2E7D32, #66BB6A); color: white; }
+        .cert-card h3 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
+        .cert-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+        .cert-card .cert-id { display: inline-block; background: var(--light-green); color: var(--green); padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-top: 12px; }
+        @media (max-width: 768px) { .cert-grid { grid-template-columns: 1fr; } .page-header h1 { font-size: 2rem; } }
+        /* QUALITY PROCESS */
+        .process-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .process-card { display: flex; gap: 20px; background: white; border-radius: 20px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; align-items: flex-start; }
+        .process-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(27,94,32,0.1); }
+        .process-num { width: 48px; height: 48px; min-width: 48px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.2rem; }
+        .process-card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 6px; }
+        .process-card p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+        @media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+        /* NO PESTICIDES SECTION */
+        .no-pest { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .no-pest img { width: 100%; border-radius: 24px; box-shadow: 0 16px 48px rgba(27,94,32,0.12); }
+        .no-pest-content h2 { font-size: 2rem; color: var(--green); margin-bottom: 16px; }
+        .no-pest-content p { font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 16px; }
+        .no-list { list-style: none; }
+        .no-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 1rem; color: var(--green); font-weight: 600; }
+        .no-list .x-icon { width: 32px; height: 32px; background: #FFEBEE; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #C62828; font-weight: 900; font-size: 1rem; }
+        .no-list .check-icon { width: 32px; height: 32px; background: #E8F5E9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 900; font-size: 1rem; }
+        @media (max-width: 768px) { .no-pest { grid-template-columns: 1fr; gap: 30px; } }
+        /* LAB TESTING */
+        .lab-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .lab-card { background: white; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; }
+        .lab-card:hover { transform: translateY(-4px); }
+        .lab-icon { font-size: 36px; margin-bottom: 12px; }
+        .lab-card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 8px; }
+        .lab-card p { font-size: 0.88rem; color: #666; line-height: 1.5; }
+        .lab-card .freq { display: inline-block; background: #FFF3E0; color: var(--orange); padding: 4px 14px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; margin-top: 10px; }
+        @media (max-width: 768px) { .lab-grid { grid-template-columns: 1fr; } }
+        /* CARBON TRANSPARENCY */
+        .carbon-section { background: var(--green); padding: 80px 24px; color: white; }
+        .carbon-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+        .carbon-inner h2 { font-size: 2.2rem; margin-bottom: 16px; }
+        .carbon-inner > p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .carbon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .carbon-card { background: rgba(255,255,255,0.1); border-radius: 20px; padding: 28px; backdrop-filter: blur(4px); }
+        .carbon-card .carbon-num { font-family: 'Nunito Sans', sans-serif; font-size: 2.4rem; font-weight: 900; color: var(--orange); }
+        .carbon-card .carbon-label { font-size: 0.92rem; margin-top: 6px; opacity: 0.85; }
+        .carbon-card .carbon-detail { font-size: 0.82rem; opacity: 0.65; margin-top: 8px; line-height: 1.4; }
+        @media (max-width: 768px) { .carbon-grid { grid-template-columns: 1fr; } }
+        /* STANDARDS */
+        .standards-list { max-width: 800px; margin: 0 auto; }
+        .standard-item { display: flex; gap: 20px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid #E8F5E9; }
+        .standard-item:last-child { border-bottom: none; }
+        .standard-icon { width: 48px; height: 48px; min-width: 48px; background: var(--light-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .standard-item h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 6px; }
+        .standard-item p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+        /* FOOTER */
+        footer { background: #0D3311; color: rgba(255,255,255,0.8); padding: 60px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.4rem; color: white; margin-bottom: 12px; }
+        .footer-brand-desc { font-size: 0.9rem; line-height: 1.6; opacity: 0.7; }
+        .footer-col h4 { font-family: 'Nunito Sans', sans-serif; color: white; margin-bottom: 16px; font-size: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { font-size: 0.9rem; opacity: 0.7; transition: 0.3s; }
+        .footer-col ul li a:hover { opacity: 1; color: var(--orange); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; opacity: 0.5; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo"><div class="logo-leaf">&#127807;</div>БиоГрадина</a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html" class="active">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-blob b1"></div>
+        <div class="page-header-blob b2"></div>
+        <h1 class="fade-in">Качество и сертификация</h1>
+        <p class="fade-in">Прозрачност, контрол и ангажимент към най-високите стандарти за био производство.</p>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section">
+        <h2 class="section-title fade-in">Нашите сертификати</h2>
+        <p class="section-subtitle fade-in">БиоГрадина притежава всички необходими сертификати за био производство в България и ЕС.</p>
+        <div class="cert-grid">
+            <div class="cert-card fade-in">
+                <div class="cert-badge eu">&#127466;&#127482;</div>
+                <h3>ЕС Био сертификат</h3>
+                <p>Сертифицирани по Регламент (ЕС) 2018/848 за органично производство. Ежегодна инспекция от акредитиран орган.</p>
+                <span class="cert-id">EU-BIO-BG-02-1234</span>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-badge bg">&#127463;&#127468;</div>
+                <h3>Български био стандарт</h3>
+                <p>Регистрирани в Министерството на земеделието като сертифицирано био стопанство съгласно Наредба 5.</p>
+                <span class="cert-id">BG-BIO-05-2024</span>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-badge leaf">&#127807;</div>
+                <h3>Листо на ЕС (Euro Leaf)</h3>
+                <p>Продуктите ни носят знака Euro Leaf, гарантиращ произход от сертифицирано органично производство в ЕС.</p>
+                <span class="cert-id">Активен от 2010 г.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C320,120 480,0 720,48 C960,96 1200,20 1440,80 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- NO PESTICIDES -->
+    <section class="section bg-light">
+        <div class="no-pest">
+            <div class="fade-in">
+                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=450&fit=crop" alt="Чисти зеленчуци">
+            </div>
+            <div class="no-pest-content fade-in">
+                <h2>Без пестициди. Без ГМО. Без компромиси.</h2>
+                <p>Нашата философия е ясна: природата знае най-добре. Ние просто й помагаме.</p>
+                <ul class="no-list">
+                    <li><span class="x-icon">&#10007;</span> Без синтетични пестициди</li>
+                    <li><span class="x-icon">&#10007;</span> Без ГМО семена и разсад</li>
+                    <li><span class="x-icon">&#10007;</span> Без химически торове</li>
+                    <li><span class="x-icon">&#10007;</span> Без хормони за растеж</li>
+                    <li><span class="check-icon">&#10003;</span> 100% органични методи</li>
+                    <li><span class="check-icon">&#10003;</span> Естествено компостиране</li>
+                    <li><span class="check-icon">&#10003;</span> Биологична защита на растенията</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C240,100 480,0 720,60 C960,120 1200,30 1440,70 L1440,0 L0,0 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- LAB TESTING -->
+    <section class="section">
+        <h2 class="section-title fade-in">Лабораторен контрол</h2>
+        <p class="section-subtitle fade-in">Провеждаме редовни лабораторни анализи, за да гарантираме безопасността и качеството на продуктите ни.</p>
+        <div class="lab-grid">
+            <div class="lab-card fade-in">
+                <div class="lab-icon">&#129514;</div>
+                <h3>Анализ на почвата</h3>
+                <p>Тестваме pH, хранителни вещества, органична материя и микробиологична активност на почвата.</p>
+                <span class="freq">На всеки 6 месеца</span>
+            </div>
+            <div class="lab-card fade-in">
+                <div class="lab-icon">&#128167;</div>
+                <h3>Качество на водата</h3>
+                <p>Водата за напояване се тества за тежки метали, нитрати и микробиологично замърсяване.</p>
+                <span class="freq">На всеки 3 месеца</span>
+            </div>
+            <div class="lab-card fade-in">
+                <div class="lab-icon">&#129361;</div>
+                <h3>Анализ на продуктите</h3>
+                <p>Всяка партида зеленчуци се тества за остатъчни пестициди, нитрати и тежки метали.</p>
+                <span class="freq">При всяка реколта</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALITY PROCESS -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 C360,20 600,100 900,40 C1100,0 1300,80 1440,50 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">Процес на контрол</h2>
+        <p class="section-subtitle fade-in">Осем стъпки, които гарантират, че всеки зеленчук отговаря на нашите строги стандарти.</p>
+        <div class="process-grid">
+            <div class="process-card fade-in">
+                <div class="process-num">1</div>
+                <div><h3>Сертифицирани семена</h3><p>Използваме само сертифицирани био семена от одобрени доставчици.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">2</div>
+                <div><h3>Анализ на почвата</h3><p>Преди всеки сезон анализираме почвата в акредитирана лаборатория.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">3</div>
+                <div><h3>Био защита</h3><p>Прилагаме само разрешени за био земеделие методи за борба с вредители.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">4</div>
+                <div><h3>Мониторинг на растежа</h3><p>Ежедневно наблюдение на растенията за признаци на болести или стрес.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">5</div>
+                <div><h3>Контрол при реколта</h3><p>Визуална и лабораторна проверка на качеството при всяка реколта.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">6</div>
+                <div><h3>Сортиране и класиране</h3><p>Ръчно сортиране по размер, цвят и качество. Само първо качество за клиентите.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">7</div>
+                <div><h3>Хладилна верига</h3><p>Поддържаме непрекъсната хладилна верига от полето до доставката.</p></div>
+            </div>
+            <div class="process-card fade-in">
+                <div class="process-num">8</div>
+                <div><h3>Проследимост</h3><p>Всяка опаковка има номер на партида за пълна проследимост до полето.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARBON TRANSPARENCY -->
+    <section class="carbon-section">
+        <div class="carbon-inner">
+            <h2 class="fade-in">Въглероден отпечатък — пълна прозрачност</h2>
+            <p class="fade-in">Измерваме и публикуваме нашия въглероден отпечатък, защото вярваме в честността пред клиентите ни.</p>
+            <div class="carbon-grid">
+                <div class="carbon-card fade-in">
+                    <div class="carbon-num">0.3 kg</div>
+                    <div class="carbon-label">CO2 на кг продукция</div>
+                    <div class="carbon-detail">3 пъти по-малко от конвенционалното земеделие</div>
+                </div>
+                <div class="carbon-card fade-in">
+                    <div class="carbon-num">42 т</div>
+                    <div class="carbon-label">CO2 спестен годишно</div>
+                    <div class="carbon-detail">Чрез органични методи и слънчева енергия</div>
+                </div>
+                <div class="carbon-card fade-in">
+                    <div class="carbon-num">2028</div>
+                    <div class="carbon-label">Цел: въглеродна неутралност</div>
+                    <div class="carbon-detail">На път сме да постигнем целта си 2 години предсрочно</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANIC STANDARDS -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C320,120 480,0 720,48 C960,96 1200,20 1440,80 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">Стандарти за био земеделие</h2>
+        <p class="section-subtitle fade-in">Спазваме всички европейски и национални стандарти за органично производство.</p>
+        <div class="standards-list">
+            <div class="standard-item fade-in">
+                <div class="standard-icon">&#127793;</div>
+                <div><h3>Забрана на синтетични химикали</h3><p>Не използваме синтетични пестициди, хербициди или фунгициди. Само естествени, одобрени за био земеделие препарати.</p></div>
+            </div>
+            <div class="standard-item fade-in">
+                <div class="standard-icon">&#127806;</div>
+                <div><h3>Сеитбооборот и покривни култури</h3><p>Задължителен 4-годишен сеитбооборот за поддържане на почвеното плодородие и прекъсване на болестни цикли.</p></div>
+            </div>
+            <div class="standard-item fade-in">
+                <div class="standard-icon">&#128030;</div>
+                <div><h3>Биологична борба с вредители</h3><p>Използваме полезни насекоми, капани и бариери вместо химически препарати за контрол на вредителите.</p></div>
+            </div>
+            <div class="standard-item fade-in">
+                <div class="standard-icon">&#129516;</div>
+                <div><h3>Без генетично модифицирани организми</h3><p>Строга забрана на ГМО семена, разсад и фуражи. Всички семена са сертифицирани като не-ГМО.</p></div>
+            </div>
+            <div class="standard-item fade-in">
+                <div class="standard-icon">&#128203;</div>
+                <div><h3>Годишни инспекции</h3><p>Минимум една годишна инспекция от акредитиран сертифициращ орган, плюс неанонсирани проверки.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">&#127807; БиоГрадина</div>
+                <p class="footer-brand-desc">Сертифицирано био производство на зеленчуци в България. Отглеждаме с грижа за природата от 2008 г.</p>
+            </div>
+            <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="products.html">Продукти</a></li><li><a href="about.html">За нас</a></li><li><a href="quality.html">Качество</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+            <div class="footer-col"><h4>Продукти</h4><ul><li><a href="products.html">Домати</a></li><li><a href="products.html">Краставици</a></li><li><a href="products.html">Пиперки</a></li><li><a href="products.html">Коренови</a></li></ul></div>
+            <div class="footer-col"><h4>Контакти</h4><ul><li><a href="tel:+35929876543">+359 2 987 6543</a></li><li><a href="mailto:info@biogradina.bg">info@biogradina.bg</a></li><li><a href="#">с. Равно поле, обл. София</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 БиоГрадина ЕООД. Всички права запазени. Био сертификат No BG-02-1234.</div>
+    </footer>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

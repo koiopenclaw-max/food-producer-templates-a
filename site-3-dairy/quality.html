@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Качество — Балкан Милк | Сертификати и контрол</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #F0F4F8; color: #333; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .nav-logo { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: #2E86AB; text-decoration: none; }
+        .nav-logo span { color: #87CEAB; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #2E86AB; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #2E86AB; cursor: pointer; }
+
+        .page-hero { padding: 140px 24px 60px; text-align: center; background: linear-gradient(170deg, #e8f4f0 0%, #d4eaf7 50%, #F0F4F8 100%); }
+        .page-hero h1 { font-size: 2.8rem; color: #1a3a4a; margin-bottom: 14px; }
+        .page-hero p { font-size: 1.1rem; color: #6a8a9a; max-width: 600px; margin: 0 auto; }
+
+        section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #1a3a4a; margin-bottom: 12px; }
+        .section-sub { text-align: center; color: #6a8a9a; font-size: 1.05rem; margin-bottom: 50px; max-width: 650px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+        /* CERTIFICATIONS */
+        .cert-section { background: #fff; }
+        .cert-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+        .cert-card { background: #F0F4F8; border-radius: 22px; padding: 36px 24px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; border: 2px solid transparent; }
+        .cert-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(46,134,171,0.1); border-color: #87CEAB; }
+        .cert-badge { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #2E86AB, #87CEAB); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 1.8rem; color: #fff; font-family: 'Quicksand', sans-serif; font-weight: 700; }
+        .cert-card h3 { color: #1a3a4a; font-size: 1.2rem; margin-bottom: 8px; }
+        .cert-card p { color: #6a8a9a; font-size: 0.9rem; line-height: 1.6; }
+
+        /* LAB */
+        .lab-section { max-width: 1100px; margin: 0 auto; }
+        .lab-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .lab-text h2 { font-size: 1.8rem; color: #1a3a4a; margin-bottom: 16px; }
+        .lab-text p { color: #5a7a8a; font-size: 1rem; line-height: 1.8; margin-bottom: 14px; }
+        .lab-list { list-style: none; margin-top: 16px; }
+        .lab-list li { padding: 10px 0; color: #5a7a8a; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e8f0f4; }
+        .lab-list li::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #87CEAB; border-radius: 50%; flex-shrink: 0; }
+        .lab-img { width: 100%; border-radius: 24px; box-shadow: 0 16px 60px rgba(0,0,0,0.1); }
+
+        /* SOURCING */
+        .sourcing-section { background: linear-gradient(180deg, #F0F4F8 0%, #e4f2ec 100%); }
+        .sourcing-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .sourcing-card { background: #fff; border-radius: 22px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .sourcing-card:hover { transform: translateY(-4px); }
+        .sourcing-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .sourcing-card h4 { color: #2E86AB; font-size: 1.1rem; margin-bottom: 8px; }
+        .sourcing-card p { color: #6a8a9a; font-size: 0.9rem; line-height: 1.6; }
+
+        /* COLD CHAIN */
+        .cold-section { background: #fff; }
+        .cold-timeline { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .cold-step { flex: 1; min-width: 160px; max-width: 200px; background: #F0F4F8; border-radius: 20px; padding: 24px 16px; text-align: center; position: relative; }
+        .cold-step::after { content: ''; position: absolute; right: -14px; top: 50%; width: 12px; height: 2px; background: #87CEAB; }
+        .cold-step:last-child::after { display: none; }
+        .cold-temp { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: #2E86AB; }
+        .cold-step h4 { font-size: 0.9rem; color: #1a3a4a; margin: 8px 0 4px; }
+        .cold-step p { font-size: 0.78rem; color: #8aa; }
+
+        /* AWARDS */
+        .awards-section { background: linear-gradient(135deg, #1a3a4a 0%, #2E86AB 100%); color: #fff; text-align: center; }
+        .awards-section .section-title { color: #fff; }
+        .awards-section .section-sub { color: rgba(255,255,255,0.7); }
+        .awards-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+        .award-card { background: rgba(255,255,255,0.08); border-radius: 22px; padding: 32px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s; }
+        .award-card:hover { transform: translateY(-4px); }
+        .award-year { font-family: 'Quicksand', sans-serif; font-size: 2rem; font-weight: 700; color: #87CEAB; }
+        .award-card h4 { color: #fff; font-size: 1.1rem; margin: 10px 0 8px; }
+        .award-card p { color: rgba(255,255,255,0.7); font-size: 0.88rem; line-height: 1.5; }
+
+        footer { background: #1a3a4a; color: rgba(255,255,255,0.7); padding: 50px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .footer-col h4 { font-family: 'Quicksand', sans-serif; color: #87CEAB; margin-bottom: 14px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 8px; line-height: 1.5; }
+        .footer-col a:hover { color: #87CEAB; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; padding: 20px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .lab-content { grid-template-columns: 1fr; }
+            .cold-step::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Балкан<span>Милк</span></a>
+            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html" class="active">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Качество и сертификати</h1>
+        <p>Качеството не е просто стандарт за нас — то е начин на мислене, заложен във всеки етап от производството.</p>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="cert-section">
+        <h2 class="section-title fade-in">Сертификати</h2>
+        <p class="section-sub fade-in">Нашите продукти отговарят на най-строгите национални и международни стандарти за качество и безопасност.</p>
+        <div class="cert-grid">
+            <div class="cert-card fade-in">
+                <div class="cert-badge">ISO</div>
+                <h3>ISO 9001:2015</h3>
+                <p>Система за управление на качеството, гарантираща последователност и непрекъснато подобряване на процесите.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-badge">ISO</div>
+                <h3>ISO 22000:2018</h3>
+                <p>Международен стандарт за безопасност на храните, покриващ цялата верига от суровина до краен продукт.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-badge">H</div>
+                <h3>HACCP</h3>
+                <p>Система за анализ на опасностите и критични контролни точки — превенция на всеки потенциален риск.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-badge">БДС</div>
+                <h3>БДС Стандарти</h3>
+                <p>Пълно съответствие с българските държавни стандарти за млечни продукти, гарантиращи автентичност и качество.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAB TESTING -->
+    <section>
+        <div class="lab-section">
+            <div class="lab-content fade-in">
+                <div class="lab-text">
+                    <h2>Лабораторен контрол</h2>
+                    <p>Нашата акредитирана лаборатория извършва над 50 теста на всяка партида мляко и готов продукт, преди да достигне до потребителя.</p>
+                    <p>Екип от 8 квалифицирани специалисти работи ежедневно, за да гарантира, че всеки продукт на Балкан Милк отговаря на най-високите стандарти.</p>
+                    <ul class="lab-list">
+                        <li>Микробиологичен анализ на всяка доставка мляко</li>
+                        <li>Физико-химичен анализ — мазнини, протеин, сухо вещество</li>
+                        <li>Тест за антибиотици и инхибитори</li>
+                        <li>Контрол на соматичните клетки</li>
+                        <li>Органолептична оценка от обучен панел</li>
+                        <li>Проследяемост от фермата до рафта</li>
+                    </ul>
+                </div>
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Лаборатория" class="lab-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- SOURCING STANDARDS -->
+    <section class="sourcing-section">
+        <h2 class="section-title fade-in">Стандарти за суровината</h2>
+        <p class="section-sub fade-in">Качеството на нашите продукти започва от качеството на млякото, което приемаме.</p>
+        <div class="sourcing-grid">
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">🐄</div>
+                <h4>Здрави животни</h4>
+                <p>Работим само с ферми, в които животните получават редовен ветеринарен контрол и се отглеждат в хуманни условия.</p>
+            </div>
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">🌾</div>
+                <h4>Качествен фураж</h4>
+                <p>Изискваме нашите партньори да използват сертифициран фураж без ГМО и с балансиран хранителен състав.</p>
+            </div>
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">🧪</div>
+                <h4>Без антибиотици</h4>
+                <p>Всяка доставка се тества за наличие на антибиотици. Мляко с положителен тест се отхвърля незабавно.</p>
+            </div>
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">📋</div>
+                <h4>Проследяемост</h4>
+                <p>Всеки литър мляко може да бъде проследен до конкретната ферма и дата на доставка чрез нашата цифрова система.</p>
+            </div>
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">⏰</div>
+                <h4>Бърза доставка</h4>
+                <p>Млякото достига до нашия завод в рамките на максимум 4 часа от доенето, за да гарантираме абсолютна свежест.</p>
+            </div>
+            <div class="sourcing-card fade-in">
+                <div class="sourcing-icon">🏅</div>
+                <h4>Премиум състав</h4>
+                <p>Приемаме мляко с минимум 3.4% мазнини и 3.2% протеин — над средните стойности за страната.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLD CHAIN -->
+    <section class="cold-section">
+        <h2 class="section-title fade-in">Хладилна верига</h2>
+        <p class="section-sub fade-in">Непрекъсната хладилна верига от фермата до вашия хладилник — гаранция за свежест.</p>
+        <div class="cold-timeline fade-in">
+            <div class="cold-step">
+                <div class="cold-temp">4°C</div>
+                <h4>Ферма</h4>
+                <p>Охлаждане веднага след доене</p>
+            </div>
+            <div class="cold-step">
+                <div class="cold-temp">2-4°C</div>
+                <h4>Транспорт</h4>
+                <p>Хладилни цистерни с GPS мониторинг</p>
+            </div>
+            <div class="cold-step">
+                <div class="cold-temp">2-6°C</div>
+                <h4>Производство</h4>
+                <p>Контролирана температура на всеки етап</p>
+            </div>
+            <div class="cold-step">
+                <div class="cold-temp">2-4°C</div>
+                <h4>Склад</h4>
+                <p>Хладилен склад с 24/7 мониторинг</p>
+            </div>
+            <div class="cold-step">
+                <div class="cold-temp">2-6°C</div>
+                <h4>Дистрибуция</h4>
+                <p>Хладилни камиони с температурен запис</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="awards-section">
+        <h2 class="section-title fade-in">Награди и признания</h2>
+        <p class="section-sub fade-in">Нашите продукти са отличавани многократно на национално и международно ниво.</p>
+        <div class="awards-grid">
+            <div class="award-card fade-in">
+                <div class="award-year">2025</div>
+                <h4>Златен медал — Пловдивски панаир</h4>
+                <p>Бяло саламурено сирене — първо място в категория „Традиционни млечни продукти".</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2024</div>
+                <h4>Superior Taste Award</h4>
+                <p>Кашкавал Витоша получи две звезди от International Taste Institute в Брюксел.</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2023</div>
+                <h4>Най-добър млечен продукт</h4>
+                <p>Българско кисело мляко 3.6% — награда от Националния браншови съюз на млекопреработвателите.</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2022</div>
+                <h4>Зелен бизнес на годината</h4>
+                <p>Признание за устойчиви практики и намален въглероден отпечатък в хранителната индустрия.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Балкан Милк</h4>
+                <p>Млечни продукти от 100% българско мляко. Традиция, качество и грижа за природата от 1998 г.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>ул. Млечен път 15, Пловдив 4000</p>
+                <p>Тел: +359 32 123 456</p>
+                <p>Email: info@balkanmilk.bg</p>
+            </div>
+            <div class="footer-col">
+                <h4>Работно време</h4>
+                <p>Понеделник - Петък: 08:00 - 17:00</p>
+                <p>Събота: 09:00 - 13:00</p>
+                <p>Неделя: Почивен ден</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Балкан Милк ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

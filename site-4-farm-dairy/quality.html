@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Качество — Ферма Зелено Поле</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Cabin:wght@400;500;600;700&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cabin', sans-serif; background: #FFFBF0; color: #3a3a3a; line-height: 1.7; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: #8B7355; }
+        .accent { font-family: 'Amatic SC', cursive; font-weight: 700; color: #6B8E23; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        nav { background: #FFFBF0; border-bottom: 2px solid #e8e0d0; padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .nav-logo { font-family: 'Merriweather', serif; font-size: 1.3rem; color: #6B8E23; font-weight: 700; }
+        .nav-logo span { color: #8B7355; font-size: 0.75rem; display: block; font-weight: 400; font-family: 'Cabin', sans-serif; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        .nav-links a { font-size: 0.95rem; color: #8B7355; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #6B8E23; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #8B7355; cursor: pointer; }
+
+        .page-hero { background: linear-gradient(135deg, rgba(107,142,35,0.12) 0%, rgba(139,115,85,0.10) 100%); padding: 4rem 2rem 3rem; text-align: center; }
+        .page-hero h1 { font-size: 2.5rem; margin-bottom: 0.3rem; }
+        .page-hero .accent { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+        .page-hero p { max-width: 600px; margin: 0 auto; color: #6a6a6a; }
+
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2rem; margin-bottom: 0.3rem; }
+
+        /* ARTISAN APPROACH */
+        .approach { background: #fff; }
+        .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .approach-img { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(139,115,85,0.12); }
+        .approach-img img { width: 100%; height: 400px; object-fit: cover; }
+        .approach-text h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .approach-text p { color: #5a5a5a; margin-bottom: 1rem; }
+
+        /* BENEFITS */
+        .benefits { background: #f5efe3; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .benefit-card { background: #fff; border-radius: 12px; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .benefit-card:hover { transform: translateY(-4px); }
+        .benefit-icon { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #6B8E23 0%, #8B7355 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-size: 1.8rem; }
+        .benefit-card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+        .benefit-card p { font-size: 0.9rem; color: #6a6a6a; }
+
+        /* WELFARE */
+        .welfare { background: #FFFBF0; }
+        .welfare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .welfare-list { list-style: none; }
+        .welfare-list li { padding: 1rem 0; border-bottom: 1px solid #e8e0d0; display: flex; align-items: flex-start; gap: 1rem; }
+        .welfare-check { width: 28px; height: 28px; border-radius: 50%; background: #6B8E23; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; flex-shrink: 0; margin-top: 0.2rem; }
+        .welfare-list h4 { font-family: 'Merriweather', serif; font-size: 0.95rem; color: #8B7355; margin-bottom: 0.2rem; }
+        .welfare-list p { font-size: 0.88rem; color: #6a6a6a; }
+
+        /* NO ADDITIVES */
+        .no-additives { background: #fff; text-align: center; }
+        .no-add-banner { background: linear-gradient(135deg, #6B8E23 0%, #557018 100%); border-radius: 16px; padding: 3rem 2rem; color: #fff; max-width: 800px; margin: 0 auto; }
+        .no-add-banner h2 { color: #fff; font-size: 1.8rem; margin-bottom: 1rem; }
+        .no-add-banner .accent { color: #FFFBF0; font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+        .no-add-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .no-add-item { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 1.2rem; }
+        .no-add-item .x-mark { font-size: 1.8rem; color: #ff6b6b; display: block; margin-bottom: 0.3rem; }
+        .no-add-item span:last-child { font-size: 0.9rem; }
+
+        /* CERTIFICATIONS */
+        .certifications { background: #f5efe3; }
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .cert-card { background: #fff; border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .cert-badge { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #6B8E23; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; }
+        .cert-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+        .cert-card p { font-size: 0.88rem; color: #6a6a6a; }
+
+        /* TRANSPARENCY */
+        .transparency { background: #FFFBF0; }
+        .transp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .transp-steps { counter-reset: step; }
+        .transp-step { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+        .transp-step::before { counter-increment: step; content: counter(step); width: 36px; height: 36px; border-radius: 50%; background: #6B8E23; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .transp-step div h4 { font-family: 'Merriweather', serif; font-size: 0.95rem; color: #8B7355; margin-bottom: 0.2rem; }
+        .transp-step div p { font-size: 0.88rem; color: #6a6a6a; }
+        .transp-img { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(139,115,85,0.12); }
+        .transp-img img { width: 100%; height: 380px; object-fit: cover; }
+
+        .btn { display: inline-block; padding: 0.85rem 2.2rem; border-radius: 30px; font-weight: 600; font-size: 1rem; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn-primary { background: #6B8E23; color: #fff; }
+        .btn-primary:hover { background: #557018; transform: translateY(-2px); }
+
+        footer { background: #3a3020; color: #c9bfae; padding: 3rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+        .footer-brand { font-family: 'Merriweather', serif; font-size: 1.2rem; color: #FFFBF0; margin-bottom: 0.5rem; }
+        footer p { font-size: 0.9rem; line-height: 1.6; }
+        footer h4 { color: #FFFBF0; font-family: 'Merriweather', serif; font-size: 0.95rem; margin-bottom: 0.8rem; }
+        footer ul { list-style: none; }
+        footer li { padding: 0.25rem 0; font-size: 0.88rem; }
+        footer a { color: #c9bfae; transition: color 0.3s; }
+        footer a:hover { color: #6B8E23; }
+        .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.82rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .approach-grid, .welfare-grid, .transp-grid { grid-template-columns: 1fr; }
+            .benefits-grid, .cert-grid { grid-template-columns: 1fr; }
+            .no-add-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #FFFBF0; padding: 1.5rem 2rem; border-bottom: 2px solid #e8e0d0; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .no-add-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Ферма Зелено Поле<span>Домашни млечни продукти</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html" class="active">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <span class="accent">Качество, което се усеща</span>
+    <h1>Нашето качество</h1>
+    <p>Малките партиди, ръчната изработка и грижата за животните гарантират продукти с изключителен вкус и чистота.</p>
+</div>
+
+<!-- ARTISAN APPROACH -->
+<section class="approach">
+    <div class="section-inner">
+        <div class="approach-grid fade-up">
+            <div class="approach-img">
+                <img src="https://images.unsplash.com/photo-1628689469838-524a4a973b8e?w=700&q=80" alt="Ръчно производство">
+            </div>
+            <div class="approach-text">
+                <span class="accent" style="font-size:2rem;">Занаятчийски подход</span>
+                <h3>Малки партиди, голям вкус</h3>
+                <p>Всяка сутрин произвеждаме ограничено количество продукти — точно толкова, колкото можем да направим перфектно. Не се стремим към масово производство, а към съвършенство.</p>
+                <p>Всяка стъпка от процеса е контролирана от опитни ръце. От доенето до опаковането, ние познаваме всеки детайл. Температура, време, текстура — всичко се следи внимателно.</p>
+                <p>Нашата мандра е малка по дизайн. Вярваме, че истинският вкус идва от търпението, а не от скоростта. Когато правиш нещо с любов, разликата се усеща.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SMALL-BATCH BENEFITS -->
+<section class="benefits">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Защо малки партиди?</span>
+            <h2>Предимства на малкото производство</h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#128065;</div>
+                <h3>Пълен контрол</h3>
+                <p>Всяка партида е лично контролирана. Знаем откъде идва всяка капка мляко и как е обработена.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#9200;</div>
+                <h3>Свежест</h3>
+                <p>От кравата до продукта — максимум 4 часа. Млякото не чака, не пътува, не стои на склад.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#127860;</div>
+                <h3>Автентичен вкус</h3>
+                <p>Без ускорители, без стандартизация. Всяка партида е уникална — точно като природата, от която идва.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#127807;</div>
+                <h3>По-малко отпадъци</h3>
+                <p>Произвеждаме само колкото е необходимо. Нищо не се изхвърля — суроватката отива за животните.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#128170;</div>
+                <h3>По-хранително</h3>
+                <p>Минимална обработка запазва витамини, ензими и пробиотици в естествения им вид.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <div class="benefit-icon">&#129309;</div>
+                <h3>Лична отговорност</h3>
+                <p>Ние стоим зад всеки продукт с името си. Репутацията на семейството е нашата гаранция.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ANIMAL WELFARE -->
+<section class="welfare">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Щастливи животни, вкусно мляко</span>
+            <h2>Грижа за животните</h2>
+        </div>
+        <div class="welfare-grid">
+            <div class="fade-up">
+                <ul class="welfare-list">
+                    <li>
+                        <span class="welfare-check">&#10003;</span>
+                        <div>
+                            <h4>Свободно пашуване</h4>
+                            <p>Нашите крави и кози пасат на открито от април до ноември — над 200 дни годишно.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="welfare-check">&#10003;</span>
+                        <div>
+                            <h4>Естествено хранене</h4>
+                            <p>Трева от собствени ливади, сено без пестициди, зърнени смески без ГМО.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="welfare-check">&#10003;</span>
+                        <div>
+                            <h4>Просторен обор</h4>
+                            <p>Всяко животно има минимум 10 кв.м. в обора — два пъти над изискваното.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="welfare-check">&#10003;</span>
+                        <div>
+                            <h4>Редовен ветеринарен контрол</h4>
+                            <p>Ежемесечни прегледи от лицензиран ветеринар. Превантивна грижа, не реактивна.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="welfare-check">&#10003;</span>
+                        <div>
+                            <h4>Без хормони и антибиотици</h4>
+                            <p>Никога не използваме растежни хормони. Антибиотици — само при болест, с пълно изчакване.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="fade-up">
+                <div class="approach-img">
+                    <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=700&q=80" alt="Крави на паша" style="height:100%; min-height:400px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NO ADDITIVES -->
+<section class="no-additives">
+    <div class="section-inner fade-up">
+        <div class="no-add-banner">
+            <span class="accent">Чисто и просто</span>
+            <h2>Без консерванти. Без добавки.</h2>
+            <p style="opacity:0.9;">Нашите продукти съдържат само това, което природата е създала. Нищо повече.</p>
+            <div class="no-add-grid">
+                <div class="no-add-item">
+                    <span class="x-mark">&#10007;</span>
+                    <span>Без консерванти</span>
+                </div>
+                <div class="no-add-item">
+                    <span class="x-mark">&#10007;</span>
+                    <span>Без оцветители</span>
+                </div>
+                <div class="no-add-item">
+                    <span class="x-mark">&#10007;</span>
+                    <span>Без ГМО</span>
+                </div>
+                <div class="no-add-item">
+                    <span class="x-mark">&#10007;</span>
+                    <span>Без стабилизатори</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Гаранция за качество</span>
+            <h2>Сертификати и стандарти</h2>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-card fade-up">
+                <div class="cert-badge">&#127919;</div>
+                <h3>БАБХ — Регистрация</h3>
+                <p>Регистрирана мандра съгласно изискванията на Българската агенция по безопасност на храните.</p>
+            </div>
+            <div class="cert-card fade-up">
+                <div class="cert-badge">&#127807;</div>
+                <h3>НАССР система</h3>
+                <p>Внедрена система за анализ на опасностите и критичните контролни точки (HACCP).</p>
+            </div>
+            <div class="cert-card fade-up">
+                <div class="cert-badge">&#128203;</div>
+                <h3>ISO 22000</h3>
+                <p>Международен стандарт за управление на безопасността на храните в цялата верига.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FARM INSPECTION TRANSPARENCY -->
+<section class="transparency">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Отворени врати</span>
+            <h2>Прозрачност на фермата</h2>
+        </div>
+        <div class="transp-grid">
+            <div class="transp-steps fade-up">
+                <div class="transp-step">
+                    <div>
+                        <h4>Посетете ни лично</h4>
+                        <p>Фермата е отворена за посетители всеки уикенд. Вижте всичко с очите си — обора, мандрата, пасищата.</p>
+                    </div>
+                </div>
+                <div class="transp-step">
+                    <div>
+                        <h4>Редовни лабораторни анализи</h4>
+                        <p>Всяка седмица изпращаме проби в независима лаборатория. Резултатите са публични и на разположение при поискване.</p>
+                    </div>
+                </div>
+                <div class="transp-step">
+                    <div>
+                        <h4>Проследяемост на продукта</h4>
+                        <p>Всяка опаковка носи дата на производство и номер на партидата. Можете да проследите пътя на млякото от кравата до вас.</p>
+                    </div>
+                </div>
+                <div class="transp-step">
+                    <div>
+                        <h4>Ежегодни одити</h4>
+                        <p>Приемаме доброволни одити от независими организации. Нямаме какво да крием — само какво да покажем с гордост.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="transp-img fade-up">
+                <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=700&q=80" alt="Ферма инспекция">
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:3rem;" class="fade-up">
+            <a href="contact.html" class="btn btn-primary">Запишете се за посещение</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Ферма Зелено Поле</div>
+            <p>Семейна мандра в подножието на Стара планина. Домашни млечни продукти от щастливи крави, приготвени по традиционни рецепти.</p>
+            <p style="margin-top:1rem;">с. Зелено Поле, общ. Казанлък<br>обл. Стара Загора, 6100</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li>Тел: +359 88 765 4321</li>
+                <li>Email: info@zelenopole.bg</li>
+                <li>Пон–Пет: 07:00–18:00</li>
+                <li>Съб–Нед: 09:00–17:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ферма Зелено Поле. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

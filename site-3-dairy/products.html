@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукти — Балкан Милк | Млечни продукти от 100% българско мляко</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #F0F4F8; color: #333; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .nav-logo { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: #2E86AB; text-decoration: none; }
+        .nav-logo span { color: #87CEAB; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #2E86AB; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #2E86AB; cursor: pointer; }
+
+        /* PAGE HERO */
+        .page-hero { padding: 140px 24px 60px; text-align: center; background: linear-gradient(170deg, #e8f4f0 0%, #d4eaf7 50%, #F0F4F8 100%); }
+        .page-hero h1 { font-size: 2.8rem; color: #1a3a4a; margin-bottom: 14px; }
+        .page-hero p { font-size: 1.1rem; color: #6a8a9a; max-width: 550px; margin: 0 auto; }
+
+        /* FILTER */
+        .filter-bar { max-width: 1200px; margin: 0 auto; padding: 30px 24px 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .filter-btn { padding: 10px 24px; border-radius: 50px; border: 2px solid #d4e6ed; background: #fff; font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 0.9rem; color: #5a7a8a; cursor: pointer; transition: all 0.3s; }
+        .filter-btn:hover, .filter-btn.active { background: #2E86AB; color: #fff; border-color: #2E86AB; }
+
+        /* PRODUCT GRID */
+        .products-grid { max-width: 1200px; margin: 0 auto; padding: 30px 24px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+        .product-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(46,134,171,0.12); }
+        .product-card img { width: 100%; height: 220px; object-fit: cover; }
+        .product-body { padding: 22px; }
+        .product-cat { display: inline-block; background: #e8f4f0; color: #2E86AB; padding: 4px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+        .product-body h3 { font-size: 1.2rem; color: #1a3a4a; margin-bottom: 4px; }
+        .product-weight { font-size: 0.85rem; color: #8aa; margin-bottom: 10px; }
+        .product-body p { font-size: 0.88rem; color: #6a8a9a; line-height: 1.5; margin-bottom: 14px; }
+        .nutrition-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .nutrition-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 14px; font-size: 0.75rem; font-weight: 600; background: #F0F4F8; color: #2E86AB; }
+        .nutrition-tag.protein { background: #e8f0fa; color: #2E6AAB; }
+        .nutrition-tag.calcium { background: #e8f4f0; color: #3a9a6a; }
+        .nutrition-tag.fat { background: #fdf5e8; color: #b88a30; }
+        .nutrition-tag.probiotic { background: #f0e8f4; color: #7a4a9a; }
+
+        /* FOOTER */
+        footer { background: #1a3a4a; color: rgba(255,255,255,0.7); padding: 50px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .footer-col h4 { font-family: 'Quicksand', sans-serif; color: #87CEAB; margin-bottom: 14px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 8px; line-height: 1.5; }
+        .footer-col a:hover { color: #87CEAB; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; padding: 20px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Балкан<span>Милк</span></a>
+            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html" class="active">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>Нашите продукти</h1>
+        <p>Широка гама млечни продукти, създадени от 100% българско мляко с любов към традицията.</p>
+    </section>
+
+    <!-- FILTER -->
+    <div class="filter-bar fade-in">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Всички</button>
+        <button class="filter-btn" onclick="filterProducts('sirene', this)">Сирене</button>
+        <button class="filter-btn" onclick="filterProducts('kashkaval', this)">Кашкавал</button>
+        <button class="filter-btn" onclick="filterProducts('kiselo', this)">Кисело мляко</button>
+        <button class="filter-btn" onclick="filterProducts('maslo', this)">Масло</button>
+        <button class="filter-btn" onclick="filterProducts('izvara', this)">Извара</button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-grid">
+        <!-- 1 -->
+        <div class="product-card fade-in" data-cat="sirene">
+            <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500&q=80" alt="Бяло саламурено сирене">
+            <div class="product-body">
+                <span class="product-cat">Сирене</span>
+                <h3>Бяло саламурено сирене</h3>
+                <div class="product-weight">400 г / 800 г / 1 кг</div>
+                <p>Класическо българско сирене от краве мляко, зряло минимум 45 дни в саламура. Плътна текстура и богат вкус.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">18 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 500 мг</span>
+                    <span class="nutrition-tag fat">22% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 2 -->
+        <div class="product-card fade-in" data-cat="sirene">
+            <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=500&q=80" alt="Овче сирене">
+            <div class="product-body">
+                <span class="product-cat">Сирене</span>
+                <h3>Овче сирене Балканско</h3>
+                <div class="product-weight">400 г / 800 г</div>
+                <p>Ароматно сирене от овче мляко с характерен пикантен вкус. Зрее 60 дни за пълен аромат.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">20 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 550 мг</span>
+                    <span class="nutrition-tag fat">25% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 3 -->
+        <div class="product-card fade-in" data-cat="sirene">
+            <img src="https://images.unsplash.com/photo-1559561853-08451507cbe7?w=500&q=80" alt="Крема сирене">
+            <div class="product-body">
+                <span class="product-cat">Сирене</span>
+                <h3>Крема сирене Балкан</h3>
+                <div class="product-weight">200 г</div>
+                <p>Меко крема сирене с нежна текстура, идеално за мазане и приготвяне на десерти.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">8 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 120 мг</span>
+                    <span class="nutrition-tag fat">24% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 4 -->
+        <div class="product-card fade-in" data-cat="kashkaval">
+            <img src="https://images.unsplash.com/photo-1634487359989-3e90c9432133?w=500&q=80" alt="Кашкавал Витоша">
+            <div class="product-body">
+                <span class="product-cat">Кашкавал</span>
+                <h3>Кашкавал Витоша</h3>
+                <div class="product-weight">350 г / 600 г / 1 кг</div>
+                <p>Полутвърд кашкавал с наситен жълт цвят и характерен мек вкус. Зрее минимум 30 дни.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">25 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 720 мг</span>
+                    <span class="nutrition-tag fat">28% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 5 -->
+        <div class="product-card fade-in" data-cat="kashkaval">
+            <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?w=500&q=80" alt="Кашкавал Пушен">
+            <div class="product-body">
+                <span class="product-cat">Кашкавал</span>
+                <h3>Кашкавал Пушен Родопски</h3>
+                <div class="product-weight">300 г / 500 г</div>
+                <p>Опушен кашкавал с натурален букови стърготини. Богат опушен аромат и еластична текстура.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">24 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 680 мг</span>
+                    <span class="nutrition-tag fat">26% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 6 -->
+        <div class="product-card fade-in" data-cat="kiselo">
+            <img src="https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=500&q=80" alt="Кисело мляко 3.6%">
+            <div class="product-body">
+                <span class="product-cat">Кисело мляко</span>
+                <h3>Кисело мляко 3.6%</h3>
+                <div class="product-weight">400 г / 900 г</div>
+                <p>Автентично българско кисело мляко с жива закваска от Lactobacillus bulgaricus и Streptococcus thermophilus.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">4.5 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 180 мг</span>
+                    <span class="nutrition-tag probiotic">Пробиотик</span>
+                </div>
+            </div>
+        </div>
+        <!-- 7 -->
+        <div class="product-card fade-in" data-cat="kiselo">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Цедено кисело мляко">
+            <div class="product-body">
+                <span class="product-cat">Кисело мляко</span>
+                <h3>Цедено кисело мляко 10%</h3>
+                <div class="product-weight">300 г / 500 г</div>
+                <p>Гъсто цедено кисело мляко с кремообразна текстура и висока хранителна стойност. Перфектно за закуска.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">7 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 220 мг</span>
+                    <span class="nutrition-tag probiotic">Пробиотик</span>
+                </div>
+            </div>
+        </div>
+        <!-- 8 -->
+        <div class="product-card fade-in" data-cat="kiselo">
+            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500&q=80" alt="Айрян">
+            <div class="product-body">
+                <span class="product-cat">Кисело мляко</span>
+                <h3>Айрян Балкан</h3>
+                <div class="product-weight">500 мл / 1 л</div>
+                <p>Освежаваща кисело-млечна напитка от българско кисело мляко и изворна вода. Натурален и разхлаждащ.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">1.5 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 90 мг</span>
+                    <span class="nutrition-tag probiotic">Пробиотик</span>
+                </div>
+            </div>
+        </div>
+        <!-- 9 -->
+        <div class="product-card fade-in" data-cat="maslo">
+            <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500&q=80" alt="Краве масло">
+            <div class="product-body">
+                <span class="product-cat">Масло</span>
+                <h3>Краве масло Екстра 82%</h3>
+                <div class="product-weight">125 г / 250 г</div>
+                <p>Натурално краве масло от прясна сметана. Наситен жълт цвят и кремообразна текстура. Без добавки.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag fat">82% мазнини</span>
+                    <span class="nutrition-tag">Вит. A, D, E</span>
+                </div>
+            </div>
+        </div>
+        <!-- 10 -->
+        <div class="product-card fade-in" data-cat="maslo">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80" alt="Масло с билки">
+            <div class="product-body">
+                <span class="product-cat">Масло</span>
+                <h3>Масло с билки и чесън</h3>
+                <div class="product-weight">100 г</div>
+                <p>Ароматно масло с добавка от пресни билки и чесън. Идеално за хляб, печена риба и скара.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag fat">78% мазнини</span>
+                    <span class="nutrition-tag">Натурални билки</span>
+                </div>
+            </div>
+        </div>
+        <!-- 11 -->
+        <div class="product-card fade-in" data-cat="izvara">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80" alt="Извара">
+            <div class="product-body">
+                <span class="product-cat">Извара</span>
+                <h3>Извара пресна</h3>
+                <div class="product-weight">250 г / 500 г</div>
+                <p>Пресна извара от краве мляко с нежна зърнеста текстура. Богата на протеини, ниска на мазнини.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">12 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 160 мг</span>
+                    <span class="nutrition-tag fat">5% мазнини</span>
+                </div>
+            </div>
+        </div>
+        <!-- 12 -->
+        <div class="product-card fade-in" data-cat="izvara">
+            <img src="https://images.unsplash.com/photo-1559561853-08451507cbe7?w=500&q=80" alt="Извара с мед">
+            <div class="product-body">
+                <span class="product-cat">Извара</span>
+                <h3>Извара с мед и орехи</h3>
+                <div class="product-weight">200 г</div>
+                <p>Десертна извара с натурален пчелен мед и хрупкави орехови ядки. Перфектна закуска или десерт.</p>
+                <div class="nutrition-tags">
+                    <span class="nutrition-tag protein">10 г протеин</span>
+                    <span class="nutrition-tag calcium">Ca 140 мг</span>
+                    <span class="nutrition-tag">Натурален мед</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Балкан Милк</h4>
+                <p>Млечни продукти от 100% българско мляко. Традиция, качество и грижа за природата от 1998 г.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>ул. Млечен път 15, Пловдив 4000</p>
+                <p>Тел: +359 32 123 456</p>
+                <p>Email: info@balkanmilk.bg</p>
+            </div>
+            <div class="footer-col">
+                <h4>Работно време</h4>
+                <p>Понеделник - Петък: 08:00 - 17:00</p>
+                <p>Събота: 09:00 - 13:00</p>
+                <p>Неделя: Почивен ден</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Балкан Милк ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        function filterProducts(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (cat === 'all' || card.dataset.cat === cat) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

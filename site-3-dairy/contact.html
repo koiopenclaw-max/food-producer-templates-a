@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Балкан Милк | Свържете се с нас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #F0F4F8; color: #333; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .nav-logo { font-family: 'Quicksand', sans-serif; font-size: 1.6rem; font-weight: 700; color: #2E86AB; text-decoration: none; }
+        .nav-logo span { color: #87CEAB; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #2E86AB; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #2E86AB; cursor: pointer; }
+
+        .page-hero { padding: 140px 24px 60px; text-align: center; background: linear-gradient(170deg, #e8f4f0 0%, #d4eaf7 50%, #F0F4F8 100%); }
+        .page-hero h1 { font-size: 2.8rem; color: #1a3a4a; margin-bottom: 14px; }
+        .page-hero p { font-size: 1.1rem; color: #6a8a9a; max-width: 600px; margin: 0 auto; }
+
+        section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #1a3a4a; margin-bottom: 12px; }
+        .section-sub { text-align: center; color: #6a8a9a; font-size: 1.05rem; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* CONTACT LAYOUT */
+        .contact-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: start; }
+
+        /* FORM */
+        .form-card { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
+        .form-card h2 { font-size: 1.6rem; color: #1a3a4a; margin-bottom: 6px; }
+        .form-card .form-intro { color: #6a8a9a; font-size: 0.95rem; margin-bottom: 28px; line-height: 1.5; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 16px; }
+        .form-group label { font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 0.9rem; color: #1a3a4a; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 14px 18px; border: 2px solid #e4ecf0; border-radius: 14px; font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem; color: #333; background: #F0F4F8; transition: border-color 0.3s, box-shadow 0.3s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #2E86AB; box-shadow: 0 0 0 4px rgba(46,134,171,0.1); background: #fff;
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232E86AB' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+        .submit-btn {
+            width: 100%; padding: 16px; background: #2E86AB; color: #fff; border: none; border-radius: 14px;
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 8px 30px rgba(46,134,171,0.3);
+        }
+        .submit-btn:hover { background: #246d8c; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(46,134,171,0.4); }
+
+        /* CONTACT INFO */
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .info-card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .info-card:hover { transform: translateY(-3px); }
+        .info-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .info-card h4 { color: #2E86AB; font-size: 1.05rem; margin-bottom: 8px; }
+        .info-card p { color: #6a8a9a; font-size: 0.9rem; line-height: 1.6; }
+        .info-card a { color: #2E86AB; text-decoration: none; font-weight: 600; }
+        .info-card a:hover { text-decoration: underline; }
+
+        /* DISTRIBUTION */
+        .dist-section { background: #fff; }
+        .dist-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+        .dist-card { background: #F0F4F8; border-radius: 20px; padding: 28px; text-align: center; transition: transform 0.3s; }
+        .dist-card:hover { transform: translateY(-4px); }
+        .dist-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .dist-card h4 { color: #1a3a4a; font-size: 1.05rem; margin-bottom: 6px; }
+        .dist-card p { color: #6a8a9a; font-size: 0.88rem; line-height: 1.5; }
+
+        /* MAP */
+        .map-section { text-align: center; }
+        .map-placeholder {
+            max-width: 1000px; margin: 0 auto; height: 400px; background: linear-gradient(135deg, #d4eaf7 0%, #e8f4f0 50%, #d4eaf7 100%);
+            border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.06); position: relative; overflow: hidden;
+        }
+        .map-placeholder::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200&q=80') center/cover;
+            opacity: 0.15;
+        }
+        .map-placeholder-content { position: relative; z-index: 2; }
+        .map-placeholder-content .map-pin { font-size: 3rem; margin-bottom: 12px; }
+        .map-placeholder-content h3 { color: #1a3a4a; font-size: 1.3rem; margin-bottom: 6px; }
+        .map-placeholder-content p { color: #6a8a9a; font-size: 0.95rem; }
+
+        footer { background: #1a3a4a; color: rgba(255,255,255,0.7); padding: 50px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .footer-col h4 { font-family: 'Quicksand', sans-serif; color: #87CEAB; margin-bottom: 14px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 8px; line-height: 1.5; }
+        .footer-col a:hover { color: #87CEAB; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; padding: 20px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Балкан<span>Милк</span></a>
+            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html" class="active">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Контакти</h1>
+        <p>Свържете се с нас за запитвания, партньорства или информация за нашите продукти.</p>
+    </section>
+
+    <!-- FORM + INFO -->
+    <section>
+        <div class="contact-layout">
+            <div class="form-card fade-in">
+                <h2>Направи запитване</h2>
+                <p class="form-intro">Попълнете формата и нашият екип ще се свърже с вас в рамките на 24 часа.</p>
+                <form onsubmit="event.preventDefault(); alert('Благодарим за вашето запитване! Ще се свържем с вас скоро.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Име *</label>
+                            <input type="text" id="name" placeholder="Вашето име" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Фирма</label>
+                            <input type="text" id="company" placeholder="Име на фирмата">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" placeholder="+359 ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product">Продукт</label>
+                            <select id="product">
+                                <option value="">Изберете продукт</option>
+                                <option value="sirene-byalo">Бяло саламурено сирене</option>
+                                <option value="sirene-ovche">Овче сирене Балканско</option>
+                                <option value="sirene-krema">Крема сирене Балкан</option>
+                                <option value="kashkaval-vitosha">Кашкавал Витоша</option>
+                                <option value="kashkaval-pushen">Кашкавал Пушен Родопски</option>
+                                <option value="kiselo-3.6">Кисело мляко 3.6%</option>
+                                <option value="kiselo-cedeno">Цедено кисело мляко 10%</option>
+                                <option value="ayran">Айрян Балкан</option>
+                                <option value="maslo-82">Краве масло Екстра 82%</option>
+                                <option value="maslo-bilki">Масло с билки и чесън</option>
+                                <option value="izvara-presna">Извара пресна</option>
+                                <option value="izvara-med">Извара с мед и орехи</option>
+                                <option value="other">Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Количество</label>
+                            <input type="text" id="quantity" placeholder="напр. 500 кг / месечно">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Съобщение</label>
+                        <textarea id="message" placeholder="Напишете вашето запитване тук..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Изпратете запитване</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <div class="info-card fade-in">
+                    <div class="info-icon">📍</div>
+                    <h4>Адрес</h4>
+                    <p>ул. Млечен път 15<br>Пловдив 4000, България</p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">📞</div>
+                    <h4>Телефон</h4>
+                    <p>Офис: <a href="tel:+35932123456">+359 32 123 456</a></p>
+                    <p>Продажби: <a href="tel:+35932123457">+359 32 123 457</a></p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">✉️</div>
+                    <h4>Email</h4>
+                    <p>Общо: <a href="mailto:info@balkanmilk.bg">info@balkanmilk.bg</a></p>
+                    <p>Продажби: <a href="mailto:sales@balkanmilk.bg">sales@balkanmilk.bg</a></p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">🕐</div>
+                    <h4>Работно време</h4>
+                    <p>Пон - Пет: 08:00 - 17:00<br>Събота: 09:00 - 13:00<br>Неделя: Почивен ден</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTRIBUTION -->
+    <section class="dist-section">
+        <h2 class="section-title fade-in">Дистрибуторска мрежа</h2>
+        <p class="section-sub fade-in">Нашите продукти са достъпни в цяла България чрез широка дистрибуторска мрежа.</p>
+        <div class="dist-grid">
+            <div class="dist-card fade-in">
+                <div class="dist-icon">🏪</div>
+                <h4>Супермаркети</h4>
+                <p>Присъстваме във всички големи вериги — Кауфланд, Лидл, Билла, Метро и Фантастико.</p>
+            </div>
+            <div class="dist-card fade-in">
+                <div class="dist-icon">🏬</div>
+                <h4>Малки магазини</h4>
+                <p>Над 2 000 малки и средни магазина в цялата страна предлагат нашите продукти.</p>
+            </div>
+            <div class="dist-card fade-in">
+                <div class="dist-icon">🍽️</div>
+                <h4>HoReCa</h4>
+                <p>Доставяме на ресторанти, хотели и кетъринг компании с гъвкави условия и обеми.</p>
+            </div>
+            <div class="dist-card fade-in">
+                <div class="dist-icon">🚛</div>
+                <h4>Собствен транспорт</h4>
+                <p>Флотилия от 25 хладилни камиона осигурява доставки в рамките на 24 часа навсякъде в България.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <h2 class="section-title fade-in">Къде сме</h2>
+        <p class="section-sub fade-in">Посетете ни в нашия производствен комплекс в Пловдив.</p>
+        <div class="map-placeholder fade-in">
+            <div class="map-placeholder-content">
+                <div class="map-pin">📍</div>
+                <h3>Балкан Милк ЕООД</h3>
+                <p>ул. Млечен път 15, Пловдив 4000, България</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Балкан Милк</h4>
+                <p>Млечни продукти от 100% българско мляко. Традиция, качество и грижа за природата от 1998 г.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>ул. Млечен път 15, Пловдив 4000</p>
+                <p>Тел: +359 32 123 456</p>
+                <p>Email: info@balkanmilk.bg</p>
+            </div>
+            <div class="footer-col">
+                <h4>Работно време</h4>
+                <p>Понеделник - Петък: 08:00 - 17:00</p>
+                <p>Събота: 09:00 - 13:00</p>
+                <p>Неделя: Почивен ден</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Балкан Милк ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

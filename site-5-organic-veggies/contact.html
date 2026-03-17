@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — БиоГрадина | Свържете се с нас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --green: #1B5E20; --light-green: #F1F8E9; --orange: #FF6F00; --white: #FFFFFF; --gray: #333; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--gray); background: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Nunito Sans', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); z-index: 1000; box-shadow: 0 2px 20px rgba(27,94,32,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .logo { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--green); display: flex; align-items: center; gap: 8px; }
+        .logo-leaf { width: 32px; height: 32px; background: var(--green); border-radius: 50% 5px 50% 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--gray); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--green); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: var(--green); border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+        }
+        .page-header { padding: 120px 24px 60px; background: linear-gradient(135deg, var(--light-green), #E8F5E9); text-align: center; position: relative; overflow: hidden; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 900; color: var(--green); margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto; }
+        .page-header-blob { position: absolute; border-radius: 50%; }
+        .page-header-blob.b1 { width: 250px; height: 250px; top: -60px; right: -40px; background: rgba(27,94,32,0.06); }
+        .page-header-blob.b2 { width: 300px; height: 300px; bottom: -80px; left: -60px; background: rgba(255,111,0,0.05); }
+        .section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; color: var(--green); margin-bottom: 16px; }
+        .section-subtitle { text-align: center; font-size: 1.05rem; color: #666; max-width: 600px; margin: 0 auto 50px; line-height: 1.7; }
+        .bg-light { background: var(--light-green); }
+        .blob-divider { width: 100%; overflow: hidden; line-height: 0; margin-top: -2px; }
+        .blob-divider svg { display: block; width: 100%; height: auto; }
+        /* FORM SECTION */
+        .contact-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; }
+        .form-card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+        .form-card h2 { font-size: 1.6rem; color: var(--green); margin-bottom: 24px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--green); margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 2px solid #E8F5E9; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--gray); transition: 0.3s; background: #FAFFF5; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--green); background: white; box-shadow: 0 0 0 4px rgba(27,94,32,0.1); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-submit { background: var(--green); color: white; padding: 14px 36px; border: none; border-radius: 50px; font-family: 'Nunito Sans', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; width: 100%; }
+        .form-submit:hover { background: #2E7D32; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,94,32,0.3); }
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+            .form-row { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+        /* CONTACT INFO */
+        .contact-info-card { background: var(--green); border-radius: 24px; padding: 36px; color: white; height: fit-content; }
+        .contact-info-card h3 { font-size: 1.3rem; margin-bottom: 24px; }
+        .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 24px; }
+        .contact-icon { width: 44px; height: 44px; min-width: 44px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .contact-item-text h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .contact-item-text p { font-size: 0.88rem; opacity: 0.85; line-height: 1.5; }
+        .contact-item-text a { color: white; opacity: 0.85; transition: 0.3s; }
+        .contact-item-text a:hover { opacity: 1; }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); }
+        .social-link { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: 0.3s; }
+        .social-link:hover { background: var(--orange); transform: translateY(-2px); }
+        /* FARM VISIT */
+        .visit-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .visit-grid img { width: 100%; border-radius: 24px; box-shadow: 0 16px 48px rgba(27,94,32,0.12); }
+        .visit-content h2 { font-size: 1.8rem; color: var(--green); margin-bottom: 16px; }
+        .visit-content p { font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 16px; }
+        .visit-details { list-style: none; }
+        .visit-details li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 0.95rem; color: var(--gray); }
+        .visit-details .v-icon { width: 36px; height: 36px; min-width: 36px; background: var(--light-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        @media (max-width: 768px) { .visit-grid { grid-template-columns: 1fr; gap: 24px; } }
+        /* DELIVERY ZONES */
+        .delivery-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .delivery-card { background: white; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; }
+        .delivery-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(27,94,32,0.12); }
+        .delivery-icon { font-size: 32px; margin-bottom: 12px; }
+        .delivery-card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 8px; }
+        .delivery-card p { font-size: 0.88rem; color: #666; line-height: 1.5; }
+        .delivery-card .schedule { display: inline-block; background: var(--light-green); color: var(--green); padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin-top: 10px; }
+        @media (max-width: 768px) { .delivery-grid { grid-template-columns: 1fr; } }
+        /* MAP */
+        .map-section { max-width: 1100px; margin: 0 auto; }
+        .map-placeholder { width: 100%; height: 400px; background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--green); position: relative; overflow: hidden; }
+        .map-placeholder::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231B5E20' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        .map-placeholder .map-pin { font-size: 48px; margin-bottom: 12px; z-index: 1; }
+        .map-placeholder h3 { font-size: 1.3rem; z-index: 1; margin-bottom: 6px; }
+        .map-placeholder p { font-size: 0.95rem; opacity: 0.7; z-index: 1; }
+        /* BLOB DECORATIONS */
+        .blob-deco { position: fixed; border-radius: 50%; pointer-events: none; z-index: -1; }
+        .blob-deco.d1 { width: 400px; height: 400px; background: rgba(27,94,32,0.03); top: 200px; right: -100px; }
+        .blob-deco.d2 { width: 300px; height: 300px; background: rgba(255,111,0,0.03); bottom: 100px; left: -80px; }
+        /* FOOTER */
+        footer { background: #0D3311; color: rgba(255,255,255,0.8); padding: 60px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.4rem; color: white; margin-bottom: 12px; }
+        .footer-brand-desc { font-size: 0.9rem; line-height: 1.6; opacity: 0.7; }
+        .footer-col h4 { font-family: 'Nunito Sans', sans-serif; color: white; margin-bottom: 16px; font-size: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { font-size: 0.9rem; opacity: 0.7; transition: 0.3s; }
+        .footer-col ul li a:hover { opacity: 1; color: var(--orange); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; opacity: 0.5; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="blob-deco d1"></div>
+    <div class="blob-deco d2"></div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo"><div class="logo-leaf">&#127807;</div>БиоГрадина</a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html" class="active">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-blob b1"></div>
+        <div class="page-header-blob b2"></div>
+        <h1 class="fade-in">Контакти</h1>
+        <p class="fade-in">Свържете се с нас за поръчки, въпроси или посещение на фермата.</p>
+    </section>
+
+    <!-- FORM + CONTACT INFO -->
+    <section class="section">
+        <div class="contact-layout">
+            <div class="form-card fade-in">
+                <h2>Направи запитване</h2>
+                <form onsubmit="event.preventDefault(); alert('Благодарим за запитването! Ще се свържем с вас скоро.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Име *</label>
+                            <input type="text" id="name" name="name" placeholder="Вашето име" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Фирма</label>
+                            <input type="text" id="company" name="company" placeholder="Име на фирмата">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+359 ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product">Продукт</label>
+                            <select id="product" name="product">
+                                <option value="">Изберете продукт</option>
+                                <option value="tomatoes">Домати</option>
+                                <option value="cucumbers">Краставици</option>
+                                <option value="peppers">Пиперки</option>
+                                <option value="spinach">Спанак</option>
+                                <option value="lettuce">Маруля и салати</option>
+                                <option value="carrots">Моркови</option>
+                                <option value="beetroot">Цвекло</option>
+                                <option value="zucchini">Тиквички</option>
+                                <option value="eggplant">Патладжани</option>
+                                <option value="pumpkin">Тиква</option>
+                                <option value="cabbage">Зеле</option>
+                                <option value="broccoli">Броколи</option>
+                                <option value="radish">Репички</option>
+                                <option value="mix">Микс от зеленчуци</option>
+                                <option value="other">Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Количество</label>
+                            <input type="text" id="quantity" name="quantity" placeholder="напр. 100 кг / седмично">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Съобщение</label>
+                        <textarea id="message" name="message" placeholder="Вашето запитване, специални изисквания, предпочитан график за доставка..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Изпратете запитване</button>
+                </form>
+            </div>
+            <div>
+                <div class="contact-info-card fade-in">
+                    <h3>Информация за контакт</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128205;</div>
+                        <div class="contact-item-text">
+                            <h4>Адрес</h4>
+                            <p>с. Равно поле, ул. &laquo;Полска&raquo; 15<br>обл. Софийска, 2129</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128222;</div>
+                        <div class="contact-item-text">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+35929876543">+359 2 987 6543</a><br><a href="tel:+359888123456">+359 888 123 456</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#9993;</div>
+                        <div class="contact-item-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@biogradina.bg">info@biogradina.bg</a><br><a href="mailto:orders@biogradina.bg">orders@biogradina.bg</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128336;</div>
+                        <div class="contact-item-text">
+                            <h4>Работно време</h4>
+                            <p>Пон &ndash; Пет: 07:00 &ndash; 17:00<br>Съб: 08:00 &ndash; 13:00</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">f</a>
+                        <a href="#" class="social-link" aria-label="Instagram">&#9679;</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C320,120 480,0 720,48 C960,96 1200,20 1440,80 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- FARM VISIT -->
+    <section class="section bg-light">
+        <div class="visit-grid">
+            <div class="fade-in">
+                <img src="https://images.unsplash.com/photo-1500076656116-558758c991c1?w=600&h=450&fit=crop" alt="Посещение на фермата">
+            </div>
+            <div class="visit-content fade-in">
+                <h2>Посетете фермата</h2>
+                <p>Заповядайте на място, за да видите как отглеждаме нашите био зеленчуци. Предлагаме организирани обиколки за групи, семейства и бизнес партньори.</p>
+                <ul class="visit-details">
+                    <li><span class="v-icon">&#128197;</span> Обиколки: Всяка събота, 10:00 и 14:00</li>
+                    <li><span class="v-icon">&#128101;</span> Групи: 5&ndash;30 човека (с предварителна резервация)</li>
+                    <li><span class="v-icon">&#9201;</span> Продължителност: ~1.5 часа</li>
+                    <li><span class="v-icon">&#127807;</span> Включва: обиколка на полетата, дегустация, био магазин</li>
+                    <li><span class="v-icon">&#128176;</span> Безплатно за деца до 12 години</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C240,100 480,0 720,60 C960,120 1200,30 1440,70 L1440,0 L0,0 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- DELIVERY ZONES -->
+    <section class="section">
+        <h2 class="section-title fade-in">Зони и график на доставка</h2>
+        <p class="section-subtitle fade-in">Доставяме свежи био зеленчуци в цялата Софийска област и до ключови градове в страната.</p>
+        <div class="delivery-grid">
+            <div class="delivery-card fade-in">
+                <div class="delivery-icon">&#128666;</div>
+                <h3>София и околности</h3>
+                <p>Доставка до ресторанти, хотели, магазини и частни клиенти в София и до 30 км около града.</p>
+                <span class="schedule">Пон, Сря, Пет</span>
+            </div>
+            <div class="delivery-card fade-in">
+                <div class="delivery-icon">&#128667;</div>
+                <h3>Пловдив и Стара Загора</h3>
+                <p>Седмична доставка до Пловдив, Стара Загора и населените места по маршрута.</p>
+                <span class="schedule">Вторник</span>
+            </div>
+            <div class="delivery-card fade-in">
+                <div class="delivery-icon">&#128230;</div>
+                <h3>Цяла България</h3>
+                <p>Доставка с куриер до всяка точка в страната. Специални условия за редовни клиенти.</p>
+                <span class="schedule">По заявка</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 C360,20 600,100 900,40 C1100,0 1300,80 1440,50 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">Къде се намираме</h2>
+        <div class="map-section fade-in">
+            <div class="map-placeholder">
+                <div class="map-pin">&#128205;</div>
+                <h3>БиоГрадина ЕООД</h3>
+                <p>с. Равно поле, ул. &laquo;Полска&raquo; 15, обл. Софийска</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">&#127807; БиоГрадина</div>
+                <p class="footer-brand-desc">Сертифицирано био производство на зеленчуци в България. Отглеждаме с грижа за природата от 2008 г.</p>
+            </div>
+            <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="products.html">Продукти</a></li><li><a href="about.html">За нас</a></li><li><a href="quality.html">Качество</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+            <div class="footer-col"><h4>Продукти</h4><ul><li><a href="products.html">Домати</a></li><li><a href="products.html">Краставици</a></li><li><a href="products.html">Пиперки</a></li><li><a href="products.html">Коренови</a></li></ul></div>
+            <div class="footer-col"><h4>Контакти</h4><ul><li><a href="tel:+35929876543">+359 2 987 6543</a></li><li><a href="mailto:info@biogradina.bg">info@biogradina.bg</a></li><li><a href="#">с. Равно поле, обл. София</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 БиоГрадина ЕООД. Всички права запазени. Био сертификат No BG-02-1234.</div>
+    </footer>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

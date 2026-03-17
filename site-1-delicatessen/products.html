@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукти — Булфудс Деликатеси</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #1A1A1A; color: #E0E0E0; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #4A0404; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; }
+        .nav-logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; color: #D4A574; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: #ccc; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: #D4A574; transition: 0.3s; }
+
+        /* PAGE HERO */
+        .page-hero { padding: 140px 20px 80px; text-align: center; background: linear-gradient(135deg, rgba(74,4,4,0.6), rgba(26,26,26,0.95)), url('https://images.unsplash.com/photo-1551446591-142875a901a1?w=1400&q=80') center/cover; }
+        .page-hero h1 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
+        .page-hero p { color: #D4A574; font-size: 1.1rem; letter-spacing: 2px; }
+
+        /* FILTER TABS */
+        .filter-section { padding: 40px 20px 20px; text-align: center; }
+        .filter-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 800px; margin: 0 auto; }
+        .filter-tab { padding: 10px 28px; background: transparent; border: 2px solid #333; color: #999; font-family: 'Archivo Black', sans-serif; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; transition: all 0.3s; text-transform: uppercase; }
+        .filter-tab:hover, .filter-tab.active { border-color: #D4A574; color: #D4A574; background: rgba(74,4,4,0.3); }
+
+        /* PRODUCTS GRID */
+        .products-section { padding: 40px 20px 100px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 25px; }
+        .product-card { background: #222; border: 1px solid #333; overflow: hidden; transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s; position: relative; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(74,4,4,0.25); border-color: #4A0404; }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-card .img-wrapper { overflow: hidden; position: relative; }
+        .category-badge { position: absolute; top: 12px; left: 12px; background: #4A0404; color: #D4A574; font-size: 0.7rem; padding: 4px 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+        .product-details { padding: 22px; }
+        .product-details h3 { color: #fff; font-size: 1.05rem; margin-bottom: 6px; }
+        .product-details .weight { color: #666; font-size: 0.8rem; margin-bottom: 8px; }
+        .product-details p { color: #999; font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; }
+        .product-footer { display: flex; align-items: center; justify-content: space-between; }
+        .price { font-family: 'Archivo Black', sans-serif; color: #D4A574; font-size: 1.2rem; }
+        .add-btn { padding: 8px 18px; background: #4A0404; color: #D4A574; border: 1px solid #D4A574; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+        .add-btn:hover { background: #D4A574; color: #1A1A1A; }
+
+        /* FOOTER */
+        footer { background: #0a0a0a; border-top: 2px solid #4A0404; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { font-family: 'Archivo Black', sans-serif; color: #D4A574; margin-bottom: 20px; font-size: 1rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-col a:hover { color: #D4A574; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(26,26,26,0.98); flex-direction: column; padding: 20px; gap: 15px; }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .page-hero h1 { font-size: 2rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">БУЛФУДС</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html" class="active">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+            <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>Нашите Продукти</h1>
+        <p>Над 150 продукта, създадени с традиция и майсторство</p>
+    </section>
+
+    <!-- FILTER TABS -->
+    <div class="filter-section">
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterProducts('all', this)">Всички</button>
+            <button class="filter-tab" onclick="filterProducts('kolbasi', this)">Колбаси</button>
+            <button class="filter-tab" onclick="filterProducts('krenvirshi', this)">Кренвирши</button>
+            <button class="filter-tab" onclick="filterProducts('delikatesi', this)">Деликатеси</button>
+            <button class="filter-tab" onclick="filterProducts('pusheni', this)">Пушени меса</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid">
+
+                <!-- Колбаси -->
+                <div class="product-card fade-in" data-category="kolbasi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=600&q=80" alt="Луканка">
+                        <span class="category-badge">Колбаси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Старопланинска Луканка</h3>
+                        <div class="weight">180 г</div>
+                        <p>Традиционна суджукова луканка от отлежало свинско и телешко месо с натурални подправки.</p>
+                        <div class="product-footer">
+                            <span class="price">12.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="kolbasi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80" alt="Суджук">
+                        <span class="category-badge">Колбаси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Горнооряховски Суджук</h3>
+                        <div class="weight">200 г</div>
+                        <p>Класически суджук с характерен аромат на кимион и чесън. Сушен 30 дни.</p>
+                        <div class="product-footer">
+                            <span class="price">14.50 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="kolbasi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599921841143-819065a55cc6?w=600&q=80" alt="Наденица">
+                        <span class="category-badge">Колбаси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Домашна Наденица</h3>
+                        <div class="weight">500 г</div>
+                        <p>Пресна свинска наденица с чубрица и черен пипер по домашна рецепта.</p>
+                        <div class="product-footer">
+                            <span class="price">9.80 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кренвирши -->
+                <div class="product-card fade-in" data-category="krenvirshi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1612871689353-cef9e64db68b?w=600&q=80" alt="Кренвирши">
+                        <span class="category-badge">Кренвирши</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Кренвирши Премиум</h3>
+                        <div class="weight">400 г</div>
+                        <p>Висококачествени кренвирши от чисто свинско месо, без соев протеин.</p>
+                        <div class="product-footer">
+                            <span class="price">7.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="krenvirshi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Шпекови кренвирши">
+                        <span class="category-badge">Кренвирши</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Шпекови Кренвирши</h3>
+                        <div class="weight">350 г</div>
+                        <p>Нежни кренвирши с видими парченца шпек, пушени на буков чипс.</p>
+                        <div class="product-footer">
+                            <span class="price">8.50 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="krenvirshi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80" alt="Пилешки кренвирши">
+                        <span class="category-badge">Кренвирши</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Пилешки Кренвирши</h3>
+                        <div class="weight">300 г</div>
+                        <p>Леки кренвирши от пилешко филе, подходящи за деца и диетично хранене.</p>
+                        <div class="product-footer">
+                            <span class="price">6.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Деликатеси -->
+                <div class="product-card fade-in" data-category="delikatesi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80" alt="Филе Елена">
+                        <span class="category-badge">Деликатеси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Филе Елена</h3>
+                        <div class="weight">250 г</div>
+                        <p>Кралят на българските деликатеси. Осолено и изсушено свинско филе от Еленския Балкан.</p>
+                        <div class="product-footer">
+                            <span class="price">24.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="delikatesi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Сушеница">
+                        <span class="category-badge">Деликатеси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Сушеница Премиум</h3>
+                        <div class="weight">200 г</div>
+                        <p>Натурално сушено свинско месо по стара рецепта, отлежало минимум 45 дни.</p>
+                        <div class="product-footer">
+                            <span class="price">18.50 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="delikatesi">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1606851094655-b4e4bb411e73?w=600&q=80" alt="Пастърма">
+                        <span class="category-badge">Деликатеси</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Говежда Пастърма</h3>
+                        <div class="weight">220 г</div>
+                        <p>Подбрано говеждо месо, подправено с чимен и червен пипер, сушено по традиционен метод.</p>
+                        <div class="product-footer">
+                            <span class="price">22.00 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пушени меса -->
+                <div class="product-card fade-in" data-category="pusheni">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Пушена шунка">
+                        <span class="category-badge">Пушени меса</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Пушена Шунка</h3>
+                        <div class="weight">300 г</div>
+                        <p>Пушена на буков чипс свинска шунка с деликатен опушен вкус и аромат.</p>
+                        <div class="product-footer">
+                            <span class="price">15.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="pusheni">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1432139509613-5c4255a1d916?w=600&q=80" alt="Пушен бекон">
+                        <span class="category-badge">Пушени меса</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Пушен Бекон</h3>
+                        <div class="weight">250 г</div>
+                        <p>Класически бекон, пушен бавно на натурален буков дим, нарязан на тънки филийки.</p>
+                        <div class="product-footer">
+                            <span class="price">11.90 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in" data-category="pusheni">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Пушено пиле">
+                        <span class="category-badge">Пушени меса</span>
+                    </div>
+                    <div class="product-details">
+                        <h3>Пушено Пилешко Филе</h3>
+                        <div class="weight">280 г</div>
+                        <p>Нежно пилешко филе, маринирано и пушено с билки и подправки по авторска рецепта.</p>
+                        <div class="product-footer">
+                            <span class="price">13.50 лв.</span>
+                            <button class="add-btn">Запитване</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Булфудс Деликатеси</h4>
+                <p>Производител на висококачествени месни деликатеси от 1965 година. Традиция, качество и вкус в всяко хапка.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>бул. Цариградско шосе 245</p>
+                <p>1138 София, България</p>
+                <p>Тел: +359 2 971 2345</p>
+                <p>Email: info@bulfoods-delikatesi.bg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Булфудс Деликатеси ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Filter
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = '';
+                    setTimeout(() => { card.classList.add('visible'); }, 100);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

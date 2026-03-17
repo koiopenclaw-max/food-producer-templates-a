@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Ферма Зелено Поле</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Cabin:wght@400;500;600;700&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cabin', sans-serif; background: #FFFBF0; color: #3a3a3a; line-height: 1.7; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: #8B7355; }
+        .accent { font-family: 'Amatic SC', cursive; font-weight: 700; color: #6B8E23; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        nav { background: #FFFBF0; border-bottom: 2px solid #e8e0d0; padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .nav-logo { font-family: 'Merriweather', serif; font-size: 1.3rem; color: #6B8E23; font-weight: 700; }
+        .nav-logo span { color: #8B7355; font-size: 0.75rem; display: block; font-weight: 400; font-family: 'Cabin', sans-serif; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        .nav-links a { font-size: 0.95rem; color: #8B7355; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #6B8E23; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #8B7355; cursor: pointer; }
+
+        .page-hero { background: linear-gradient(135deg, rgba(107,142,35,0.12) 0%, rgba(139,115,85,0.10) 100%); padding: 4rem 2rem 3rem; text-align: center; }
+        .page-hero h1 { font-size: 2.5rem; margin-bottom: 0.3rem; }
+        .page-hero .accent { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+        .page-hero p { max-width: 600px; margin: 0 auto; color: #6a6a6a; }
+
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2rem; margin-bottom: 0.3rem; }
+
+        /* CONTACT GRID */
+        .contact-main { background: #fff; }
+        .contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; }
+
+        /* FORM */
+        .form-card { background: #FFFBF0; border-radius: 14px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(139,115,85,0.08); }
+        .form-card h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .form-card > p { color: #6a6a6a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+        .form-group label { font-size: 0.88rem; font-weight: 600; color: #8B7355; margin-bottom: 0.3rem; }
+        .form-group input, .form-group select, .form-group textarea { padding: 0.75rem 1rem; border: 2px solid #e8e0d0; border-radius: 8px; font-family: 'Cabin', sans-serif; font-size: 0.95rem; background: #fff; transition: border-color 0.3s; color: #3a3a3a; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #6B8E23; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .btn { display: inline-block; padding: 0.85rem 2.2rem; border-radius: 30px; font-weight: 600; font-size: 1rem; transition: all 0.3s; border: none; cursor: pointer; font-family: 'Cabin', sans-serif; }
+        .btn-primary { background: #6B8E23; color: #fff; }
+        .btn-primary:hover { background: #557018; transform: translateY(-2px); }
+        .btn-block { width: 100%; }
+
+        /* CONTACT INFO */
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .info-card { background: #FFFBF0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .info-card h4 { font-family: 'Merriweather', serif; color: #8B7355; font-size: 1rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+        .info-card h4 .icon { font-size: 1.3rem; }
+        .info-card p { font-size: 0.9rem; color: #5a5a5a; }
+        .info-card ul { list-style: none; }
+        .info-card li { padding: 0.3rem 0; font-size: 0.9rem; color: #5a5a5a; display: flex; justify-content: space-between; }
+        .info-card li span:last-child { font-weight: 600; color: #3a3a3a; }
+
+        /* VISIT BOOKING */
+        .visit-booking { background: #f5efe3; }
+        .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .booking-card { background: #fff; border-radius: 14px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .booking-card h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .booking-card > p { color: #6a6a6a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .booking-features { list-style: none; margin-bottom: 1.5rem; }
+        .booking-features li { padding: 0.6rem 0; border-bottom: 1px solid #f0e8d8; display: flex; gap: 0.8rem; font-size: 0.95rem; }
+        .booking-features li::before { content: '&#10003;'; color: #6B8E23; font-weight: 700; }
+        .booking-img { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(139,115,85,0.12); }
+        .booking-img img { width: 100%; height: 420px; object-fit: cover; }
+
+        /* DIRECTIONS */
+        .directions { background: #FFFBF0; }
+        .directions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .directions-text h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .directions-text p { color: #5a5a5a; margin-bottom: 1rem; font-size: 0.95rem; }
+        .direction-step { display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start; }
+        .direction-num { width: 30px; height: 30px; border-radius: 50%; background: #6B8E23; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+        .direction-step p { margin: 0; }
+        .map-placeholder { border-radius: 12px; overflow: hidden; height: 380px; background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80') center/cover; position: relative; display: flex; align-items: center; justify-content: center; }
+        .map-overlay { position: absolute; inset: 0; background: rgba(58,48,32,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+        .map-overlay h3 { color: #fff; font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .map-overlay p { font-size: 0.95rem; opacity: 0.9; }
+        .map-pin { font-size: 3rem; margin-bottom: 0.5rem; }
+
+        /* HOURS */
+        .hours-section { background: #fff; }
+        .hours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .hours-card { text-align: center; padding: 2rem 1.5rem; background: #FFFBF0; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .hours-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .hours-card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+        .hours-card p { font-size: 0.9rem; color: #5a5a5a; }
+        .hours-card .time { font-family: 'Amatic SC', cursive; font-size: 1.8rem; color: #6B8E23; font-weight: 700; margin-top: 0.5rem; }
+
+        footer { background: #3a3020; color: #c9bfae; padding: 3rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+        .footer-brand { font-family: 'Merriweather', serif; font-size: 1.2rem; color: #FFFBF0; margin-bottom: 0.5rem; }
+        footer p { font-size: 0.9rem; line-height: 1.6; }
+        footer h4 { color: #FFFBF0; font-family: 'Merriweather', serif; font-size: 0.95rem; margin-bottom: 0.8rem; }
+        footer ul { list-style: none; }
+        footer li { padding: 0.25rem 0; font-size: 0.88rem; }
+        footer a { color: #c9bfae; transition: color 0.3s; }
+        footer a:hover { color: #6B8E23; }
+        .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.82rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .contact-grid, .booking-grid, .directions-grid { grid-template-columns: 1fr; }
+            .hours-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #FFFBF0; padding: 1.5rem 2rem; border-bottom: 2px solid #e8e0d0; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Ферма Зелено Поле<span>Домашни млечни продукти</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <span class="accent">Ще се радваме да чуем от вас</span>
+    <h1>Контакти</h1>
+    <p>Имате въпрос, искате да поръчате или да ни посетите? Свържете се с нас — вратите на фермата са отворени за всеки.</p>
+</div>
+
+<!-- CONTACT FORM + INFO -->
+<section class="contact-main">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div class="form-card fade-up">
+                <span class="accent" style="font-size:1.8rem;">Пишете ни</span>
+                <h3>Направи запитване</h3>
+                <p>Попълнете формата и ще ви отговорим в рамките на 24 часа.</p>
+                <form onsubmit="event.preventDefault(); alert('Благодарим за запитването! Ще се свържем с вас скоро.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Име *</label>
+                            <input type="text" id="name" name="name" placeholder="Вашето име" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Фирма</label>
+                            <input type="text" id="company" name="company" placeholder="Име на фирма (ако е приложимо)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+359 ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="вашия@email.bg" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product">Продукт</label>
+                            <select id="product" name="product">
+                                <option value="">Изберете продукт</option>
+                                <option value="milk">Прясно краве мляко</option>
+                                <option value="goat-milk">Козе мляко</option>
+                                <option value="butter">Домашно масло</option>
+                                <option value="cheese">Бяло сирене</option>
+                                <option value="kashkaval">Кашкавал</option>
+                                <option value="yogurt">Кисело мляко</option>
+                                <option value="izvara">Извара</option>
+                                <option value="kaimak">Каймак</option>
+                                <option value="visit">Посещение на фермата</option>
+                                <option value="other">Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Количество</label>
+                            <input type="text" id="quantity" name="quantity" placeholder="Напр. 5 литра, 2 кг...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Съобщение *</label>
+                        <textarea id="message" name="message" placeholder="Разкажете ни какво ви интересува..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Изпратете запитване</button>
+                </form>
+            </div>
+            <div class="contact-info fade-up">
+                <div class="info-card">
+                    <h4><span class="icon">&#128222;</span> Телефон</h4>
+                    <p style="font-size:1.1rem; font-weight:600; color:#6B8E23;">+359 88 765 4321</p>
+                    <p style="margin-top:0.3rem;">Иван Петров — собственик</p>
+                </div>
+                <div class="info-card">
+                    <h4><span class="icon">&#9993;</span> Email</h4>
+                    <p style="font-size:1.05rem; font-weight:600; color:#6B8E23;">info@zelenopole.bg</p>
+                    <p style="margin-top:0.3rem;">Отговаряме в рамките на 24 часа</p>
+                </div>
+                <div class="info-card">
+                    <h4><span class="icon">&#128205;</span> Адрес</h4>
+                    <p>с. Зелено Поле, общ. Казанлък<br>обл. Стара Загора, 6100<br>България</p>
+                </div>
+                <div class="info-card">
+                    <h4><span class="icon">&#128336;</span> Работно време</h4>
+                    <ul>
+                        <li><span>Понеделник–Петък</span><span>07:00–18:00</span></li>
+                        <li><span>Събота</span><span>09:00–17:00</span></li>
+                        <li><span>Неделя</span><span>09:00–14:00</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VISIT BOOKING -->
+<section class="visit-booking">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Елате при нас!</span>
+            <h2>Запазете посещение</h2>
+        </div>
+        <div class="booking-grid">
+            <div class="booking-card fade-up">
+                <span class="accent" style="font-size:1.6rem;">Преживяване за цялото семейство</span>
+                <h3>Обиколка на фермата</h3>
+                <p>Заповядайте да видите как живеят нашите животни и как се раждат продуктите, които обичате.</p>
+                <ul class="booking-features">
+                    <li>Обиколка на обора и пасищата</li>
+                    <li>Посещение на мандрата</li>
+                    <li>Дегустация на всички продукти</li>
+                    <li>Среща с животните (децата обожават!)</li>
+                    <li>Възможност за покупка на място</li>
+                    <li>Продължителност: около 2 часа</li>
+                </ul>
+                <p style="font-size:0.88rem; color:#6a6a6a; margin-bottom:1rem;">Групи до 15 човека. Моля, запазете минимум 3 дни предварително по телефон или чрез формата за контакт.</p>
+                <a href="tel:+35988765432" class="btn btn-primary">Обадете се: +359 88 765 4321</a>
+            </div>
+            <div class="booking-img fade-up">
+                <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700&q=80" alt="Посещение на фермата">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="directions">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Как да ни намерите</span>
+            <h2>Упътване</h2>
+        </div>
+        <div class="directions-grid">
+            <div class="fade-up">
+                <div class="direction-step">
+                    <span class="direction-num">1</span>
+                    <p>От Казанлък поемете по пътя за Шипка (път II-6) в посока север.</p>
+                </div>
+                <div class="direction-step">
+                    <span class="direction-num">2</span>
+                    <p>След около 8 км ще видите указателна табела за с. Зелено Поле — завийте наляво.</p>
+                </div>
+                <div class="direction-step">
+                    <span class="direction-num">3</span>
+                    <p>Продължете 2 км по черен път. Фермата е в края на пътя — ще видите голямата дървена порта.</p>
+                </div>
+                <div class="direction-step">
+                    <span class="direction-num">4</span>
+                    <p>Паркирайте пред фермата. Добре дошли!</p>
+                </div>
+                <p style="margin-top:1.5rem; color:#6a6a6a; font-size:0.9rem;">GPS координати: 42.6345 N, 25.4012 E<br>Пътят е проходим целогодишно, включително за обикновени автомобили.</p>
+            </div>
+            <div class="map-placeholder fade-up">
+                <div class="map-overlay">
+                    <div class="map-pin">&#128205;</div>
+                    <h3>Ферма Зелено Поле</h3>
+                    <p>с. Зелено Поле, общ. Казанлък</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOURS CARDS -->
+<section class="hours-section">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Кога може да ни посетите</span>
+            <h2>Работно време</h2>
+        </div>
+        <div class="hours-grid">
+            <div class="hours-card fade-up">
+                <div class="hours-icon">&#128188;</div>
+                <h3>Продажби на място</h3>
+                <p>Елате на фермата за прясна покупка</p>
+                <div class="time">Всеки ден 07:00–18:00</div>
+            </div>
+            <div class="hours-card fade-up">
+                <div class="hours-icon">&#127793;</div>
+                <h3>Обиколки на фермата</h3>
+                <p>С предварителна заявка, уикенди</p>
+                <div class="time">Съб–Нед 09:00–17:00</div>
+            </div>
+            <div class="hours-card fade-up">
+                <div class="hours-icon">&#128222;</div>
+                <h3>Телефонни поръчки</h3>
+                <p>Поръчайте и вземете или ще доставим</p>
+                <div class="time">Пон–Пет 07:00–18:00</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Ферма Зелено Поле</div>
+            <p>Семейна мандра в подножието на Стара планина. Домашни млечни продукти от щастливи крави, приготвени по традиционни рецепти.</p>
+            <p style="margin-top:1rem;">с. Зелено Поле, общ. Казанлък<br>обл. Стара Загора, 6100</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li>Тел: +359 88 765 4321</li>
+                <li>Email: info@zelenopole.bg</li>
+                <li>Пон–Пет: 07:00–18:00</li>
+                <li>Съб–Нед: 09:00–17:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ферма Зелено Поле. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

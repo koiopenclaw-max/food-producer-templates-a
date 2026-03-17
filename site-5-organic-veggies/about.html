@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — БиоГрадина | Нашата история</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --green: #1B5E20; --light-green: #F1F8E9; --orange: #FF6F00; --white: #FFFFFF; --gray: #333; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--gray); background: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Nunito Sans', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); z-index: 1000; box-shadow: 0 2px 20px rgba(27,94,32,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+        .logo { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--green); display: flex; align-items: center; gap: 8px; }
+        .logo-leaf { width: 32px; height: 32px; background: var(--green); border-radius: 50% 5px 50% 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--gray); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--green); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: var(--green); border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.open { display: flex; }
+        }
+        .page-header { padding: 120px 24px 60px; background: linear-gradient(135deg, var(--light-green), #E8F5E9); text-align: center; position: relative; overflow: hidden; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 900; color: var(--green); margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto; }
+        .page-header-blob { position: absolute; border-radius: 50%; background: rgba(27,94,32,0.06); }
+        .page-header-blob.b1 { width: 250px; height: 250px; top: -60px; right: -40px; }
+        .page-header-blob.b2 { width: 300px; height: 300px; bottom: -80px; left: -60px; background: rgba(255,111,0,0.05); }
+        .section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; color: var(--green); margin-bottom: 16px; }
+        .section-subtitle { text-align: center; font-size: 1.05rem; color: #666; max-width: 600px; margin: 0 auto 50px; line-height: 1.7; }
+        .bg-light { background: var(--light-green); }
+        .blob-divider { width: 100%; overflow: hidden; line-height: 0; margin-top: -2px; }
+        .blob-divider svg { display: block; width: 100%; height: auto; }
+        /* STORY */
+        .story-section { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-section img { width: 100%; border-radius: 24px; box-shadow: 0 16px 48px rgba(27,94,32,0.12); }
+        .story-section h2 { font-size: 2rem; color: var(--green); margin-bottom: 16px; }
+        .story-section p { font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 16px; }
+        .story-section .highlight { color: var(--orange); font-weight: 700; }
+        @media (max-width: 768px) { .story-section { grid-template-columns: 1fr; gap: 30px; } .page-header h1 { font-size: 2rem; } }
+        /* JOURNEY */
+        .journey-grid { max-width: 900px; margin: 0 auto; position: relative; }
+        .journey-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--green); transform: translateX(-50%); border-radius: 2px; }
+        .journey-step { display: flex; align-items: center; gap: 40px; margin-bottom: 50px; position: relative; }
+        .journey-step:nth-child(even) { flex-direction: row-reverse; }
+        .journey-dot { width: 50px; height: 50px; min-width: 50px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; z-index: 2; box-shadow: 0 4px 16px rgba(27,94,32,0.25); }
+        .journey-content { flex: 1; background: white; padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .journey-content h3 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
+        .journey-content p { font-size: 0.92rem; color: #666; line-height: 1.6; }
+        @media (max-width: 768px) {
+            .journey-line { left: 24px; }
+            .journey-step, .journey-step:nth-child(even) { flex-direction: row; gap: 20px; }
+            .journey-dot { width: 40px; height: 40px; min-width: 40px; font-size: 18px; }
+        }
+        /* PRACTICES */
+        .practices-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .practice-card { background: white; border-radius: 20px; padding: 32px 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; }
+        .practice-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(27,94,32,0.12); }
+        .practice-icon { width: 64px; height: 64px; background: var(--light-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; }
+        .practice-card h3 { color: var(--green); font-size: 1.1rem; margin-bottom: 8px; }
+        .practice-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+        @media (max-width: 768px) { .practices-grid { grid-template-columns: 1fr; } }
+        /* TEAM */
+        .team-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .team-card { text-align: center; background: white; border-radius: 20px; padding: 30px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: 0.3s; }
+        .team-card:hover { transform: translateY(-4px); }
+        .team-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 4px solid var(--light-green); }
+        .team-card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 4px; }
+        .team-card .role { color: var(--orange); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+        .team-card p { font-size: 0.88rem; color: #666; line-height: 1.5; }
+        @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }
+        /* IMPACT STATS */
+        .impact-section { background: var(--green); color: white; padding: 80px 24px; }
+        .impact-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .impact-item .impact-num { font-family: 'Nunito Sans', sans-serif; font-size: 2.8rem; font-weight: 900; color: var(--orange); }
+        .impact-item .impact-label { font-size: 0.9rem; margin-top: 6px; opacity: 0.9; line-height: 1.4; }
+        @media (max-width: 768px) { .impact-grid { grid-template-columns: repeat(2, 1fr); } }
+        /* FOOTER */
+        footer { background: #0D3311; color: rgba(255,255,255,0.8); padding: 60px 24px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-family: 'Nunito Sans', sans-serif; font-weight: 900; font-size: 1.4rem; color: white; margin-bottom: 12px; }
+        .footer-brand-desc { font-size: 0.9rem; line-height: 1.6; opacity: 0.7; }
+        .footer-col h4 { font-family: 'Nunito Sans', sans-serif; color: white; margin-bottom: 16px; font-size: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { font-size: 0.9rem; opacity: 0.7; transition: 0.3s; }
+        .footer-col ul li a:hover { opacity: 1; color: var(--orange); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; opacity: 0.5; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo"><div class="logo-leaf">&#127807;</div>БиоГрадина</a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html" class="active">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-blob b1"></div>
+        <div class="page-header-blob b2"></div>
+        <h1 class="fade-in">За нас</h1>
+        <p class="fade-in">От 2008 г. отглеждаме био зеленчуци с любов към земята и уважение към природата.</p>
+    </section>
+
+    <!-- STORY -->
+    <section class="section">
+        <div class="story-section">
+            <div class="fade-in">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&h=450&fit=crop" alt="Нашата ферма">
+            </div>
+            <div class="fade-in">
+                <h2>Нашата история</h2>
+                <p>БиоГрадина започна като малка семейна ферма в село Равно поле, Софийска област. Основана от <span class="highlight">Иван и Мария Зелени</span> през 2008 г., днес фермата обхваща над 120 декара сертифицирани био площи.</p>
+                <p>Вярваме, че истинската храна идва от здрава почва. Затова инвестираме в компостиране, сеитбооборот и биологична защита на растенията. Всеки зеленчук, който напуска нашата ферма, е отгледан без пестициди, без ГМО и без компромиси.</p>
+                <p>Нашата мисия е проста: <span class="highlight">чиста храна за здрави хора</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,64 C320,120 480,0 720,48 C960,96 1200,20 1440,80 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- JOURNEY -->
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">От полето до масата</h2>
+        <p class="section-subtitle fade-in">Всеки наш зеленчук минава през грижлив процес, за да стигне до вас в най-свежото си състояние.</p>
+        <div class="journey-grid">
+            <div class="journey-line"></div>
+            <div class="journey-step fade-in">
+                <div class="journey-dot">&#127793;</div>
+                <div class="journey-content">
+                    <h3>Подготовка на почвата</h3>
+                    <p>Обогатяваме почвата с органичен компост и зелени торове. Провеждаме анализи за хранителни вещества и pH баланс.</p>
+                </div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-dot">&#127806;</div>
+                <div class="journey-content">
+                    <h3>Засаждане и отглеждане</h3>
+                    <p>Използваме сертифицирани био семена и разсад. Напояваме с капково напояване за минимално потребление на вода.</p>
+                </div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-dot">&#128030;</div>
+                <div class="journey-content">
+                    <h3>Биологична защита</h3>
+                    <p>Вместо пестициди използваме полезни насекоми, капани и естествени препарати за защита на растенията.</p>
+                </div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-dot">&#129361;</div>
+                <div class="journey-content">
+                    <h3>Ръчна реколта</h3>
+                    <p>Събираме зеленчуците ръчно в оптималната фаза на зрялост, за да гарантираме максимален вкус и хранителна стойност.</p>
+                </div>
+            </div>
+            <div class="journey-step fade-in">
+                <div class="journey-dot">&#128230;</div>
+                <div class="journey-content">
+                    <h3>Опаковане и доставка</h3>
+                    <p>В рамките на часове от събирането зеленчуците се опаковат в еко-опаковки и тръгват към клиентите ни.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C240,100 480,0 720,60 C960,120 1200,30 1440,70 L1440,0 L0,0 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- SUSTAINABLE PRACTICES -->
+    <section class="section">
+        <h2 class="section-title fade-in">Устойчиви практики</h2>
+        <p class="section-subtitle fade-in">Прилагаме водещи практики за екологично земеделие, които опазват почвата, водата и биоразнообразието.</p>
+        <div class="practices-grid">
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#127793;</div>
+                <h3>Сеитбооборот</h3>
+                <p>Редуваме културите по научно обоснована схема, за да поддържаме плодородието на почвата и да прекъсваме цикъла на болестите.</p>
+            </div>
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#9851;&#65039;</div>
+                <h3>Компостиране</h3>
+                <p>Всички растителни остатъци се компостират и връщат в почвата. Произвеждаме над 50 тона компост годишно.</p>
+            </div>
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#128167;</div>
+                <h3>Капково напояване</h3>
+                <p>Използваме модерни системи за капково напояване, които спестяват до 68% вода спрямо конвенционалните методи.</p>
+            </div>
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#127803;</div>
+                <h3>Биоразнообразие</h3>
+                <p>Поддържаме цветни ивици и хабитати за полезни насекоми. Над 40 вида диви растения растат по границите на полетата ни.</p>
+            </div>
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#9728;&#65039;</div>
+                <h3>Слънчева енергия</h3>
+                <p>80% от енергията на фермата идва от слънчеви панели. Стремим се към въглеродна неутралност до 2028 г.</p>
+            </div>
+            <div class="practice-card fade-in">
+                <div class="practice-icon">&#128230;</div>
+                <h3>Еко-опаковки</h3>
+                <p>Използваме 100% биоразградими и рециклируеми опаковки. Без пластмаса, без компромиси с природата.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT STATS -->
+    <section class="impact-section">
+        <h2 class="section-title fade-in" style="color:white; margin-bottom:50px;">Екологичен принос</h2>
+        <div class="impact-grid">
+            <div class="impact-item fade-in">
+                <div class="impact-num">42т</div>
+                <div class="impact-label">CO2 спестен годишно</div>
+            </div>
+            <div class="impact-item fade-in">
+                <div class="impact-num">3.2M</div>
+                <div class="impact-label">Литра вода спестени</div>
+            </div>
+            <div class="impact-item fade-in">
+                <div class="impact-num">120+</div>
+                <div class="impact-label">Декара био площи</div>
+            </div>
+            <div class="impact-item fade-in">
+                <div class="impact-num">40+</div>
+                <div class="impact-label">Вида диви растения</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOB DIVIDER -->
+    <div class="blob-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 C360,20 600,100 900,40 C1100,0 1300,80 1440,50 L1440,120 L0,120 Z" fill="#F1F8E9"/>
+        </svg>
+    </div>
+
+    <!-- TEAM -->
+    <section class="section bg-light">
+        <h2 class="section-title fade-in">Нашият екип</h2>
+        <p class="section-subtitle fade-in">Запознайте се с хората, които стоят зад всеки свеж зеленчук от БиоГрадина.</p>
+        <div class="team-grid">
+            <div class="team-card fade-in">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Иван Зелени">
+                <h3>Иван Зелени</h3>
+                <div class="role">Основател и главен агроном</div>
+                <p>С над 20 години опит в земеделието, Иван е движещата сила зад визията на БиоГрадина за чисто и устойчиво производство.</p>
+            </div>
+            <div class="team-card fade-in">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face" alt="Мария Зелени">
+                <h3>Мария Зелени</h3>
+                <div class="role">Съосновател и мениджър продажби</div>
+                <p>Мария управлява връзките с клиентите и търговските партньори. Нейната страст е да свързва фермата с масата.</p>
+            </div>
+            <div class="team-card fade-in">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="Петър Иванов">
+                <h3>Петър Иванов</h3>
+                <div class="role">Специалист по биологична защита</div>
+                <p>Петър отговаря за здравето на растенията, като прилага изключително биологични методи за контрол на вредителите.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">&#127807; БиоГрадина</div>
+                <p class="footer-brand-desc">Сертифицирано био производство на зеленчуци в България. Отглеждаме с грижа за природата от 2008 г.</p>
+            </div>
+            <div class="footer-col"><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="products.html">Продукти</a></li><li><a href="about.html">За нас</a></li><li><a href="quality.html">Качество</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+            <div class="footer-col"><h4>Продукти</h4><ul><li><a href="products.html">Домати</a></li><li><a href="products.html">Краставици</a></li><li><a href="products.html">Пиперки</a></li><li><a href="products.html">Коренови</a></li></ul></div>
+            <div class="footer-col"><h4>Контакти</h4><ul><li><a href="tel:+35929876543">+359 2 987 6543</a></li><li><a href="mailto:info@biogradina.bg">info@biogradina.bg</a></li><li><a href="#">с. Равно поле, обл. София</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 БиоГрадина ЕООД. Всички права запазени. Био сертификат No BG-02-1234.</div>
+    </footer>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

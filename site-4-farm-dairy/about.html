@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — Ферма Зелено Поле</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Cabin:wght@400;500;600;700&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cabin', sans-serif; background: #FFFBF0; color: #3a3a3a; line-height: 1.7; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: #8B7355; }
+        .accent { font-family: 'Amatic SC', cursive; font-weight: 700; color: #6B8E23; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        nav { background: #FFFBF0; border-bottom: 2px solid #e8e0d0; padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .nav-logo { font-family: 'Merriweather', serif; font-size: 1.3rem; color: #6B8E23; font-weight: 700; }
+        .nav-logo span { color: #8B7355; font-size: 0.75rem; display: block; font-weight: 400; font-family: 'Cabin', sans-serif; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        .nav-links a { font-size: 0.95rem; color: #8B7355; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #6B8E23; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #8B7355; cursor: pointer; }
+
+        .page-hero { background: linear-gradient(135deg, rgba(107,142,35,0.12) 0%, rgba(139,115,85,0.10) 100%); padding: 4rem 2rem 3rem; text-align: center; }
+        .page-hero h1 { font-size: 2.5rem; margin-bottom: 0.3rem; }
+        .page-hero .accent { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+        .page-hero p { max-width: 600px; margin: 0 auto; color: #6a6a6a; }
+
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2rem; margin-bottom: 0.3rem; }
+
+        /* STORY */
+        .story { background: #fff; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .story-grid.reverse { direction: rtl; }
+        .story-grid.reverse > * { direction: ltr; }
+        .story-img { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(139,115,85,0.12); }
+        .story-img img { width: 100%; height: 380px; object-fit: cover; }
+        .story-text h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .story-text p { color: #5a5a5a; margin-bottom: 1rem; }
+
+        /* TIMELINE */
+        .timeline-section { background: #f5efe3; }
+        .timeline { max-width: 700px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #6B8E23; transform: translateX(-50%); }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 3rem; position: relative; }
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+        .timeline-dot { width: 16px; height: 16px; border-radius: 50%; background: #6B8E23; border: 3px solid #FFFBF0; position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; }
+        .timeline-content { width: 44%; padding: 1.5rem; background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .timeline-item:nth-child(odd) .timeline-content { margin-right: auto; margin-left: 56%; }
+        .timeline-item:nth-child(even) .timeline-content { margin-left: auto; margin-right: 56%; text-align: left; }
+        .timeline-content h4 { font-family: 'Merriweather', serif; color: #6B8E23; font-size: 1rem; margin-bottom: 0.4rem; }
+        .timeline-content p { font-size: 0.9rem; color: #6a6a6a; }
+
+        /* GALLERY */
+        .gallery-section { background: #FFFBF0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .gallery-item { border-radius: 10px; overflow: hidden; aspect-ratio: 1; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        /* ANIMALS */
+        .animals { background: #fff; }
+        .animals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .animal-card { display: flex; gap: 1.5rem; background: #FFFBF0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .animal-card img { width: 140px; height: 140px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+        .animal-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .animal-card p { font-size: 0.9rem; color: #6a6a6a; }
+
+        /* ROUTINE */
+        .routine { background: #f5efe3; }
+        .routine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .routine-card { text-align: center; padding: 2rem 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .routine-time { font-family: 'Amatic SC', cursive; font-size: 2.2rem; color: #6B8E23; font-weight: 700; }
+        .routine-card h3 { font-size: 1.05rem; margin: 0.5rem 0; }
+        .routine-card p { font-size: 0.88rem; color: #6a6a6a; }
+
+        /* VALUES */
+        .values { background: #FFFBF0; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .value-card { text-align: center; padding: 2.5rem 1.5rem; border: 2px solid #e8e0d0; border-radius: 12px; transition: border-color 0.3s; }
+        .value-card:hover { border-color: #6B8E23; }
+        .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .value-card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+        .value-card p { font-size: 0.9rem; color: #6a6a6a; }
+
+        footer { background: #3a3020; color: #c9bfae; padding: 3rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+        .footer-brand { font-family: 'Merriweather', serif; font-size: 1.2rem; color: #FFFBF0; margin-bottom: 0.5rem; }
+        footer p { font-size: 0.9rem; line-height: 1.6; }
+        footer h4 { color: #FFFBF0; font-family: 'Merriweather', serif; font-size: 0.95rem; margin-bottom: 0.8rem; }
+        footer ul { list-style: none; }
+        footer li { padding: 0.25rem 0; font-size: 0.88rem; }
+        footer a { color: #c9bfae; transition: color 0.3s; }
+        footer a:hover { color: #6B8E23; }
+        .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.82rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .story-grid, .story-grid.reverse, .animals-grid { grid-template-columns: 1fr; }
+            .story-grid.reverse { direction: ltr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .routine-grid, .values-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; text-align: left; }
+            .timeline::before { left: 8px; }
+            .timeline-dot { left: 8px; }
+            .timeline-content, .timeline-item:nth-child(odd) .timeline-content, .timeline-item:nth-child(even) .timeline-content { width: 100%; margin-left: 2rem !important; margin-right: 0 !important; text-align: left; }
+        }
+        @media (max-width: 650px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #FFFBF0; padding: 1.5rem 2rem; border-bottom: 2px solid #e8e0d0; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .animal-card { flex-direction: column; }
+            .animal-card img { width: 100%; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Ферма Зелено Поле<span>Домашни млечни продукти</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html" class="active">За нас</a></li>
+            <li><a href="quality.html">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <span class="accent">Семейство, традиция, любов</span>
+    <h1>За нас</h1>
+    <p>Ние сме семейство Петрови — три поколения фермери, отдадени на производството на истински домашни млечни продукти в сърцето на България.</p>
+</div>
+
+<!-- FAMILY STORY -->
+<section class="story">
+    <div class="section-inner">
+        <div class="story-grid fade-up">
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1594761051656-153efa67b0cd?w=700&q=80" alt="Семейство Петрови">
+            </div>
+            <div class="story-text">
+                <span class="accent" style="font-size:2rem;">Нашата история</span>
+                <h3>От фермата до масата</h3>
+                <p>Всичко започна през 1968 година, когато дядо Петър купи първите пет крави и малко парче земя в подножието на Стара планина. Той мечтаеше за нещо просто — да произвежда мляко и сирене, които да са толкова вкусни, колкото тези от неговото детство.</p>
+                <p>Днес, внукът му Иван продължава тази мечта. Заедно със съпругата си Мария, те отглеждат 40 крави и 15 кози, произвеждайки ръчно всички продукти в малката семейна мандра.</p>
+                <p>Всеки ден започва с доене в 5 сутринта и завършва с проверка на животните преди залез. Това не е просто работа — това е начин на живот.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">През годините</span>
+            <h2>Нашият път</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>1968</h4>
+                    <p>Дядо Петър купува първите 5 крави и основава фермата.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>1985</h4>
+                    <p>Синът Георги построява първата мандра и започва производство на сирене.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2005</h4>
+                    <p>Иван поема управлението и добавя козите към стадото.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2018</h4>
+                    <p>Фермата отваря врати за посетители. Нова, модерна мандра.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Днес</h4>
+                    <p>40 крави, 15 кози, 10+ продукта и стотици доволни клиенти всяка седмица.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Моменти от фермата</span>
+            <h2>Фотогалерия</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&q=80" alt="Ливада"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=400&q=80" alt="Крави"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=400&q=80" alt="Доене"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=400&q=80" alt="Ферма"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1628689469838-524a4a973b8e?w=400&q=80" alt="Млечни продукти"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80" alt="Мляко"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80" alt="Сирене"></div>
+            <div class="gallery-item fade-up"><img src="https://images.unsplash.com/photo-1533681904393-9ab6ebed60d0?w=400&q=80" alt="Залез на фермата"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ANIMALS -->
+<section class="animals">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Нашите животни</span>
+            <h2>Те са част от семейството</h2>
+        </div>
+        <div class="animals-grid">
+            <div class="animal-card fade-up">
+                <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=300&q=80" alt="Крави">
+                <div>
+                    <h3>Нашите крави</h3>
+                    <p>40 крави от породата Българско сиво говедо и Симентал. Пасат свободно на открито от пролетта до есента. През зимата се хранят със сено от нашите ливади. Всяка крава има име и я познаваме по характер.</p>
+                </div>
+            </div>
+            <div class="animal-card fade-up">
+                <img src="https://images.unsplash.com/photo-1524024973431-2ad916746264?w=300&q=80" alt="Кози">
+                <div>
+                    <h3>Нашите кози</h3>
+                    <p>15 алпийски кози, добавени към стадото през 2005 г. Те обичат да се катерят и пасат на стръмните хълмове около фермата. Козето мляко е по-леко и идеално за чувствителни стомаси.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DAILY ROUTINE -->
+<section class="routine">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Един ден във фермата</span>
+            <h2>Нашето ежедневие</h2>
+        </div>
+        <div class="routine-grid">
+            <div class="routine-card fade-up">
+                <div class="routine-time">05:00</div>
+                <h3>Сутрешно доене</h3>
+                <p>Денят започва рано. Кравите ни очакват — те са свикнали с ритъма. Доенето е ръчно наблюдавано, въпреки машинното подпомагане.</p>
+            </div>
+            <div class="routine-card fade-up">
+                <div class="routine-time">07:00</div>
+                <h3>В мандрата</h3>
+                <p>Прясното мляко отива директно в мандрата. Започва производството на сирене, масло, кисело мляко — всичко по традиционни рецепти.</p>
+            </div>
+            <div class="routine-card fade-up">
+                <div class="routine-time">10:00</div>
+                <h3>Грижа за животните</h3>
+                <p>Хранене, почистване, проверка на здравето. Всяко животно получава индивидуално внимание.</p>
+            </div>
+            <div class="routine-card fade-up">
+                <div class="routine-time">13:00</div>
+                <h3>Пашуване</h3>
+                <p>Кравите и козите излизат на пасище. Свеж въздух, зелена трева, чиста вода от планинския извор.</p>
+            </div>
+            <div class="routine-card fade-up">
+                <div class="routine-time">16:00</div>
+                <h3>Вечерно доене</h3>
+                <p>Второто доене за деня. Вечерното мляко е различно — по-гъсто, по-ароматно.</p>
+            </div>
+            <div class="routine-card fade-up">
+                <div class="routine-time">18:00</div>
+                <h3>Край на деня</h3>
+                <p>Последна проверка, затваряне на обора, почистване. Утре започваме отново — с любов и грижа.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+    <div class="section-inner">
+        <div class="section-title fade-up">
+            <span class="accent" style="font-size:2rem;">Нашите ценности</span>
+            <h2>В какво вярваме</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card fade-up">
+                <div class="value-icon">&#127793;</div>
+                <h3>Устойчивост</h3>
+                <p>Грижим се за земята, която ни храни. Използваме естествени торове, пестим вода и енергия. Фермата е почти самодостатъчна.</p>
+            </div>
+            <div class="value-card fade-up">
+                <div class="value-icon">&#128004;</div>
+                <h3>Грижа за животните</h3>
+                <p>Нашите животни живеят достойно — имат пространство, чист въздух, качествена храна и ветеринарна грижа. Щастливите крави дават вкусно мляко.</p>
+            </div>
+            <div class="value-card fade-up">
+                <div class="value-icon">&#127860;</div>
+                <h3>Традиция</h3>
+                <p>Пазим рецептите на баба и дядо. Не бързаме, не пестим от качество. Всеки продукт е направен така, както преди 50 години.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Ферма Зелено Поле</div>
+            <p>Семейна мандра в подножието на Стара планина. Домашни млечни продукти от щастливи крави, приготвени по традиционни рецепти.</p>
+            <p style="margin-top:1rem;">с. Зелено Поле, общ. Казанлък<br>обл. Стара Загора, 6100</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li>Тел: +359 88 765 4321</li>
+                <li>Email: info@zelenopole.bg</li>
+                <li>Пон–Пет: 07:00–18:00</li>
+                <li>Съб–Нед: 09:00–17:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ферма Зелено Поле. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

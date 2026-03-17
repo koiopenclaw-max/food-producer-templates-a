@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Качество — Родопско Месо</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;600;700;900&family=Bitter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --dark-oak: #2C1810; --smoked: #C4956A; --parchment: #F5E6D3; --white: #FFFDF9; --red-meat: #8B2500; }
+        body { font-family: 'Bitter', serif; color: var(--dark-oak); background: var(--parchment); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Vollkorn', serif; }
+        a { text-decoration: none; color: inherit; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .kraft-bg {
+            background-color: var(--parchment);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(44,24,16,0.95); backdrop-filter: blur(10px); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 70px; border-bottom: 3px solid var(--smoked); }
+        .nav-brand { font-family: 'Vollkorn', serif; font-size: 1.5rem; font-weight: 900; color: var(--parchment); letter-spacing: 1px; }
+        .nav-brand span { color: var(--smoked); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--parchment); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--smoked); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--smoked); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--smoked); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--parchment); }
+
+        .page-header {
+            padding: 120px 2rem 3rem; text-align: center;
+            background: var(--dark-oak); color: var(--parchment); position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1615937722923-67f6deaf2cc9?w=1600&q=80') center/cover;
+            opacity: 0.12;
+        }
+        .page-header h1 { position: relative; font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .page-header p { position: relative; color: var(--smoked); font-size: 1.1rem; }
+
+        .section { padding: 5rem 2rem; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .section-sub { text-align: center; color: var(--smoked); font-size: 1.1rem; margin-bottom: 3rem; font-family: 'Vollkorn', serif; }
+
+        /* Certifications */
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .cert-card {
+            background: var(--white); padding: 2.5rem 2rem; text-align: center;
+            border: 1px solid rgba(196,149,106,0.3); position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cert-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(44,24,16,0.1); }
+        .cert-badge {
+            width: 90px; height: 90px; border-radius: 50%;
+            border: 3px solid var(--smoked); display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem; font-family: 'Vollkorn', serif; font-weight: 900;
+            font-size: 0.85rem; color: var(--dark-oak); background: var(--parchment);
+        }
+        .cert-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .cert-card p { font-size: 0.9rem; color: #6B5242; }
+        .cert-stamp {
+            position: absolute; top: 10px; right: 10px;
+            background: var(--smoked); color: var(--dark-oak); font-family: 'Vollkorn', serif;
+            font-size: 0.7rem; font-weight: 700; padding: 3px 8px; letter-spacing: 1px;
+        }
+
+        /* Cold Chain */
+        .cold-chain-bg { background: var(--dark-oak); color: var(--parchment); }
+        .cold-chain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .cold-step {
+            text-align: center; background: rgba(245,230,211,0.05);
+            padding: 2rem 1rem; border: 1px solid rgba(196,149,106,0.2);
+            position: relative;
+        }
+        .cold-step::after {
+            content: '&#10095;'; position: absolute; right: -12px; top: 50%;
+            transform: translateY(-50%); color: var(--smoked); font-size: 1.2rem;
+        }
+        .cold-step:last-child::after { display: none; }
+        .temp-display {
+            font-family: 'Vollkorn', serif; font-size: 2rem; font-weight: 900;
+            color: #4FC3F7; margin-bottom: 0.5rem;
+        }
+        .cold-step h4 { color: var(--smoked); font-size: 1rem; margin-bottom: 0.5rem; }
+        .cold-step p { font-size: 0.8rem; opacity: 0.7; }
+
+        /* Vet Control */
+        .vet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .vet-img {
+            height: 350px; background-size: cover; background-position: center;
+            border: 3px solid var(--smoked);
+        }
+        .vet-list { list-style: none; }
+        .vet-list li {
+            padding: 1rem; margin-bottom: 0.5rem; background: var(--white);
+            border-left: 4px solid var(--smoked); font-size: 0.95rem;
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .vet-check { color: #4CAF50; font-size: 1.3rem; font-weight: 700; }
+
+        /* Traceability */
+        .trace-flow { display: flex; flex-direction: column; gap: 0; max-width: 700px; margin: 0 auto; }
+        .trace-step {
+            display: flex; align-items: center; gap: 1.5rem;
+            padding: 1.5rem; background: var(--white); border: 1px solid rgba(196,149,106,0.2);
+            position: relative;
+        }
+        .trace-step:nth-child(even) { background: var(--parchment); }
+        .trace-num {
+            min-width: 50px; height: 50px; border-radius: 50%;
+            background: var(--dark-oak); color: var(--smoked); display: flex;
+            align-items: center; justify-content: center; font-family: 'Vollkorn', serif;
+            font-weight: 900; font-size: 1.2rem;
+        }
+        .trace-step h4 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+        .trace-step p { font-size: 0.85rem; color: #6B5242; }
+        .trace-connector { width: 2px; height: 20px; background: var(--smoked); margin-left: calc(25px + 1.5rem - 1px); }
+
+        /* Testing */
+        .testing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        .test-card {
+            background: var(--white); padding: 1.5rem; border: 1px solid rgba(196,149,106,0.2);
+            display: flex; gap: 1rem; align-items: flex-start;
+        }
+        .test-icon {
+            min-width: 50px; height: 50px; background: var(--parchment); border: 2px solid var(--smoked);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .test-card h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+        .test-card p { font-size: 0.85rem; color: #6B5242; }
+
+        /* CTA */
+        .quality-cta {
+            text-align: center; padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--dark-oak), #4A2820);
+            color: var(--parchment);
+        }
+        .quality-cta h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .quality-cta p { max-width: 500px; margin: 0 auto 2rem; opacity: 0.8; }
+        .cta-btn { display: inline-block; background: var(--smoked); color: var(--dark-oak); padding: 1rem 2.5rem; font-family: 'Vollkorn', serif; font-weight: 700; font-size: 1rem; transition: all 0.3s; }
+        .cta-btn:hover { background: var(--parchment); }
+
+        footer { background: var(--dark-oak); color: var(--parchment); padding: 3rem 2rem 1.5rem; border-top: 4px solid var(--smoked); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto 2rem; }
+        .footer-col h4 { font-family: 'Vollkorn', serif; color: var(--smoked); margin-bottom: 1rem; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; opacity: 0.8; display: block; margin-bottom: 0.4rem; }
+        .footer-col a:hover { opacity: 1; color: var(--smoked); }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(196,149,106,0.2); font-size: 0.8rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: rgba(44,24,16,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1rem; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .page-header h1 { font-size: 2rem; }
+            .cert-grid { grid-template-columns: 1fr; }
+            .cold-chain-grid { grid-template-columns: repeat(2, 1fr); }
+            .cold-step::after { display: none; }
+            .vet-grid { grid-template-columns: 1fr; }
+            .testing-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Родопско <span>Месо</span></a>
+        <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="products.html">Продукти</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="quality.html" class="active">Качество</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Качество и безопасност</h1>
+        <p>Сертифицирани процеси от фермата до вашата маса</p>
+    </div>
+
+    <section class="section kraft-bg">
+        <h2 class="section-title fade-in">Сертификации</h2>
+        <p class="section-sub fade-in">Международни стандарти, българско качество</p>
+        <div class="cert-grid">
+            <div class="cert-card fade-in">
+                <div class="cert-stamp">АКТИВЕН</div>
+                <div class="cert-badge">ISO<br>22000</div>
+                <h3>ISO 22000:2018</h3>
+                <p>Международен стандарт за управление на безопасността на храните. Обхваща всички процеси от приемане на суровината до доставка на крайния продукт.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-stamp">АКТИВЕН</div>
+                <div class="cert-badge">HACCP</div>
+                <h3>HACCP система</h3>
+                <p>Анализ на опасностите и критични контролни точки. Идентифициране и управление на всички потенциални рискове в производствения процес.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-stamp">АКТИВЕН</div>
+                <div class="cert-badge">БДС</div>
+                <h3>Български стандарти</h3>
+                <p>Пълно съответствие с БДС за месо и месни продукти. Редовни проверки от Българска агенция по безопасност на храните (БАБХ).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cold-chain-bg">
+        <h2 class="section-title fade-in" style="color: var(--parchment);">Хладилна верига</h2>
+        <p class="section-sub fade-in">Непрекъсната температурен контрол</p>
+        <div class="cold-chain-grid">
+            <div class="cold-step fade-in">
+                <div class="temp-display">0&deg;C</div>
+                <h4>Кланица</h4>
+                <p>Незабавно охлаждане след клане до 0&deg;C в рамките на 2 часа</p>
+            </div>
+            <div class="cold-step fade-in">
+                <div class="temp-display">2&deg;C</div>
+                <h4>Съхранение</h4>
+                <p>Хладилни камери с постоянна температура 0-2&deg;C и мониторинг</p>
+            </div>
+            <div class="cold-step fade-in">
+                <div class="temp-display">2&deg;C</div>
+                <h4>Транспорт</h4>
+                <p>Хладилни камиони с GPS и температурен логер в реално време</p>
+            </div>
+            <div class="cold-step fade-in">
+                <div class="temp-display">4&deg;C</div>
+                <h4>Доставка</h4>
+                <p>Предаване при температура не повече от 4&deg;C с документация</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section kraft-bg">
+        <div class="container">
+            <div class="vet-grid fade-in">
+                <div class="vet-img" style="background-image: url('https://images.unsplash.com/photo-1581093458791-9d42e3c6e6c1?w=800&q=80')"></div>
+                <div>
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Ветеринарен контрол</h2>
+                    <p style="color: var(--smoked); margin-bottom: 1.5rem; font-family: 'Vollkorn', serif;">Строг контрол на всяка партида</p>
+                    <ul class="vet-list">
+                        <li><span class="vet-check">&#10003;</span> Анте-мортем преглед на всяко животно</li>
+                        <li><span class="vet-check">&#10003;</span> Пост-мортем инспекция на трупното месо</li>
+                        <li><span class="vet-check">&#10003;</span> Лабораторни изследвания за патогени</li>
+                        <li><span class="vet-check">&#10003;</span> Проверка за антибиотици и хормони</li>
+                        <li><span class="vet-check">&#10003;</span> Ветеринарен сертификат за всяка партида</li>
+                        <li><span class="vet-check">&#10003;</span> Постоянен ветеринарен лекар на обекта</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white);">
+        <h2 class="section-title fade-in">Проследимост</h2>
+        <p class="section-sub fade-in">Знаем историята на всяко парче месо</p>
+        <div class="trace-flow">
+            <div class="trace-step fade-in">
+                <div class="trace-num">1</div>
+                <div>
+                    <h4>Идентификация на животното</h4>
+                    <p>Ушна марка, паспорт на животното, произход на фермата и хранителен режим.</p>
+                </div>
+            </div>
+            <div class="trace-connector"></div>
+            <div class="trace-step fade-in">
+                <div class="trace-num">2</div>
+                <div>
+                    <h4>Ветеринарен преглед</h4>
+                    <p>Документация от анте-мортем и пост-мортем прегледа. Лабораторни резултати.</p>
+                </div>
+            </div>
+            <div class="trace-connector"></div>
+            <div class="trace-step fade-in">
+                <div class="trace-num">3</div>
+                <div>
+                    <h4>Партиден номер</h4>
+                    <p>Уникален код за всяка партида с дата на клане, разфасоване и пакетиране.</p>
+                </div>
+            </div>
+            <div class="trace-connector"></div>
+            <div class="trace-step fade-in">
+                <div class="trace-num">4</div>
+                <div>
+                    <h4>Етикетиране</h4>
+                    <p>Пълна информация на етикета: произход, състав, срок на годност, условия на съхранение.</p>
+                </div>
+            </div>
+            <div class="trace-connector"></div>
+            <div class="trace-step fade-in">
+                <div class="trace-num">5</div>
+                <div>
+                    <h4>Документация при клиента</h4>
+                    <p>Придружаващ документ с QR код за проследимост до фермата на произход.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section kraft-bg">
+        <h2 class="section-title fade-in">Лабораторни изследвания</h2>
+        <p class="section-sub fade-in">Редовни тестове за гарантирана безопасност</p>
+        <div class="testing-grid">
+            <div class="test-card fade-in">
+                <div class="test-icon">&#128300;</div>
+                <div>
+                    <h4>Микробиологичен анализ</h4>
+                    <p>Тестове за Salmonella, E. coli, Listeria и общ брой микроорганизми при всяка партида.</p>
+                </div>
+            </div>
+            <div class="test-card fade-in">
+                <div class="test-icon">&#9883;</div>
+                <div>
+                    <h4>Химичен анализ</h4>
+                    <p>Проверка за съдържание на мазнини, протеини, влага и пепел. Контрол на добавки.</p>
+                </div>
+            </div>
+            <div class="test-card fade-in">
+                <div class="test-icon">&#128138;</div>
+                <div>
+                    <h4>Антибиотици и хормони</h4>
+                    <p>Скрининг за остатъчни количества антибиотици и растежни хормони. Нулева толерантност.</p>
+                </div>
+            </div>
+            <div class="test-card fade-in">
+                <div class="test-icon">&#127777;</div>
+                <div>
+                    <h4>Температурен мониторинг</h4>
+                    <p>24/7 автоматично записване на температурата в хладилните камери и при транспорт.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quality-cta fade-in">
+        <h2>Качеството не е опция, то е стандарт</h2>
+        <p>Поискайте нашите сертификати или уговорете посещение на нашата база.</p>
+        <a href="contact.html" class="cta-btn">Свържете се с нас &#8594;</a>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Родопско Месо</h4>
+                <p>Артизанска кланица и месопреработка с традиции от 1998 година.</p>
+                <p style="margin-top: 1rem;">ЕИК: 123456789</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>&#9742; +359 899 123 456</p>
+                <p>&#9993; info@rodopsko-meso.bg</p>
+                <p>&#9872; с. Широка Лъка, обл. Смолян</p>
+                <p>Пн-Пт: 06:00 — 18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Родопско Месо ЕООД. Всички права запазени.</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

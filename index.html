@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Български Хранителни Производители — Галерия</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh}
+.hero{text-align:center;padding:80px 20px 40px;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#0a0a0a 100%)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:16px;background:linear-gradient(135deg,#f0c27f,#fc5c7d,#6a82fb);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;color:#999;max-width:600px;margin:0 auto 10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px;padding:40px clamp(20px,5vw,80px) 80px;max-width:1400px;margin:0 auto}
+.card{border-radius:20px;overflow:hidden;position:relative;transition:transform .4s,box-shadow .4s;cursor:pointer;text-decoration:none;color:#fff;display:block;min-height:420px}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card-img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .card-img{transform:scale(1.05)}
+.card-body{padding:24px 28px 28px;position:relative}
+.card-type{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;opacity:.7;margin-bottom:8px}
+.card-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:8px}
+.card-desc{font-size:.9rem;line-height:1.6;opacity:.8}
+.card-arrow{position:absolute;right:24px;bottom:24px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);transition:background .3s}
+.card:hover .card-arrow{background:rgba(255,255,255,.3)}
+.c1{background:linear-gradient(180deg,transparent 55%,#4A0404)}
+.c2{background:linear-gradient(180deg,transparent 55%,#2C1810)}
+.c3{background:linear-gradient(180deg,transparent 55%,#1a6b8a)}
+.c4{background:linear-gradient(180deg,transparent 55%,#3d5a1a)}
+.c5{background:linear-gradient(180deg,transparent 55%,#1B5E20)}
+footer{text-align:center;padding:40px 20px;border-top:1px solid #222;color:#555;font-size:.85rem}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>Български Хранителни Производители</h1>
+<p>Пет премиум уебсайта за водещи производители на храни в България — от месопреработка до био зеленчуци.</p>
+<p style="color:#666;font-size:.9rem">Натиснете карта, за да разгледате сайта</p>
+</section>
+<div class="gallery">
+<a href="site-1-delicatessen/index.html" class="card c1">
+<img class="card-img" src="https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?w=700&h=400&fit=crop" alt="Месопреработка">
+<div class="card-body">
+<div class="card-type">Месопреработка</div>
+<div class="card-title">Булфудс Деликатеси</div>
+<div class="card-desc">Колбаси, кренвирши и деликатеси с традиция от 1965 година. Тъмна, мощна естетика.</div>
+<div class="card-arrow">→</div>
+</div>
+</a>
+<a href="site-2-butcher/index.html" class="card c2">
+<img class="card-img" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=700&h=400&fit=crop" alt="Месо на едро">
+<div class="card-body">
+<div class="card-type">Месо на едро</div>
+<div class="card-title">Родопско Месо</div>
+<div class="card-desc">Телешко, свинско и агнешко от сертифицирани български ферми. Рустикален, занаятчийски стил.</div>
+<div class="card-arrow">→</div>
+</div>
+</a>
+<a href="site-3-dairy/index.html" class="card c3">
+<img class="card-img" src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=700&h=400&fit=crop" alt="Млечни продукти">
+<div class="card-body">
+<div class="card-type">Млечни продукти</div>
+<div class="card-title">Балкан Милк</div>
+<div class="card-desc">Сирене, кашкавал и кисело мляко от 100% българско мляко. Чист, свеж дизайн.</div>
+<div class="card-arrow">→</div>
+</div>
+</a>
+<a href="site-4-farm-dairy/index.html" class="card c4">
+<img class="card-img" src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700&h=400&fit=crop" alt="Мандра">
+<div class="card-body">
+<div class="card-type">Мандра</div>
+<div class="card-title">Ферма Зелено Поле</div>
+<div class="card-desc">Прясно мляко, масло и извара от малка семейна ферма. Топъл, автентичен стил.</div>
+<div class="card-arrow">→</div>
+</div>
+</a>
+<a href="site-5-organic-veggies/index.html" class="card c5">
+<img class="card-img" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700&h=400&fit=crop" alt="Био зеленчуци">
+<div class="card-body">
+<div class="card-type">Био зеленчуци</div>
+<div class="card-title">БиоГрадина</div>
+<div class="card-desc">Сертифицирани био зеленчуци — свежи, устойчиви, от полето до масата. Ярък, зелен дизайн.</div>
+<div class="card-arrow">→</div>
+</div>
+</a>
+</div>
+<footer>&copy; 2026 Български Хранителни Производители. Демо галерия.</footer>
+</body>
+</html>

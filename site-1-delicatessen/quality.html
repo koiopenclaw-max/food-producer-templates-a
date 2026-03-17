@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Качество — Булфудс Деликатеси</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #1A1A1A; color: #E0E0E0; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #4A0404; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; }
+        .nav-logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; color: #D4A574; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: #ccc; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: #D4A574; transition: 0.3s; }
+
+        /* PAGE HERO */
+        .page-hero { padding: 140px 20px 80px; text-align: center; background: linear-gradient(135deg, rgba(74,4,4,0.7), rgba(26,26,26,0.95)), url('https://images.unsplash.com/photo-1582515073490-39981397c445?w=1400&q=80') center/cover; }
+        .page-hero h1 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
+        .page-hero p { color: #D4A574; font-size: 1.1rem; letter-spacing: 2px; }
+
+        /* SECTIONS */
+        section { padding: 100px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; color: #fff; text-align: center; margin-bottom: 15px; }
+        .section-subtitle { color: #D4A574; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; text-align: center; }
+        .section-line { width: 60px; height: 3px; background: #4A0404; margin: 0 auto 50px; }
+        .section-desc { text-align: center; color: #999; max-width: 700px; margin: 0 auto 50px; line-height: 1.7; }
+
+        /* CERTIFICATIONS */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        .cert-card { background: #222; border: 1px solid #333; padding: 35px 25px; text-align: center; transition: all 0.4s; position: relative; overflow: hidden; }
+        .cert-card:hover { border-color: #4A0404; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(74,4,4,0.2); }
+        .cert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #4A0404; transform: scaleX(0); transition: transform 0.4s; }
+        .cert-card:hover::before { transform: scaleX(1); }
+        .cert-icon { width: 80px; height: 80px; border-radius: 50%; border: 2px solid #D4A574; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .cert-icon span { font-family: 'Archivo Black', sans-serif; font-size: 0.75rem; color: #D4A574; text-align: center; line-height: 1.2; }
+        .cert-card h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+        .cert-card p { color: #999; font-size: 0.85rem; line-height: 1.6; }
+
+        /* QC PROCESS */
+        .qc-section { background: linear-gradient(180deg, #0f0f0f, #1A1A1A); }
+        .qc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .qc-step { display: flex; gap: 20px; padding: 25px; border-left: 3px solid #4A0404; background: rgba(34,34,34,0.5); transition: background 0.3s; }
+        .qc-step:hover { background: rgba(74,4,4,0.15); }
+        .qc-number { font-family: 'Archivo Black', sans-serif; font-size: 2rem; color: #4A0404; min-width: 50px; }
+        .qc-step h3 { color: #D4A574; font-size: 1rem; margin-bottom: 8px; }
+        .qc-step p { color: #999; font-size: 0.85rem; line-height: 1.6; }
+
+        /* LAB */
+        .lab-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .lab-image { width: 100%; height: 400px; object-fit: cover; border-left: 4px solid #4A0404; }
+        .lab-features { list-style: none; }
+        .lab-features li { padding: 14px 0; border-bottom: 1px solid #2a2a2a; color: #bbb; font-size: 0.95rem; padding-left: 30px; position: relative; line-height: 1.5; }
+        .lab-features li::before { content: '\2713'; position: absolute; left: 0; color: #D4A574; font-weight: 700; font-size: 1.1rem; }
+
+        /* TRACEABILITY */
+        .trace-section { background: #0f0f0f; text-align: center; }
+        .trace-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; margin-top: 40px; }
+        .trace-step { background: #1A1A1A; border: 1px solid #333; padding: 20px 25px; min-width: 160px; transition: all 0.4s; }
+        .trace-step:hover { border-color: #D4A574; background: rgba(74,4,4,0.2); }
+        .trace-step h4 { color: #D4A574; font-size: 0.85rem; margin-bottom: 5px; }
+        .trace-step p { color: #999; font-size: 0.8rem; }
+        .trace-arrow { color: #4A0404; font-size: 1.5rem; font-weight: 700; }
+
+        /* AWARDS */
+        .awards-section { background: #4A0404; }
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .award-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(212,165,116,0.2); padding: 30px; text-align: center; transition: all 0.4s; }
+        .award-card:hover { border-color: #D4A574; background: rgba(0,0,0,0.5); }
+        .award-year { font-family: 'Archivo Black', sans-serif; color: #D4A574; font-size: 1.3rem; margin-bottom: 10px; }
+        .award-card h3 { color: #fff; font-size: 1rem; margin-bottom: 8px; }
+        .award-card p { color: rgba(255,255,255,0.7); font-size: 0.85rem; line-height: 1.5; }
+        .award-badge { display: inline-block; margin-top: 12px; padding: 4px 14px; border: 1px solid #D4A574; color: #D4A574; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* FOOTER */
+        footer { background: #0a0a0a; border-top: 2px solid #4A0404; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { font-family: 'Archivo Black', sans-serif; color: #D4A574; margin-bottom: 20px; font-size: 1rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: #888; font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-col a:hover { color: #D4A574; }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222; color: #555; font-size: 0.8rem; }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .fade-in-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+        .fade-in-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(26,26,26,0.98); flex-direction: column; padding: 20px; gap: 15px; }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .page-hero h1 { font-size: 2rem; }
+            .lab-section { grid-template-columns: 1fr; }
+            .lab-image { height: 280px; }
+            .trace-flow { flex-direction: column; }
+            .trace-arrow { transform: rotate(90deg); }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">БУЛФУДС</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="products.html">Продукти</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="quality.html" class="active">Качество</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+            <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>Качество и Сертификати</h1>
+        <p>Гаранция за безкомпромисно качество на всеки етап</p>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section>
+        <div class="container">
+            <div class="section-subtitle fade-in">Сертификати</div>
+            <h2 class="section-title fade-in">Международно признати стандарти</h2>
+            <div class="section-line fade-in"></div>
+            <p class="section-desc fade-in">Нашите производствени процеси са сертифицирани по най-високите международни и национални стандарти за безопасност и качество на храните.</p>
+            <div class="cert-grid">
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><span>ISO<br>9001</span></div>
+                    <h3>ISO 9001:2015</h3>
+                    <p>Система за управление на качеството. Гарантира последователност в процесите и непрекъснато подобрение.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><span>ISO<br>22000</span></div>
+                    <h3>ISO 22000:2018</h3>
+                    <p>Система за управление на безопасността на храните. Покрива цялата верига от доставчик до потребител.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><span>HACCP</span></div>
+                    <h3>HACCP</h3>
+                    <p>Анализ на опасностите и критични контролни точки. Превенция на рисковете за безопасността на храните.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><span>БДС</span></div>
+                    <h3>БДС Стандарти</h3>
+                    <p>Съответствие с Българските държавни стандарти за месни продукти и деликатеси.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QC PROCESS -->
+    <section class="qc-section">
+        <div class="container">
+            <div class="section-subtitle fade-in">Контрол на качеството</div>
+            <h2 class="section-title fade-in">6 етапа на контрол</h2>
+            <div class="section-line fade-in"></div>
+            <div class="qc-steps">
+                <div class="qc-step fade-in">
+                    <div class="qc-number">01</div>
+                    <div>
+                        <h3>Входящ контрол</h3>
+                        <p>Всяка доставка на суровини преминава визуална инспекция, измерване на температурата и вземане на проби за лабораторен анализ.</p>
+                    </div>
+                </div>
+                <div class="qc-step fade-in">
+                    <div class="qc-number">02</div>
+                    <div>
+                        <h3>Суровинен анализ</h3>
+                        <p>Лабораторно изследване на микробиологичните, физико-химичните и органолептични показатели на суровините.</p>
+                    </div>
+                </div>
+                <div class="qc-step fade-in">
+                    <div class="qc-number">03</div>
+                    <div>
+                        <h3>Производствен мониторинг</h3>
+                        <p>Непрекъснат контрол на критичните параметри по време на производството: температура, влажност, времетраене.</p>
+                    </div>
+                </div>
+                <div class="qc-step fade-in">
+                    <div class="qc-number">04</div>
+                    <div>
+                        <h3>Готов продукт</h3>
+                        <p>Всяка партида готов продукт преминава пълен лабораторен анализ преди освобождаване за продажба.</p>
+                    </div>
+                </div>
+                <div class="qc-step fade-in">
+                    <div class="qc-number">05</div>
+                    <div>
+                        <h3>Опаковъчен контрол</h3>
+                        <p>Проверка на целостта на опаковката, правилността на етикетирането и условията на съхранение.</p>
+                    </div>
+                </div>
+                <div class="qc-step fade-in">
+                    <div class="qc-number">06</div>
+                    <div>
+                        <h3>Дистрибуция</h3>
+                        <p>Мониторинг на хладилната верига при транспортиране с GPS проследяване и температурни логери.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LABORATORY -->
+    <section>
+        <div class="container">
+            <div class="lab-section">
+                <div class="fade-in-left">
+                    <div class="section-subtitle" style="text-align:left;">Лаборатория</div>
+                    <h2 class="section-title" style="text-align:left;">Акредитирана лаборатория</h2>
+                    <div class="section-line" style="margin:0 0 30px;"></div>
+                    <p style="color:#bbb; line-height:1.8; margin-bottom:25px;">Нашата вътрешнозаводска лаборатория е акредитирана по БДС EN ISO/IEC 17025 и разполага с модерно оборудване за пълен спектър от изследвания.</p>
+                    <ul class="lab-features">
+                        <li>Микробиологичен анализ на суровини и готови продукти</li>
+                        <li>Физико-химични изследвания (мазнини, белтъчини, влага, сол)</li>
+                        <li>Органолептична оценка от квалифициран панел</li>
+                        <li>Анализ за тежки метали и замърсители</li>
+                        <li>Изследване за алергени и ГМО</li>
+                        <li>Контрол на водата и работната среда</li>
+                        <li>Срок на годност — ускорени тестове за стабилност</li>
+                    </ul>
+                </div>
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=700&q=80" alt="Лаборатория" class="lab-image fade-in-right">
+            </div>
+        </div>
+    </section>
+
+    <!-- TRACEABILITY -->
+    <section class="trace-section">
+        <div class="container">
+            <div class="section-subtitle fade-in">Проследимост</div>
+            <h2 class="section-title fade-in">Пълна проследимост на продукта</h2>
+            <div class="section-line fade-in"></div>
+            <p class="section-desc fade-in">Всеки наш продукт може да бъде проследен обратно до фермата на произход. Уникален лот номер гарантира прозрачност на всеки етап.</p>
+            <div class="trace-flow fade-in">
+                <div class="trace-step">
+                    <h4>Ферма</h4>
+                    <p>ID на животното и фермата</p>
+                </div>
+                <span class="trace-arrow">&#10140;</span>
+                <div class="trace-step">
+                    <h4>Транспорт</h4>
+                    <p>GPS & темп. контрол</p>
+                </div>
+                <span class="trace-arrow">&#10140;</span>
+                <div class="trace-step">
+                    <h4>Приемане</h4>
+                    <p>Входящ контрол</p>
+                </div>
+                <span class="trace-arrow">&#10140;</span>
+                <div class="trace-step">
+                    <h4>Производство</h4>
+                    <p>Лот номер</p>
+                </div>
+                <span class="trace-arrow">&#10140;</span>
+                <div class="trace-step">
+                    <h4>Дистрибуция</h4>
+                    <p>Проследяване до магазин</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="awards-section">
+        <div class="container">
+            <div class="section-subtitle fade-in" style="color:rgba(255,255,255,0.7);">Награди и признания</div>
+            <h2 class="section-title fade-in">Отличия за качество</h2>
+            <div class="section-line fade-in" style="background:#D4A574;"></div>
+            <div class="awards-grid">
+                <div class="award-card fade-in">
+                    <div class="award-year">2024</div>
+                    <h3>Златен медал — Месомания</h3>
+                    <p>Награда за най-добра луканка на Националния конкурс за месни продукти.</p>
+                    <span class="award-badge">Златен медал</span>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-year">2023</div>
+                    <h3>Българска марка на годината</h3>
+                    <p>Признание за цялостен принос в развитието на българската хранителна индустрия.</p>
+                    <span class="award-badge">Марка на годината</span>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-year">2022</div>
+                    <h3>Superior Taste Award</h3>
+                    <p>Международна награда от International Taste Institute, Брюксел, за нашето Филе Елена.</p>
+                    <span class="award-badge">3 златни звезди</span>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-year">2021</div>
+                    <h3>Зелен бизнес на годината</h3>
+                    <p>Награда за устойчиви производствени практики и намаляване на екологичния отпечатък.</p>
+                    <span class="award-badge">Екология</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Булфудс Деликатеси</h4>
+                <p>Производител на висококачествени месни деликатеси от 1965 година. Традиция, качество и вкус в всяко хапка.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="products.html">Продукти</a>
+                <a href="about.html">За нас</a>
+                <a href="quality.html">Качество</a>
+                <a href="contact.html">Контакти</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>бул. Цариградско шосе 245</p>
+                <p>1138 София, България</p>
+                <p>Тел: +359 2 971 2345</p>
+                <p>Email: info@bulfoods-delikatesi.bg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Булфудс Деликатеси ЕООД. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
